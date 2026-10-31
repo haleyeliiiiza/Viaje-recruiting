@@ -1,0 +1,46 @@
+{
+  "dashboard": "https://claude.ai/artifact/GS99jPMUC75m1Dx8XLUQ7P",
+  "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
+  "datasets": {
+    "finals": {
+      "title": "Final interviews",
+      "connector": "Google Sheets",
+      "tool": "get_values",
+      "args": {
+        "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
+        "range": "'SCHD FINALS'!A1:I400"
+      }
+    },
+    "school": {
+      "title": "In school / testing",
+      "connector": "Google Sheets",
+      "tool": "get_values",
+      "args": {
+        "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
+        "range": "'MASTER- IN SCHOOL-TESTING'!A5:S400"
+      }
+    },
+    "licensing": {
+      "title": "Passed exam / licensing",
+      "connector": "Google Sheets",
+      "tool": "get_values",
+      "args": {
+        "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
+        "range": "'MASTER- PASSED EXAM- ADMIN-AGENT #'!A4:W400"
+      }
+    },
+    "coded": {
+      "title": "Coded agents",
+      "connector": "Google Sheets",
+      "tool": "get_values",
+      "args": {
+        "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
+        "range": "CODED!A1:Y400"
+      }
+    }
+  },
+  "plan": {
+    "file": "activity_plan.json",
+    "refresh": "Every Friday 6:34 am America/Regina (scheduled task: Weekly pipeline plan refresh)"
+  }
+}

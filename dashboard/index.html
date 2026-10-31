@@ -1,0 +1,551 @@
+<meta name="dash-one-writer">
+<style>
+  #dash-root { --dash-gutter: 0; }
+  .vr {
+    --bg: #ffffff; --card: #ffffff; --fill: #f2f2f7; --text: #000000; --muted: #6e6e73;
+    --border: #e5e5ea; --sep: rgba(60, 60, 67, 0.12); --accent: #1e4d38; --accent-soft: rgba(30, 77, 56, 0.10);
+    --green: #34c759; --orange: #ff9500; --red: #ff3b30; --seg: rgba(118, 118, 128, 0.12);
+    --shadow: 0 0 0 1px var(--border);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); font: 15px/1.4 var(--font); -webkit-font-smoothing: antialiased;
+    padding: 16px 16px 48px; color-scheme: light;
+  }
+  .vr-inner { max-width: 1100px; margin-inline: auto; }
+  .vr h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .vr-take { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .vr-take b { color: var(--text); font-weight: 600; }
+  .vr-seg { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--seg); border-radius: 9px; padding: 2px; gap: 2px; margin-bottom: 16px; }
+  .vr-seg button { border: 0; background: transparent; color: var(--text); font: 600 13px/1.15 var(--font); padding: 8px 4px; border-radius: 7px; cursor: pointer; }
+  .vr-seg button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 0.5px rgba(0,0,0,.06); }
+  .vr-seg button:focus-visible, .vr-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .vr-funnel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px; }
+  @container (min-width: 640px) { .vr-funnel { grid-template-columns: repeat(4, 1fr); } }
+  .vr-inner { container-type: inline-size; }
+  .vr-stage { text-align: left; border: 0; font: inherit; color: inherit; cursor: pointer; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; min-width: 0; }
+  .vr-stage .k { font-size: 12px; color: var(--muted); }
+  .vr-stage .v { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .vr-stage .h { font-size: 12px; color: var(--muted); }
+  .vr-stage[aria-current="true"] { box-shadow: 0 0 0 2px var(--accent); }
+  .vr-title { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); margin: 22px 4px 8px; font-weight: 400; }
+  .vr-card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; container-type: inline-size; }
+  .vr-card-head { padding: 14px 16px 0; }
+  .vr-card-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .vr-card-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .vr-pad { padding: 12px 16px 14px; }
+  .vr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 12px; }
+  .vr-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @container (min-width: 640px) { .vr-stats { grid-template-columns: repeat(4, 1fr); } }
+  .vr-stat { padding: 12px 14px; }
+  .vr-stat .k { font-size: 12px; color: var(--muted); }
+  .vr-stat .v { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .vr-stat .h { font-size: 12px; color: var(--muted); }
+  .vr-chart { position: relative; min-height: 240px; padding: 8px 12px 6px; }
+  .vr-chart svg { display: block; overflow: visible; }
+  .vr-tick { fill: var(--muted); font: 11px var(--font); }
+  .vr-legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 6px 16px 0; font-size: 12px; color: var(--muted); }
+  .vr-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .vr-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: 6px 10px; font-size: 12px; white-space: nowrap; z-index: 2; }
+  .vr-tip .d { color: var(--muted); margin-bottom: 2px; }
+  .vr-tip .s { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .vr-hbars { padding: 10px 16px 14px; min-height: 60px; }
+  .vr-hb { display: grid; grid-template-columns: minmax(0, 12rem) 1fr 2.5rem; align-items: center; gap: 10px; padding: 5px 0; font-size: 13px; }
+  .vr-hb .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vr-hb .t { height: 8px; background: var(--fill); border-radius: 99px; overflow: hidden; }
+  .vr-hb .t span { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+  .vr-hb .n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .vr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 16px 4px; }
+  .vr-pill { appearance: none; -webkit-appearance: none; border: 0; background-color: var(--card); color: var(--accent); font: 600 14px/1 var(--font); padding: 8px 28px 8px 12px; border-radius: 99px; box-shadow: var(--shadow); cursor: pointer; max-width: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231e4d38' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 11px center; }
+  .vr-search { flex: 1 1 12rem; min-width: 0; border: 0; border-radius: 10px; background: var(--seg); color: var(--text); font: 14px var(--font); padding: 8px 12px; outline: none; }
+  .vr-count { font-size: 12px; color: var(--muted); }
+  .vr-tablewrap { max-height: 560px; overflow: auto; }
+  .vr table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .vr th, .vr td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 0.5px solid var(--sep); }
+  .vr th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--card); z-index: 1; white-space: nowrap; }
+  .vr td.name, .vr th.name { font-weight: 600; min-width: 9rem; }
+  .vr td.wrap { min-width: 9rem; max-width: 16rem; }
+  .vr td.notes > div { max-height: 5.6em; overflow: auto; white-space: pre-line; min-width: 14rem; color: #3a3a3c; font-size: 12px; }
+  .vr td.stale { color: var(--orange); font-weight: 600; }
+  .vr td.yes { color: var(--accent); font-weight: 600; }
+  .vr td.no { color: var(--red); }
+  .vr tr.today td { background: var(--accent-soft); }
+  @container (max-width: 700px) { .vr .opt { display: none; } }
+  .vr-plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .vr-plan-head .r { font-size: 12px; color: var(--muted); }
+  .vr-list { list-style: none; margin: 0; padding: 4px 0 6px; }
+  .vr-list li { padding: 10px 16px; position: relative; }
+  .vr-list li + li::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 0.5px solid var(--sep); }
+  .vr-list .a { display: inline-block; font-size: 11px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 99px; margin-bottom: 4px; }
+  .vr-list .t { font-weight: 600; }
+  .vr-list .w { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .vr-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; }
+  .vr-day.now { box-shadow: 0 0 0 2px var(--accent); }
+  .vr-day .dh { padding: 12px 16px 0; font-weight: 700; }
+  .vr-day .dh small { font-weight: 600; color: var(--accent); margin-left: 6px; font-size: 11px; text-transform: uppercase; }
+  .vr-fail { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 80px; color: var(--muted); font-size: 12px; }
+  .vr-fail::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--red); }
+  .vr-foot { font-size: 12px; color: var(--muted); margin: 8px 4px 0; }
+  [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+  [data-dash-source-state=empty] { color: transparent; }
+</style>
+
+<div class="vr"><div class="vr-inner">
+  <h1>Viaje recruiting pipeline</h1>
+  <p class="vr-take"><b data-draw="val" data-source="followup_count" data-field="n" data-row="0" class="dash-skeleton">—</b> people in school or licensing haven’t replied in 7+ days. Plan below refreshes every Friday.</p>
+
+  <div class="vr-funnel">
+    <button class="vr-stage" data-tab="finals" type="button"><div class="k">Final interviews</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=finals_upcoming" data-fetchpriority="high">—</div><div class="h">Booked, today onward</div></button>
+    <button class="vr-stage" data-tab="school" type="button"><div class="k">In school / testing</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=in_school" data-fetchpriority="high">—</div><div class="h">On the tab now</div></button>
+    <button class="vr-stage" data-tab="licensing" type="button"><div class="k">Passed exam / licensing</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=licensing" data-fetchpriority="high">—</div><div class="h">Waiting on licence or agent #</div></button>
+    <button class="vr-stage" data-tab="coded" type="button"><div class="k">Coded this month</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=coded_month" data-fetchpriority="high">—</div><div class="h">From the Coded tab</div></button>
+  </div>
+
+  <nav class="vr-seg" role="tablist" aria-label="Pipeline stage">
+    <button role="tab" data-tab="finals" id="tab-finals" aria-selected="true">Finals</button>
+    <button role="tab" data-tab="school" id="tab-school" aria-selected="false">In school</button>
+    <button role="tab" data-tab="licensing" id="tab-licensing" aria-selected="false">Licensing</button>
+    <button role="tab" data-tab="coded" id="tab-coded" aria-selected="false">Coded</button>
+    <button role="tab" data-tab="plan" id="tab-plan" aria-selected="false">Plan</button>
+  </nav>
+
+  <!-- FINALS -->
+  <section id="finals" class="vr-page">
+    <div class="vr-stats">
+      <div class="vr-card vr-stat"><div class="k">Booked, next 14 days</div><div class="v" data-draw="val" data-source="finals_rates" data-field="upcoming" data-row="0">—</div><div class="h">Final interviews ahead</div></div>
+      <div class="vr-card vr-stat"><div class="k">Booked, last 30 days</div><div class="v" data-draw="val" data-source="finals_rates" data-field="booked" data-row="0">—</div><div class="h">Interviews already held</div></div>
+      <div class="vr-card vr-stat"><div class="k">Show rate</div><div class="v" data-draw="val" data-fmt="pct" data-source="finals_rates" data-field="show_rate" data-row="0">—</div><div class="h">Show = Y, last 30 days</div></div>
+      <div class="vr-card vr-stat"><div class="k">Hire rate</div><div class="v" data-draw="val" data-fmt="pct" data-source="finals_rates" data-field="hire_rate" data-row="0">—</div><div class="h">Hired Y ÷ showed, last 30 days</div></div>
+    </div>
+
+    <div class="vr-title">Finals per week</div>
+    <div class="vr-card" id="finals-weekly">
+      <div class="vr-legend"><span><i data-swatch="0"></i>Booked</span><span><i data-swatch="1"></i>Showed</span><span><i data-swatch="2"></i>Hired</span></div>
+      <div class="vr-chart" data-draw="finals-chart" data-source="finals_weekly"></div>
+    </div>
+
+    <div class="vr-title">Final interview list</div>
+    <div class="vr-card" id="finals-list">
+      <div class="vr-tools">
+        <select class="vr-pill" id="finals-filter" aria-label="Which interviews">
+          <option value="upcoming">Upcoming</option>
+          <option value="recent">Last 14 days</option>
+          <option value="noshow">Rescheduling / no-show</option>
+          <option value="all">All</option>
+        </select>
+        <input class="vr-search" id="finals-search" type="search" placeholder="Search name, source, location" aria-label="Search finals">
+      </div>
+      <div class="vr-tablewrap">
+        <table data-source="finals" data-row-key="date,name">
+          <thead><tr><th data-field="date">Date</th><th data-field="name" class="name">Name</th><th data-field="source" class="opt">Source</th><th data-field="location" class="opt">Location</th><th data-field="show">Show</th><th data-field="hired" class="wrap">Hired / outcome</th></tr></thead>
+          <tbody data-draw="finals-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN SCHOOL -->
+  <section id="school" class="vr-page" hidden>
+    <div class="vr-grid">
+      <div class="vr-card">
+        <div class="vr-card-head"><h3>Where they are</h3><p>Sections of the In School / Testing tab</p></div>
+        <div class="vr-hbars" data-draw="hbars" data-src="school_groups" data-source="school_groups"></div>
+      </div>
+      <div class="vr-card">
+        <div class="vr-card-head"><h3>By direct manager</h3><p>In school and licensing, combined</p></div>
+        <div class="vr-hbars" data-draw="hbars" data-src="managers" data-source="managers"></div>
+      </div>
+    </div>
+    <div class="vr-title">Everyone in school or testing</div>
+    <div class="vr-card">
+      <div class="vr-tools">
+        <select class="vr-pill" data-draw="group-select" data-src="school_groups" data-for="school" data-source="school_groups" aria-label="Section"></select>
+        <input class="vr-search" data-search="school" type="search" placeholder="Search name, manager, notes" aria-label="Search in school">
+      </div>
+      <div class="vr-tablewrap">
+        <table data-source="school" data-row-key="name">
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group" class="wrap opt">Section</th><th data-field="hire_date">Hired</th><th data-field="last_response">Last contact</th><th data-field="school" class="opt">School</th><th data-field="progress" class="wrap">Progress</th><th data-field="exam_dates" class="wrap">Exam dates</th><th data-field="manager">Manager</th><th data-field="notes" class="notes opt">Notes</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="school"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vr-foot">Last contact in orange = no reply in 7+ days.</p>
+  </section>
+
+  <!-- LICENSING -->
+  <section id="licensing" class="vr-page" hidden>
+    <div class="vr-card">
+      <div class="vr-card-head"><h3>Licensing stages</h3><p>Sections of the Passed Exam / Admin / Agent # tab</p></div>
+      <div class="vr-hbars" data-draw="hbars" data-src="licensing_groups" data-source="licensing_groups"></div>
+    </div>
+    <div class="vr-title">Passed exams and licensing</div>
+    <div class="vr-card">
+      <div class="vr-tools">
+        <select class="vr-pill" data-draw="group-select" data-src="licensing_groups" data-for="licensing" data-source="licensing_groups" aria-label="Section"></select>
+        <input class="vr-search" data-search="licensing" type="search" placeholder="Search name, manager, notes" aria-label="Search licensing">
+      </div>
+      <div class="vr-tablewrap">
+        <table data-source="licensing" data-row-key="name">
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group" class="wrap opt">Stage</th><th data-field="last_response">Last contact</th><th data-field="fingerprints" class="opt">Fingerprints</th><th data-field="licence" class="wrap">Licence</th><th data-field="agent_no">Agent #</th><th data-field="manager">Manager</th><th data-field="notes2" class="notes opt">Notes</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="licensing"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODED -->
+  <section id="coded" class="vr-page" hidden>
+    <div class="vr-card">
+      <div class="vr-card-head"><h3>Coded per month</h3><p>Month sections of the Coded tab</p></div>
+      <div class="vr-hbars" data-draw="hbars" data-src="coded_by_month" data-source="coded_by_month"></div>
+    </div>
+    <div class="vr-title">Coded agents</div>
+    <div class="vr-card">
+      <div class="vr-tools">
+        <select class="vr-pill" data-draw="group-select" data-src="coded_by_month" data-for="coded" data-source="coded_by_month" aria-label="Month"></select>
+        <input class="vr-search" data-search="coded" type="search" placeholder="Search name, manager, agent #" aria-label="Search coded">
+      </div>
+      <div class="vr-tablewrap">
+        <table data-source="coded" data-row-key="name">
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group">Month</th><th data-field="coded_date">Coded</th><th data-field="agent_no">Agent #</th><th data-field="hire_date" class="opt">Hired</th><th data-field="manager">Manager</th><th data-field="state" class="opt">Prov / state</th><th data-field="source" class="opt">Source</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="coded"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan" class="vr-page" hidden>
+    <div class="vr-plan-head">
+      <div class="vr-title" style="margin-top:0">Activity plan · <span data-draw="val" data-source="plan" data-field="period" data-where="level=meta">—</span></div>
+      <div class="r">Refreshed <span data-draw="val" data-source="plan" data-field="refreshed" data-where="level=meta">—</span> · updates Fridays</div>
+    </div>
+    <div class="vr-grid">
+      <div class="vr-card">
+        <div class="vr-card-head"><h3>This month</h3><p data-draw="val" data-source="plan" data-field="period" data-where="level=month_label">—</p></div>
+        <ul class="vr-list" data-draw="plan-list" data-level="month" data-source="plan"></ul>
+      </div>
+      <div class="vr-card">
+        <div class="vr-card-head"><h3>This week</h3><p data-draw="val" data-source="plan" data-field="period" data-where="level=week_label">—</p></div>
+        <ul class="vr-list" data-draw="plan-list" data-level="week" data-source="plan"></ul>
+      </div>
+    </div>
+    <div class="vr-title">Day by day</div>
+    <div class="vr-days" data-draw="plan-days" data-source="plan"></div>
+
+    <div class="vr-title">Follow up now · no reply in 7+ days (live)</div>
+    <div class="vr-card">
+      <div class="vr-tablewrap">
+        <table data-source="followups" data-row-key="name">
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="stage">Tab</th><th data-field="group" class="wrap opt">Section</th><th data-field="last_response">Last contact</th><th data-field="days">Days</th><th data-field="manager">Manager</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="followups"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div></div>
+
+<script>
+/* ---------- Loaders: the sheet's cells as rows ---------- */
+const sheetLoader = (cols, opts) => ({ answer }) => {
+  const a = typeof answer === 'string' ? JSON.parse(answer) : answer;
+  if (!a || typeof a !== 'object') throw new Error('Google Sheets returned no data');
+  if (a.error) throw new Error(String(a.error.message || a.error));
+  const values = Array.isArray(a.values) ? a.values : [];
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (s) => {
+    const m = String(s || '').trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?/);
+    if (!m) return null;
+    const mo = +m[1], d = +m[2];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    let y = m[3] ? +m[3] : now.getFullYear();
+    if (y < 100) y += 2000;
+    if (!m[3] && mo > now.getMonth() + 2) y -= 1;
+    return `${y}-${pad(mo)}-${pad(d)}`;
+  };
+  const clean = (v) => String(v ?? '').replace(/\r/g, '').trim();
+  const rows = [];
+  let group = '';
+  for (let i = opts.headerRows; i < values.length; i++) {
+    const r = values[i] || [];
+    const name = clean(r[opts.nameCol]);
+    const first = clean(r[0]);
+    const filled = r.filter((c) => clean(c) !== '').length;
+    if (opts.sections && !name && first && filled === 1) { group = first; continue; }
+    if (!name) continue;
+    const o = opts.sections ? { group } : {};
+    cols.forEach((c, j) => { if (c) o[c] = clean(r[j]); });
+    for (const k of opts.dates || []) o[k + '_iso'] = iso(o[k]);
+    rows.push(o);
+  }
+  return rows;
+};
+const PEOPLE = ['hire_date','last_response','name',null,null,'source','state','school','progress','exam_dates','setup_kit','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes'];
+dash.loader('finals', { description: 'The SCHD FINALS cells as rows: first row names the columns, rows without a name are skipped, dates also as YYYY-MM-DD. Email and phone are left out.',
+  fn: sheetLoader([null,'date','name',null,null,'source','location','show','hired'], { headerRows: 1, nameCol: 2, dates: ['date'] }) });
+dash.loader('school', { description: 'The In School / Testing cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
+  fn: sheetLoader(PEOPLE, { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
+  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out.',
+  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+
+/* ---------- Calculations ---------- */
+dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], title: 'People at each stage', description: 'Finals booked from today on, everyone on the In School and Licensing tabs, and agents under this month’s heading on the Coded tab.',
+  fn: (finals, school, licensing, coded) => {
+    const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+    const today = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    const month = d.toLocaleString('en', { month: 'long' }).toLowerCase();
+    return [
+      { stage: 'finals_upcoming', n: finals.filter((r) => r.date_iso && r.date_iso >= today).length },
+      { stage: 'in_school', n: school.length },
+      { stage: 'licensing', n: licensing.length },
+      { stage: 'coded_month', n: coded.filter((r) => r.group.trim().toLowerCase() === month).length },
+    ];
+  } });
+
+dash.calc('finals_weekly', { inputs: ['finals'], title: 'Finals per week', description: 'Final interviews per week (Mon–Sun) for the last 8 weeks and any booked ahead: booked, showed (Show = Y), hired (Hired starts with Y).',
+  fn: (finals) => {
+    const p = (n) => String(n).padStart(2, '0');
+    const fmt = (d) => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    const monday = (s) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fmt(d); };
+    const lo = new Date(); lo.setDate(lo.getDate() - 56); const from = monday(fmt(lo));
+    const by = new Map();
+    for (const r of finals) {
+      if (!r.date_iso) continue;
+      const w = monday(r.date_iso); if (w < from) continue;
+      const g = by.get(w) || { week: w, booked: 0, showed: 0, hired: 0 };
+      g.booked++; if (/^y/i.test(r.show || '')) g.showed++; if (/^y\b/i.test((r.hired || '').trim())) g.hired++;
+      by.set(w, g);
+    }
+    return [...by.values()].sort((a, b) => (a.week < b.week ? -1 : 1));
+  } });
+
+dash.calc('finals_rates', { inputs: ['finals'], title: 'Finals show and hire rates', description: 'Of finals held in the last 30 days: how many were booked, the share that showed, and the share of those who showed that were hired; plus finals booked in the next 14 days.',
+  fn: (finals) => {
+    const p = (n) => String(n).padStart(2, '0');
+    const fmt = (d) => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    const now = new Date(); const today = fmt(now);
+    const a = new Date(now); a.setDate(a.getDate() - 30); const from = fmt(a);
+    const b = new Date(now); b.setDate(b.getDate() + 14); const to = fmt(b);
+    const past = finals.filter((r) => r.date_iso && r.date_iso >= from && r.date_iso < today);
+    const showed = past.filter((r) => /^y/i.test(r.show || '')).length;
+    const hired = past.filter((r) => /^y\b/i.test((r.hired || '').trim())).length;
+    return [{ booked: past.length, showed, hired, show_rate: past.length ? showed / past.length : null, hire_rate: showed ? hired / showed : null,
+      upcoming: finals.filter((r) => r.date_iso && r.date_iso >= today && r.date_iso <= to).length }];
+  } });
+
+const countBy = (rows) => { const m = new Map(); for (const r of rows) m.set(r.group || 'No section', (m.get(r.group || 'No section') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); };
+dash.calc('school_groups', { inputs: ['school'], title: 'In school by section', description: 'People under each section heading of the In School / Testing tab, in sheet order.',
+  fn: (school) => { const m = new Map(); for (const r of school) m.set(r.group || 'No section', (m.get(r.group || 'No section') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
+dash.calc('licensing_groups', { inputs: ['licensing'], title: 'Licensing by stage', description: 'People under each section heading of the Passed Exam / Admin / Agent # tab, in sheet order.',
+  fn: (licensing) => { const m = new Map(); for (const r of licensing) m.set(r.group || 'No section', (m.get(r.group || 'No section') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
+dash.calc('coded_by_month', { inputs: ['coded'], title: 'Coded per month', description: 'Agents under each month heading of the Coded tab, in sheet order.',
+  fn: (coded) => { const m = new Map(); for (const r of coded) m.set(r.group || 'No month', (m.get(r.group || 'No month') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
+
+dash.calc('managers', { inputs: ['school','licensing'], title: 'Open pipeline by manager', description: 'People in school or licensing per Direct Manager (blank = Unassigned), most first.',
+  fn: (school, licensing) => {
+    const m = new Map();
+    for (const r of [...school, ...licensing]) { const k = (r.manager || '').trim() || 'Unassigned'; m.set(k, (m.get(k) || 0) + 1); }
+    return [...m].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n);
+  } });
+
+dash.calc('followups', { inputs: ['school','licensing'], title: 'Overdue follow-ups', description: 'People in school or licensing whose Last Response / Meeting date is 7+ days ago or blank, longest first.',
+  fn: (school, licensing) => {
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const out = [];
+    const add = (rows, stage) => { for (const r of rows) {
+      const days = r.last_response_iso ? Math.round((now - new Date(r.last_response_iso + 'T00:00:00')) / 864e5) : null;
+      if (days === null || days >= 7) out.push({ name: r.name, stage, group: r.group, last_response: r.last_response, days, manager: r.manager });
+    } };
+    add(school, 'In school'); add(licensing, 'Licensing');
+    return out.sort((a, b) => (b.days ?? 1e9) - (a.days ?? 1e9));
+  } });
+dash.calc('followup_count', { inputs: ['followups'], title: 'Overdue follow-up count', description: 'How many people are on the overdue follow-up list.',
+  fn: (followups) => [{ n: followups.length }] });
+
+/* ---------- Page ---------- */
+const COLORS = ['#1e4d38', '#34c759', '#ff9500'];
+const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+const failLine = (el, d) => { if (d.status === 'error') { const f = document.createElement('div'); f.className = 'vr-fail'; f.textContent = 'Failed to load'; el.replaceChildren(f); } else el.replaceChildren(); };
+const localToday = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const state = { finals: 'upcoming', finalsQ: '', group: {}, q: {} };
+
+document.querySelectorAll('.vr-legend [data-swatch]').forEach((s) => { s.style.background = COLORS[+s.dataset.swatch]; });
+
+/* tabs */
+const TABS = ['finals','school','licensing','coded','plan'];
+const show = (name) => {
+  if (!TABS.includes(name)) return;
+  document.querySelectorAll('.vr-page').forEach((s) => { s.hidden = s.id !== name; });
+  document.querySelectorAll('.vr-seg [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  document.querySelectorAll('.vr-stage').forEach((b) => b.setAttribute('aria-current', String(b.dataset.tab === name)));
+  dash.setLink(name);
+};
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+show(TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'finals');
+
+/* values */
+dash.draw('val', (el) => {
+  const d = dash.data(el.dataset.source);
+  el.classList.toggle('dash-skeleton', d.status === 'loading');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  let row;
+  if (el.dataset.where) { const [k, v] = el.dataset.where.split('='); row = d.data.find((r) => String(r[k]) === decodeURIComponent(v)); }
+  else row = d.data[+(el.dataset.row || 0)];
+  const v = row ? row[el.dataset.field] : null;
+  if (v == null || v === '') el.textContent = '—';
+  else if (el.dataset.fmt === 'pct') el.textContent = d3.format('.0%')(v);
+  else el.textContent = typeof v === 'number' ? d3.format(',')(v) : String(v);
+});
+
+/* horizontal bars */
+dash.draw('hbars', (el) => {
+  const d = dash.data(el.dataset.src);
+  if (d.status !== 'ok') { failLine(el, d); return; }
+  const max = d3.max(d.data, (r) => r.n) || 1;
+  el.replaceChildren(...d.data.map((r) => {
+    const row = document.createElement('div'); row.className = 'vr-hb';
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = r.label; l.title = r.label;
+    const t = document.createElement('div'); t.className = 't'; const f = document.createElement('span'); f.style.width = (r.n / max * 100) + '%'; t.append(f);
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = d3.format(',')(r.n);
+    row.append(l, t, n); return row;
+  }));
+});
+
+/* section pickers */
+dash.draw('group-select', (sel) => {
+  const d = dash.data(sel.dataset.src);
+  const key = sel.dataset.for;
+  const all = key === 'coded' ? 'All months' : 'All sections';
+  sel.replaceChildren(new Option(all, ''), ...(d.status === 'ok' ? d.data : []).map((r) => new Option(`${r.label} (${r.n})`, r.label)));
+  sel.value = state.group[key] || '';
+  sel.onchange = () => { state.group[key] = sel.value; dash.draw('table-rows'); };
+});
+document.querySelectorAll('[data-search]').forEach((inp) => inp.addEventListener('input', () => { state.q[inp.dataset.search] = inp.value.trim().toLowerCase(); dash.draw('table-rows'); }));
+
+/* table filling */
+const fillTable = (tbody, rows, keyCols, decorate) => {
+  const ths = [...tbody.closest('table').querySelectorAll('thead th')];
+  tbody.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = keyCols.length === 1 ? String(r[keyCols[0]]) : keyCols.map((k) => encodeURIComponent(r[k] ?? '')).join(',');
+    for (const th of ths) {
+      const td = document.createElement('td'); td.className = th.className;
+      const v = r[th.dataset.field]; const text = v == null ? '' : String(v);
+      if (th.classList.contains('notes')) { const div = document.createElement('div'); div.textContent = text; td.append(div); }
+      else td.textContent = text;
+      if (decorate) decorate(td, th.dataset.field, r, tr);
+      tr.append(td);
+    }
+    return tr;
+  }));
+  requestAnimationFrame(() => tbody.querySelectorAll('td.notes > div').forEach((d) => { d.scrollTop = d.scrollHeight; }));
+};
+const staleMark = (td, f, r) => {
+  if (f === 'last_response') {
+    const days = r.last_response_iso ? (new Date(localToday() + 'T00:00:00') - new Date(r.last_response_iso + 'T00:00:00')) / 864e5 : null;
+    if (days === null || days >= 7) td.classList.add('stale');
+  }
+  if (f === 'days') td.classList.add('stale');
+};
+
+dash.draw('table-rows', (tbody) => {
+  const ds = tbody.dataset.ds;
+  const d = dash.data(ds);
+  if (d.status !== 'ok') { tbody.replaceChildren(); return; }
+  const g = state.group[ds] || '';
+  const q = state.q[ds] || '';
+  const rows = d.data.filter((r) => (!g || r.group === g) && (!q || Object.values(r).join(' ').toLowerCase().includes(q)));
+  fillTable(tbody, rows, ['name'], staleMark);
+});
+
+/* finals table */
+const finalsFilter = document.getElementById('finals-filter');
+const finalsSearch = document.getElementById('finals-search');
+if (finalsFilter) finalsFilter.addEventListener('change', () => { state.finals = finalsFilter.value; dash.draw('finals-rows'); });
+if (finalsSearch) finalsSearch.addEventListener('input', () => { state.finalsQ = finalsSearch.value.trim().toLowerCase(); dash.draw('finals-rows'); });
+dash.draw('finals-rows', (tbody) => {
+  const d = dash.data('finals');
+  if (d.status !== 'ok') { tbody.replaceChildren(); return; }
+  const today = localToday(); const from = addDays(today, -14);
+  let rows = d.data.filter((r) => {
+    if (state.finals === 'upcoming') return r.date_iso && r.date_iso >= today;
+    if (state.finals === 'recent') return r.date_iso && r.date_iso >= from && r.date_iso < today;
+    if (state.finals === 'noshow') return /resched|booking link|no show|not show/i.test(r.hired || '');
+    return true;
+  });
+  if (state.finalsQ) rows = rows.filter((r) => [r.name, r.source, r.location, r.hired].join(' ').toLowerCase().includes(state.finalsQ));
+  rows = rows.slice().sort((a, b) => state.finals === 'upcoming' ? (a.date_iso < b.date_iso ? -1 : 1) : (a.date_iso < b.date_iso ? 1 : -1));
+  fillTable(tbody, rows, ['date', 'name'], (td, f, r, tr) => {
+    if (f === 'show' || f === 'hired') { const v = (r[f] || '').trim(); if (/^y/i.test(v)) td.classList.add('yes'); else if (/^n\b/i.test(v)) td.classList.add('no'); }
+    if (f === 'date' && r.date_iso === today) tr.classList.add('today');
+  });
+});
+
+/* finals chart */
+dash.draw('finals-chart', (el) => {
+  const d = dash.data('finals_weekly');
+  if (d.status !== 'ok' || !d.data.length) { failLine(el, d); return; }
+  el.replaceChildren();
+  const rows = d.data; const series = ['booked', 'showed', 'hired']; const names = ['Booked', 'Showed', 'Hired'];
+  const W = Math.max(280, el.clientWidth - 24), H = 230, m = { t: 10, r: 6, b: 26, l: 30 };
+  const x = d3.scaleBand(rows.map((r) => r.week), [m.l, W - m.r]).padding(0.22);
+  const xi = d3.scaleBand(series, [0, x.bandwidth()]).padding(0.1);
+  const y = d3.scaleLinear([0, d3.max(rows, (r) => r.booked) || 1], [H - m.b, m.t]).nice();
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const yt = y.ticks(4).filter(Number.isInteger);
+  svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', '#e5e5ea');
+  svg.append('g').selectAll('text').data(yt).join('text').attr('class', 'vr-tick').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(d3.format('d'));
+  const fw = d3.timeFormat('%b %-d');
+  const fit = Math.max(1, Math.floor((W - m.l - m.r) / 52)); const every = Math.ceil(rows.length / fit);
+  svg.append('g').selectAll('text').data(rows.filter((r, i) => i % every === 0)).join('text').attr('class', 'vr-tick')
+    .attr('x', (r) => x(r.week) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((r) => fw(new Date(r.week + 'T00:00:00')));
+  const today = localToday();
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.week)},0)`);
+  const bw = Math.min(xi.bandwidth(), 28);
+  g.selectAll('rect.b').data((r) => series.map((s, i) => ({ s, i, v: r[s], future: r.week > today }))).join('rect').attr('class', 'b')
+    .attr('x', (p) => xi(p.s) + (xi.bandwidth() - bw) / 2).attr('width', bw).attr('y', (p) => y(p.v)).attr('height', (p) => Math.max(0, y(0) - y(p.v)))
+    .attr('rx', 3).attr('fill', (p) => COLORS[p.i]).attr('fill-opacity', (p) => (p.future ? 0.45 : 1));
+  const tip = document.createElement('div'); tip.className = 'vr-tip'; tip.hidden = true; el.append(tip);
+  g.append('rect').attr('y', m.t).attr('width', x.bandwidth()).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => {
+      const dt = document.createElement('div'); dt.className = 'd'; dt.textContent = 'Week of ' + d3.timeFormat('%b %-d, %Y')(new Date(r.week + 'T00:00:00'));
+      tip.replaceChildren(dt, ...series.map((s, i) => { const l = document.createElement('div'); const sw = document.createElement('span'); sw.className = 's'; sw.style.background = COLORS[i]; l.append(sw, `${names[i]}: ${r[s]}`); return l; }));
+      tip.hidden = false;
+      const box = el.getBoundingClientRect(); const px = ev.clientX - box.left; const tw = tip.offsetWidth;
+      tip.style.left = Math.max(4, Math.min(box.width - tw - 4, px + 12)) + 'px'; tip.style.top = '8px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+/* plan */
+const planItem = (r) => {
+  const li = document.createElement('li');
+  const a = document.createElement('span'); a.className = 'a'; a.textContent = r.area;
+  const t = document.createElement('div'); t.className = 't'; t.textContent = r.task;
+  li.append(a, t);
+  if (r.who) { const w = document.createElement('div'); w.className = 'w'; w.textContent = r.who; li.append(w); }
+  return li;
+};
+dash.draw('plan-list', (ul) => {
+  const d = dash.data('plan');
+  if (d.status !== 'ok') { failLine(ul, d); return; }
+  ul.replaceChildren(...d.data.filter((r) => r.level === ul.dataset.level).map(planItem));
+});
+dash.draw('plan-days', (el) => {
+  const d = dash.data('plan');
+  if (d.status !== 'ok') { failLine(el, d); return; }
+  const today = localToday();
+  const days = d3.groups(d.data.filter((r) => r.level === 'day'), (r) => r.day);
+  el.replaceChildren(...days.map(([day, items]) => {
+    const card = document.createElement('div'); card.className = 'vr-card vr-day' + (day === today ? ' now' : '');
+    const h = document.createElement('div'); h.className = 'dh'; h.textContent = items[0].day_label;
+    if (day === today) { const s = document.createElement('small'); s.textContent = 'Today'; h.append(s); }
+    const ul = document.createElement('ul'); ul.className = 'vr-list'; ul.append(...items.map(planItem));
+    card.append(h, ul); return card;
+  }));
+});
+</script>
