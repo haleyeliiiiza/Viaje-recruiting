@@ -158,16 +158,6 @@
       <div class="vr-card vr-stat"><div class="k">Hire rate</div><div class="v" data-draw="val" data-fmt="pct" data-source="finals_rates" data-field="hire_rate" data-row="0">—</div><div class="h">Hired Y ÷ showed, last 30 days</div></div>
     </div>
 
-    <div class="vr-title">Finals by week</div>
-    <div class="vr-card" id="finals-weekly">
-      <div class="vr-tablewrap">
-        <table data-source="finals_weekly" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Week</th><th data-field="booked">Booked</th><th data-field="showed">Showed</th><th data-field="hired">Hired</th><th data-field="hired_names" class="wrap">Hired (names)</th><th data-field="showed_names" class="wrap">Showed, not hired (names)</th></tr></thead>
-          <tbody data-draw="table-rows" data-ds="finals_weekly"></tbody>
-        </table>
-      </div>
-    </div>
-
     <div class="vr-title">Final interview list</div>
     <div class="vr-card" id="finals-list">
       <div class="vr-tools">
@@ -480,33 +470,6 @@ dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], tit
       { stage: 'licensing', n: licensing.length },
       { stage: 'coded_month', n: coded.filter((r) => r.group.trim().toLowerCase() === month).length },
     ];
-  } });
-
-dash.calc('finals_weekly', { inputs: ['finals'], title: 'Finals by week', description: 'Final interviews per week (Mon–Sun) for the last 8 weeks and any booked ahead, newest week first: booked, showed (Show = Y), hired (Hired starts with Y), with the names of who showed and who was hired.',
-  fn: (finals) => {
-    const p = (n) => String(n).padStart(2, '0');
-    const fmt = (d) => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-    const monday = (s) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fmt(d); };
-    const lo = new Date(); lo.setDate(lo.getDate() - 56); const from = monday(fmt(lo));
-    const clean = (n) => String(n || '').replace(/\s+/g, ' ').trim();
-    const by = new Map();
-    for (const r of finals) {
-      if (!r.date_iso) continue;
-      const w = monday(r.date_iso); if (w < from) continue;
-      const g = by.get(w) || { week: w, booked: 0, showed: 0, hired: 0, hiredNames: [], showedNames: [] };
-      g.booked++;
-      const showed = /^y/i.test(r.show || '');
-      const hired = /^y\b/i.test((r.hired || '').trim());
-      if (showed) g.showed++;
-      if (hired) { g.hired++; g.hiredNames.push(clean(r.name)); }
-      else if (showed) g.showedNames.push(clean(r.name));
-      by.set(w, g);
-    }
-    const label = (w) => 'Week of ' + new Date(w + 'T12:00:00').toLocaleString('en', { month: 'short', day: 'numeric' });
-    return [...by.values()].sort((a, b) => (a.week < b.week ? 1 : -1)).map((g) => ({
-      name: label(g.week), week: g.week, booked: g.booked, showed: g.showed, hired: g.hired,
-      hired_names: g.hiredNames.join(', '), showed_names: g.showedNames.join(', ')
-    }));
   } });
 
 dash.calc('finals_rates', { inputs: ['finals'], title: 'Finals show and hire rates', description: 'Of finals held in the last 30 days: how many were booked, the share that showed, and the share of those who showed that were hired; plus finals booked in the next 14 days and all finals dated this month.',
