@@ -244,6 +244,17 @@
 
   <!-- CANDIDATES -->
   <section id="candidates" class="vr-page" hidden>
+    <div class="vr-title" style="margin-top:0">Hires by manager and stage</div>
+    <div class="vr-card">
+      <div class="vr-tablewrap">
+        <table data-source="manager_stages" data-row-key="name">
+          <thead><tr><th data-field="name" class="name">Manager</th><th data-field="total">Total</th><th data-field="completed">Course done</th><th data-field="enrolled">In course</th><th data-field="cant_track">Can’t track</th><th data-field="not_applied">Licence not applied</th><th data-field="applied">Licence applied</th><th data-field="issued_wait">Licence, need agent #</th><th data-field="agent_ready">Ready to code</th><th data-field="coded">Coded this month</th><th data-field="mia">MIA</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="manager_stages"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vr-foot">Counts come from the section headings on each tab. Blank manager = Unassigned.</p>
+
     <div class="vr-card">
       <div class="vr-card-head"><h3>Everyone by category</h3><p>Pick a category to filter, or choose All to see everyone and sort</p></div>
       <div class="vr-hbars" data-draw="hbars" data-src="candidate_groups" data-source="candidate_groups"></div>
@@ -341,7 +352,8 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
   const a = typeof answer === 'string' ? JSON.parse(answer) : answer;
   if (!a || typeof a !== 'object') throw new Error('Google Sheets returned no data');
   if (a.error) throw new Error(String(a.error.message || a.error));
-  const values = Array.isArray(a.values) ? a.values : [];
+  let values = Array.isArray(a.values) ? a.values : [];
+  if (opts.drop) values = values.map((r) => (r || []).slice(opts.drop));
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (s) => {
@@ -379,7 +391,7 @@ dash.loader('school', { description: 'The In School / Testing cells as rows: eac
 dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
   fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out.',
-  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { headerRows: 1, nameCol: 2, sections: true, drop: 1, dates: ['hire_date','last_response'] }) });
 dash.loader('mia', { description: 'The Master MIA cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
   fn: sheetLoader(['hire_date','last_response','name',null,null,'source','state','school','progress','setup_kit','exam_dates','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes','fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 
@@ -497,6 +509,36 @@ dash.calc('candidates', { inputs: ['finals','school','licensing','coded','mia'],
   } });
 dash.calc('candidate_groups', { inputs: ['candidates'], title: 'Candidates by category', description: 'People in each category, in stage order.',
   fn: (c) => { const m = new Map(); for (const r of c) m.set(r.group, (m.get(r.group) || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
+dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], title: 'Hires by manager and stage', description: 'For each Direct Manager (blank = Unassigned): how many hires sit in each stage, using the section headings of the In School, Licensing, Coded (this month) and MIA tabs, plus a total row.',
+  fn: (school, licensing, coded, mia) => {
+    const month = new Date().toLocaleString('en-US', { month: 'long' }).toLowerCase();
+    const key = (tab, g) => {
+      g = (g || '').toLowerCase();
+      if (tab === 'mia') return 'mia';
+      if (tab === 'coded') return g.trim() === month ? 'coded' : null;
+      if (g.includes('completed pre')) return 'completed';
+      if (g.includes('enrolled in pre')) return 'enrolled';
+      if (g.includes("can't track")) return 'cant_track';
+      if (g.includes('have not applied')) return 'not_applied';
+      if (g.includes('applied for licence')) return 'applied';
+      if (g.includes('licence issued')) return 'issued_wait';
+      if (g.includes('agent #')) return 'agent_ready';
+      return null;
+    };
+    const cols = ['completed','enrolled','cant_track','not_applied','applied','issued_wait','agent_ready','coded','mia'];
+    const m = new Map();
+    const add = (rows, tab) => { for (const r of rows) {
+      const k = key(tab, r.group); if (!k) continue;
+      const who = (r.manager || '').trim() || 'Unassigned';
+      if (!m.has(who)) m.set(who, Object.fromEntries([['name', who], ['total', 0], ...cols.map((c) => [c, 0])]));
+      const o = m.get(who); o[k]++; o.total++;
+    } };
+    add(school, 'school'); add(licensing, 'licensing'); add(coded, 'coded'); add(mia, 'mia');
+    const rows = [...m.values()].sort((a, b) => b.total - a.total);
+    const tot = Object.fromEntries([['name', 'All managers'], ['total', 0], ...cols.map((c) => [c, 0])]);
+    for (const r of rows) for (const c of ['total', ...cols]) tot[c] += r[c];
+    return [...rows, tot];
+  } });
 dash.calc('alert_counts', { inputs: ['followups'], title: 'Alert counts', description: 'Urgent and watch counts on the reach-out list.',
   fn: (f) => [{ urgent: f.filter((r) => r.alert === 'Urgent').length, watch: f.filter((r) => r.alert === 'Watch').length }] });
 dash.calc('followup_count', { inputs: ['followups'], title: 'Overdue follow-up count', description: 'How many people are on the overdue follow-up list.',
