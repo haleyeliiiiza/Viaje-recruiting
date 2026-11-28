@@ -93,7 +93,7 @@
 
 <div class="vr"><div class="vr-inner">
   <h1>Viaje recruiting pipeline</h1>
-  <p class="vr-take"><b data-draw="val" data-source="followup_count" data-field="n" data-row="0" class="dash-skeleton">—</b> people need outreach this week (final no-shows, or no reply in 7+ days). See the ACTIVITY PLAN tab.</p>
+  <p class="vr-take"><b data-draw="val" data-source="followup_count" data-field="n" data-row="0" class="dash-skeleton">—</b> people need outreach this week — <b data-draw="val" data-source="alert_counts" data-field="urgent" data-row="0" class="dash-skeleton">—</b> urgent (no-show finals, or silent 14+ days). See the ACTIVITY PLAN tab.</p>
 
   <div class="vr-funnel">
     <button class="vr-stage" data-tab="finals" type="button"><div class="k">Final interviews</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=finals_upcoming" data-fetchpriority="high">—</div><div class="h">Booked, today onward</div></button>
@@ -247,11 +247,23 @@
     <div class="vr-card">
       <div class="vr-tablewrap">
         <table data-source="followups" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="reason" class="wrap">Why</th><th data-field="stage">Tab</th><th data-field="group" class="wrap opt">Section</th><th data-field="last_response">Last contact / final</th><th data-field="days">Days</th><th data-field="manager">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="alert">Alert</th><th data-field="who">Who</th><th data-field="reason" class="wrap">Why</th><th data-field="stage">Tab</th><th data-field="group" class="wrap opt">Section</th><th data-field="last_response">Last contact / final</th><th data-field="days">Days</th><th data-field="manager">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="followups"></tbody>
         </table>
       </div>
     </div>
+
+    <div class="vr-title">Days in stage · everyone on the tabs</div>
+    <div class="vr-card">
+      <div class="vr-tools"><input class="vr-search" data-search="stage_days" type="search" placeholder="Search name, stage, manager" aria-label="Search days in stage"></div>
+      <div class="vr-tablewrap">
+        <table data-source="stage_days" data-row-key="name,tab">
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="tab">Tab</th><th data-field="group" class="wrap">Stage</th><th data-field="hire_date" class="opt">Hired</th><th data-field="days_hire">Days since hire</th><th data-field="days_contact">Days since contact</th><th data-field="manager">Manager</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="stage_days"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vr-foot">Days since hire stands in for days in stage until the sheet records a stage-entered date.</p>
 
     <div class="vr-grid">
       <div class="vr-card">
@@ -379,23 +391,42 @@ dash.calc('managers', { inputs: ['school','licensing'], title: 'Open pipeline by
     return [...m].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n);
   } });
 
-dash.calc('followups', { inputs: ['school','licensing','finals'], title: 'Reach out this week', description: 'Who needs outreach: final-interview no-shows from the last 14 days (Show = N), plus people in school or licensing whose Last Response / Meeting date is 7+ days ago or blank. No-shows first, then longest silent.',
+const sinceDay = (iso) => { if (!iso) return null; const n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((n - new Date(iso + 'T00:00:00')) / 864e5); };
+dash.calc('followups', { inputs: ['school','licensing','finals'], title: 'Reach out this week', description: 'Who needs outreach and why. Candidates: final-interview no-shows from the last 14 days (Show = N). Hires: people in school or licensing with no reply in 7+ days (urgent at 14+), course finished with no exam date, course not trackable, licence not applied for, or 30+ days since hire still enrolled. Alerts first, longest first.',
   fn: (school, licensing, finals) => {
-    const now = new Date(); now.setHours(0, 0, 0, 0);
-    const since = (iso) => iso ? Math.round((now - new Date(iso + 'T00:00:00')) / 864e5) : null;
     const out = [];
     for (const r of finals) {
-      const days = since(r.date_iso);
-      if (/^n/i.test(r.show || '') && days !== null && days >= 0 && days <= 14) out.push({ name: r.name, reason: 'Missed final', stage: 'Finals', group: '', last_response: r.date, days, manager: '' });
+      const days = sinceDay(r.date_iso);
+      if (/^n/i.test(r.show || '') && days !== null && days >= 0 && days <= 14) out.push({ name: r.name, who: 'Candidate', alert: 'Urgent', reason: 'Missed final interview', stage: 'Finals', group: '', last_response: r.date, days, manager: '' });
     }
     const add = (rows, stage) => { for (const r of rows) {
-      const days = since(r.last_response_iso);
-      if (days === null || days >= 7) out.push({ name: r.name, reason: 'No reply 7+ days', stage, group: r.group, last_response: r.last_response, days, manager: r.manager });
+      const days = sinceDay(r.last_response_iso);
+      const g = (r.group || '').toLowerCase();
+      const hireDays = sinceDay(r.hire_date_iso);
+      const why = [];
+      let level = '';
+      if (days === null) { why.push('No last-contact date'); level = 'Watch'; }
+      else if (days >= 14) { why.push('No reply ' + days + ' days'); level = 'Urgent'; }
+      else if (days >= 7) { why.push('No reply ' + days + ' days'); level = 'Watch'; }
+      if (g.includes('completed pre') && !r.exam_dates) { why.push('Course done, no exam booked'); level = level || 'Watch'; }
+      if (g.includes("can't track")) { why.push('Course can’t be tracked'); level = level || 'Watch'; }
+      if (g.includes('have not applied')) { why.push('Licence not applied for'); level = level || 'Watch'; }
+      if (g.includes('enrolled in pre') && hireDays !== null && hireDays >= 30) { why.push(hireDays + ' days since hire, still in course'); level = level || 'Watch'; }
+      if (why.length) out.push({ name: r.name, who: 'Hire', alert: level, reason: why.join(' · '), stage, group: r.group, last_response: r.last_response, days, manager: r.manager });
     } };
     add(school, 'In school'); add(licensing, 'Licensing');
-    const rank = (r) => r.reason === 'Missed final' ? 0 : 1;
+    const rank = (r) => (r.alert === 'Urgent' ? 0 : 1);
     return out.sort((a, b) => rank(a) - rank(b) || (b.days ?? 1e9) - (a.days ?? 1e9));
   } });
+dash.calc('stage_days', { inputs: ['school','licensing','coded','mia'], title: 'Days in stage', description: 'Everyone on the In School, Licensing, Coded and MIA tabs with their section (stage), days since hire and days since last contact. True days-in-stage needs a stage-entered date, which the sheet does not have yet; days since hire is the stand-in.',
+  fn: (school, licensing, coded, mia) => {
+    const out = [];
+    const add = (rows, tab) => { for (const r of rows) out.push({ name: r.name, tab, group: r.group, hire_date: r.hire_date, days_hire: sinceDay(r.hire_date_iso), days_contact: sinceDay(r.last_response_iso), manager: r.manager }); };
+    add(school, 'In school'); add(licensing, 'Licensing'); add(coded, 'Coded'); add(mia, 'MIA');
+    return out.sort((a, b) => (b.days_hire ?? -1) - (a.days_hire ?? -1));
+  } });
+dash.calc('alert_counts', { inputs: ['followups'], title: 'Alert counts', description: 'Urgent and watch counts on the reach-out list.',
+  fn: (f) => [{ urgent: f.filter((r) => r.alert === 'Urgent').length, watch: f.filter((r) => r.alert === 'Watch').length }] });
 dash.calc('followup_count', { inputs: ['followups'], title: 'Overdue follow-up count', description: 'How many people are on the overdue follow-up list.',
   fn: (followups) => [{ n: followups.length }] });
 
@@ -483,7 +514,9 @@ const staleMark = (td, f, r) => {
     const days = r.last_response_iso ? (new Date(localToday() + 'T00:00:00') - new Date(r.last_response_iso + 'T00:00:00')) / 864e5 : null;
     if (days === null || days >= 7) td.classList.add('stale');
   }
-  if (f === 'days') td.classList.add('stale');
+  if (f === 'days' && r.alert) td.classList.add('stale');
+  if (f === 'alert') { td.style.fontWeight = '600'; td.style.color = r.alert === 'Urgent' ? 'var(--red)' : 'var(--orange)'; }
+  if (f === 'days_contact' && (r.days_contact === null || r.days_contact >= 7) && r.tab !== 'MIA' && r.tab !== 'Coded') td.classList.add('stale');
 };
 
 dash.draw('table-rows', (tbody) => {
