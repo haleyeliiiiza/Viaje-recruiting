@@ -11,7 +11,7 @@ The tab bar mirrors the workbook's tabs, same names and colours:
 - **MASTER- PASSED EXAM- ADMIN-AGENT #** (magenta) – passed exams, licence and agent # stages
 - **CODED** (cyan) – coded agents per month
 - **MASTER MIA** (red) – inactive / paused people, by section
-- **Activity plan** (right of the bar) – monthly, weekly and daily plan, rewritten every Friday, plus a live list of people with no reply in 7+ days
+- **ACTIVITY PLAN** (blue) – a live “Reach out this week” list (final no-shows from the last 14 days, plus people with no reply in 7+ days), then the monthly, weekly and daily plan rewritten every Friday
 
 ## Files
 - `dashboard/index.html` – the dashboard page (runs inside the Claude Dashboard artifact; it uses that runtime's `dash` API, so it doesn't open as a standalone web page)
