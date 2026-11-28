@@ -420,6 +420,8 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const iso = (s) => {
+    const my = String(s || '').trim().match(/^(\d{1,2})\s*\/\s*(20\d{2})$/);
+    if (my) return `${my[2]}-${pad(+my[1])}-01`;
     const m = String(s || '').trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{2,4}))?/);
     if (!m) return null;
     const mo = +m[1], d = +m[2];
@@ -442,21 +444,24 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
     const o = opts.sections ? { group } : {};
     cols.forEach((c, j) => { if (c) o[c] = clean(r[j]); });
     for (const k of opts.dates || []) o[k + '_iso'] = iso(o[k]);
+    if (o.hire_date && /^(inactive|released|removed|active|agents in training)$/i.test(o.hire_date)) continue;
+    const firstDate = (opts.dates || [])[0];
+    if (opts.since && firstDate && o[firstDate + '_iso'] && o[firstDate + '_iso'] < opts.since) continue;
     rows.push(o);
   }
   return rows;
 };
 const PEOPLE = ['hire_date','last_response','name',null,null,'source','state','school','progress','exam_dates','setup_kit','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes'];
-dash.loader('finals', { description: 'The SCHD FINALS cells as rows: first row names the columns, rows without a name are skipped, dates also as YYYY-MM-DD. Email and phone are left out.',
-  fn: sheetLoader([null,'date','name',null,null,'source','location','show','hired'], { headerRows: 1, nameCol: 2, dates: ['date'] }) });
-dash.loader('school', { description: 'The In School / Testing cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
-  fn: sheetLoader(PEOPLE, { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
-dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
-  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
-dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out.',
-  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { headerRows: 1, nameCol: 2, sections: true, drop: 1, dates: ['hire_date','last_response'] }) });
-dash.loader('mia', { description: 'The Master MIA cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
-  fn: sheetLoader(['hire_date','last_response','name',null,null,'source','state','school','progress','setup_kit','exam_dates','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes','fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+dash.loader('finals', { description: 'The SCHD FINALS cells as rows: first row names the columns, rows without a name are skipped, dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
+  fn: sheetLoader([null,'date','name',null,null,'source','location','show','hired'], { since: '2026-01-01', headerRows: 1, nameCol: 2, dates: ['date'] }) });
+dash.loader('school', { description: 'The In School / Testing cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
+  fn: sheetLoader(PEOPLE, { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
+  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
+  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, drop: 1, dates: ['hire_date','last_response'] }) });
+dash.loader('mia', { description: 'The Master MIA cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
+  fn: sheetLoader(['hire_date','last_response','name',null,null,'source','state','school','progress','setup_kit','exam_dates','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes','fingerprints','licence','agent_no','notes2'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 
 /* ---------- Calculations ---------- */
 dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], title: 'People at each stage', description: 'All finals dated this week (Monday to Sunday); finals this month with Show = Y; people whose Hire Date falls in this month on the In School, Licensing or Coded tab (each name counted once); everyone on the In School and Licensing tabs, and agents under this month’s heading on the Coded tab.',

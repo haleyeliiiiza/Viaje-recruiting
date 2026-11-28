@@ -30,6 +30,9 @@ Needs a stage-entered date per person. Plan: a `Stage Log` tab, one row per pers
 Lists to include: finished school, passed exams, applied for licence, licence issued,
 agent # applied for, agent # issued, coded.
 
+## Scope
+Ignore anyone dated before Jan 1, 2026 (hire date, or interview date for finals).
+
 ## Delivery
 Subject: `AO Kaizen Recruiting Weekly Report: <week dates>`, e.g. `AO Kaizen Recruiting Weekly Report: Nov 23 - 27, 2026`.
 Draft in Gmail first. Send to management only after the user approves recipients and layout.
