@@ -20,7 +20,8 @@
   .vr-seg button[aria-selected="true"] { background: #fff; color: #1a73e8; font-weight: 600; box-shadow: 0 -1px 0 var(--border), 1px 0 0 var(--border), -1px 0 0 var(--border); }
   .vr-seg button:focus-visible, .vr-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .vr-funnel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px; }
-  @container (min-width: 640px) { .vr-funnel { grid-template-columns: repeat(4, 1fr); } }
+  @container (min-width: 640px) { .vr-funnel { grid-template-columns: repeat(3, 1fr); } }
+  @container (min-width: 1000px) { .vr-funnel { grid-template-columns: repeat(6, 1fr); } }
   .vr-inner { container-type: inline-size; }
   .vr-stage { text-align: left; border: 0; font: inherit; color: inherit; cursor: pointer; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; min-width: 0; }
   .vr-stage .k { font-size: 12px; color: var(--muted); }
@@ -87,6 +88,9 @@
     .vr td.notes { display: block; text-align: left; }
     .vr td.notes::before { display: block; margin-bottom: 2px; }
     .vr td.notes > div { min-width: 0; max-height: 7em; }
+    .vr tr.gh { padding: 0; background: var(--fill); }
+    .vr tr.gh td.gh-cell { display: block; text-align: left; padding: 7px 14px; }
+    .vr tr.gh td.gh-cell::before { content: none; }
     .vr-hb { grid-template-columns: minmax(0, 7.5rem) 1fr 2rem; gap: 8px; }
     .vr-hb .l { white-space: normal; }
   }
@@ -97,6 +101,11 @@
     .vr-tools { flex-direction: column; align-items: stretch; }
     .vr-tools .vr-pill, .vr-tools .vr-search { width: 100%; flex: none; }
   }
+  @container (max-width: 700px) { .vr .vr-finals-table.is-upcoming td.up-keep { display: flex; } .vr .vr-finals-table.is-upcoming td.up-hide { display: none; } }
+  .vr .vr-finals-table.is-upcoming .up-hide { display: none; }
+  .vr .vr-finals-table.is-upcoming .up-keep { display: table-cell; }
+  .vr tr.gh td { background: var(--fill); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; padding: 7px 10px; }
+  .vr tr.gh td b { color: var(--text); font-weight: 600; margin-left: 6px; }
   .vr-plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .vr-plan-head .r { font-size: 12px; color: var(--muted); }
   .vr-list { list-style: none; margin: 0; padding: 4px 0 6px; }
@@ -117,11 +126,13 @@
 </style>
 
 <div class="vr"><div class="vr-inner">
-  <h1>Viaje recruiting pipeline</h1>
+  <h1>AO Kaizen Pipeline</h1>
   <p class="vr-take"><b data-draw="val" data-source="followup_count" data-field="n" data-row="0" class="dash-skeleton">—</b> people need outreach this week — <b data-draw="val" data-source="alert_counts" data-field="urgent" data-row="0" class="dash-skeleton">—</b> urgent (no-show finals, or silent 14+ days). See the ACTIVITY PLAN tab.</p>
 
   <div class="vr-funnel">
-    <button class="vr-stage" data-tab="finals" type="button"><div class="k">Final interviews</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=finals_upcoming" data-fetchpriority="high">—</div><div class="h">Booked, today onward</div></button>
+    <button class="vr-stage" data-tab="finals" type="button"><div class="k">Final interviews this week</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=finals_week" data-fetchpriority="high">—</div><div class="h">Booked Mon – Sun, <span data-draw="val" data-source="stage_counts" data-field="label" data-where="stage=finals_week">—</span></div></button>
+    <button class="vr-stage" data-tab="finals" type="button"><div class="k">Finals showed this month</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=finals_showed_month" data-fetchpriority="high">—</div><div class="h">Show = Y in <span data-draw="val" data-source="stage_counts" data-field="label" data-where="stage=finals_showed_month">—</span></div></button>
+    <button class="vr-stage" data-tab="school" type="button"><div class="k">Hired this month</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=hired_month" data-fetchpriority="high">—</div><div class="h">Hire date in <span data-draw="val" data-source="stage_counts" data-field="label" data-where="stage=hired_month">—</span></div></button>
     <button class="vr-stage" data-tab="school" type="button"><div class="k">In school / testing</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=in_school" data-fetchpriority="high">—</div><div class="h">On the tab now</div></button>
     <button class="vr-stage" data-tab="licensing" type="button"><div class="k">Passed exam / licensing</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=licensing" data-fetchpriority="high">—</div><div class="h">Waiting on licence or agent #</div></button>
     <button class="vr-stage" data-tab="coded" type="button"><div class="k">Coded this month</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=coded_month" data-fetchpriority="high">—</div><div class="h">From the Coded tab</div></button>
@@ -141,7 +152,7 @@
   <section id="finals" class="vr-page">
     <div class="vr-stats">
       <div class="vr-card vr-stat"><div class="k">Booked, next 14 days</div><div class="v" data-draw="val" data-source="finals_rates" data-field="upcoming" data-row="0">—</div><div class="h">Final interviews ahead</div></div>
-      <div class="vr-card vr-stat"><div class="k">Booked, last 30 days</div><div class="v" data-draw="val" data-source="finals_rates" data-field="booked" data-row="0">—</div><div class="h">Interviews already held</div></div>
+      <div class="vr-card vr-stat"><div class="k">Booked this month</div><div class="v" data-draw="val" data-source="finals_rates" data-field="booked_month" data-row="0">—</div><div class="h">Final interviews dated in <span data-draw="val" data-source="finals_rates" data-field="month" data-row="0">—</span></div></div>
       <div class="vr-card vr-stat"><div class="k">Show rate</div><div class="v" data-draw="val" data-fmt="pct" data-source="finals_rates" data-field="show_rate" data-row="0">—</div><div class="h">Show = Y, last 30 days</div></div>
       <div class="vr-card vr-stat"><div class="k">Hire rate</div><div class="v" data-draw="val" data-fmt="pct" data-source="finals_rates" data-field="hire_rate" data-row="0">—</div><div class="h">Hired Y ÷ showed, last 30 days</div></div>
     </div>
@@ -161,11 +172,16 @@
           <option value="noshow">Rescheduling / no-show</option>
           <option value="all">All</option>
         </select>
+        <select class="vr-pill" id="finals-org" aria-label="Organize by">
+          <option value="">Organize: by date</option>
+          <option value="month">Organize: by month</option>
+          <option value="week">Organize: by week</option>
+        </select>
         <input class="vr-search" id="finals-search" type="search" placeholder="Search name, source, location" aria-label="Search finals">
       </div>
       <div class="vr-tablewrap">
-        <table data-source="finals" data-row-key="date,name">
-          <thead><tr><th data-field="date">Date</th><th data-field="name" class="name">Name</th><th data-field="source" class="opt">Source</th><th data-field="location" class="opt">Location</th><th data-field="show">Show</th><th data-field="hired" class="wrap">Hired / outcome</th></tr></thead>
+        <table class="vr-finals-table is-upcoming" data-source="finals" data-row-key="date,name">
+          <thead><tr><th data-field="date">Date</th><th data-field="name" class="name">Name</th><th data-field="source" class="opt up-keep">Source</th><th data-field="location" class="opt up-keep">Province / State</th><th data-field="show" class="up-hide">Show</th><th data-field="hired" class="wrap up-hide">Hired / outcome</th></tr></thead>
           <tbody data-draw="finals-rows"></tbody>
         </table>
       </div>
@@ -188,6 +204,12 @@
     <div class="vr-card">
       <div class="vr-tools">
         <select class="vr-pill" data-draw="group-select" data-src="school_groups" data-for="school" data-source="school_groups" aria-label="Section"></select>
+        <select class="vr-pill" data-organize-for="school" aria-label="Organize by">
+          <option value="">Organize: by stage</option>
+          <option value="month">Organize: by hire month</option>
+          <option value="week">Organize: by hire week</option>
+          <option value="progress">Organize: by course progress</option>
+        </select>
         <input class="vr-search" data-search="school" type="search" placeholder="Search name, manager, notes" aria-label="Search in school">
       </div>
       <div class="vr-tablewrap">
@@ -210,6 +232,12 @@
     <div class="vr-card">
       <div class="vr-tools">
         <select class="vr-pill" data-draw="group-select" data-src="licensing_groups" data-for="licensing" data-source="licensing_groups" aria-label="Section"></select>
+        <select class="vr-pill" data-organize-for="licensing" aria-label="Organize by">
+          <option value="">Organize: by stage</option>
+          <option value="month">Organize: by hire month</option>
+          <option value="week">Organize: by hire week</option>
+          <option value="progress">Organize: by course progress</option>
+        </select>
         <input class="vr-search" data-search="licensing" type="search" placeholder="Search name, manager, notes" aria-label="Search licensing">
       </div>
       <div class="vr-tablewrap">
@@ -231,6 +259,12 @@
     <div class="vr-card">
       <div class="vr-tools">
         <select class="vr-pill" data-draw="group-select" data-src="coded_by_month" data-for="coded" data-source="coded_by_month" aria-label="Month"></select>
+        <select class="vr-pill" data-organize-for="coded" aria-label="Organize by">
+          <option value="">Organize: by month coded</option>
+          <option value="month">Organize: by hire month</option>
+          <option value="week">Organize: by hire week</option>
+          <option value="progress">Organize: by course progress</option>
+        </select>
         <input class="vr-search" data-search="coded" type="search" placeholder="Search name, manager, agent #" aria-label="Search coded">
       </div>
       <div class="vr-tablewrap">
@@ -263,6 +297,12 @@
     <div class="vr-card">
       <div class="vr-tools">
         <select class="vr-pill" data-draw="group-select" data-src="candidate_groups" data-for="candidates" data-source="candidate_groups" aria-label="Category"></select>
+        <select class="vr-pill" data-organize-for="candidates" aria-label="Organize by">
+          <option value="">Organize: by category</option>
+          <option value="month">Organize: by hire month</option>
+          <option value="week">Organize: by hire week</option>
+          <option value="progress">Organize: by course progress</option>
+        </select>
         <select class="vr-pill" data-sort-for="candidates" aria-label="Sort by">
           <option value="">Sort: category</option>
           <option value="name">Sort: name A–Z</option>
@@ -291,6 +331,12 @@
     <div class="vr-card">
       <div class="vr-tools">
         <select class="vr-pill" data-draw="group-select" data-src="mia_groups" data-for="mia" data-source="mia_groups" aria-label="Section"></select>
+        <select class="vr-pill" data-organize-for="mia" aria-label="Organize by">
+          <option value="">Organize: by section</option>
+          <option value="month">Organize: by hire month</option>
+          <option value="week">Organize: by hire week</option>
+          <option value="progress">Organize: by course progress</option>
+        </select>
         <input class="vr-search" data-search="mia" type="search" placeholder="Search name, manager, notes" aria-label="Search MIA">
       </div>
       <div class="vr-tablewrap">
@@ -320,7 +366,14 @@
 
     <div class="vr-title">Days in stage · everyone on the tabs</div>
     <div class="vr-card">
-      <div class="vr-tools"><input class="vr-search" data-search="stage_days" type="search" placeholder="Search name, stage, manager" aria-label="Search days in stage"></div>
+      <div class="vr-tools">
+        <select class="vr-pill" data-organize-for="stage_days" aria-label="Organize by">
+          <option value="">Organize: by hire date (longest first)</option>
+          <option value="month">Organize: by hire month</option>
+          <option value="week">Organize: by hire week</option>
+          <option value="progress">Organize: by course progress</option>
+        </select>
+        <input class="vr-search" data-search="stage_days" type="search" placeholder="Search name, stage, manager" aria-label="Search days in stage"></div>
       <div class="vr-tablewrap">
         <table data-source="stage_days" data-row-key="name,tab">
           <thead><tr><th data-field="name" class="name">Name</th><th data-field="tab">Tab</th><th data-field="group" class="wrap">Stage</th><th data-field="hire_date" class="opt">Hired</th><th data-field="days_hire">Days since hire</th><th data-field="days_contact">Days since contact</th><th data-field="manager">Manager</th></tr></thead>
@@ -396,13 +449,21 @@ dash.loader('mia', { description: 'The Master MIA cells as rows: each section he
   fn: sheetLoader(['hire_date','last_response','name',null,null,'source','state','school','progress','setup_kit','exam_dates','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes','fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 
 /* ---------- Calculations ---------- */
-dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], title: 'People at each stage', description: 'Finals booked from today on, everyone on the In School and Licensing tabs, and agents under this month’s heading on the Coded tab.',
+dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], title: 'People at each stage', description: 'All finals dated this week (Monday to Sunday); finals this month with Show = Y; people whose Hire Date falls in this month on the In School, Licensing or Coded tab (each name counted once); everyone on the In School and Licensing tabs, and agents under this month’s heading on the Coded tab.',
   fn: (finals, school, licensing, coded) => {
     const d = new Date(); const p = (n) => String(n).padStart(2, '0');
-    const today = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    const fmt = (x) => `${x.getFullYear()}-${p(x.getMonth() + 1)}-${p(x.getDate())}`;
+    const mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+    const from = fmt(mon), to = fmt(sun);
+    const short = (x) => x.toLocaleString('en', { month: 'short', day: 'numeric' });
     const month = d.toLocaleString('en', { month: 'long' }).toLowerCase();
     return [
-      { stage: 'finals_upcoming', n: finals.filter((r) => r.date_iso && r.date_iso >= today).length },
+      { stage: 'finals_week', n: finals.filter((r) => r.date_iso && r.date_iso >= from && r.date_iso <= to).length, label: `${short(mon)} – ${short(sun)}` },
+      { stage: 'finals_showed_month', label: d.toLocaleString('en', { month: 'long' }),
+        n: finals.filter((r) => r.date_iso && r.date_iso.startsWith(`${d.getFullYear()}-${p(d.getMonth() + 1)}`) && /^y/i.test((r.show || '').trim())).length },
+      { stage: 'hired_month', label: d.toLocaleString('en', { month: 'long' }),
+        n: new Set([...school, ...licensing, ...coded].filter((r) => r.hire_date_iso && r.hire_date_iso.startsWith(`${d.getFullYear()}-${p(d.getMonth() + 1)}`)).map((r) => r.name.toLowerCase().replace(/\s+/g, ' '))).size },
       { stage: 'in_school', n: school.length },
       { stage: 'licensing', n: licensing.length },
       { stage: 'coded_month', n: coded.filter((r) => r.group.trim().toLowerCase() === month).length },
@@ -426,7 +487,7 @@ dash.calc('finals_weekly', { inputs: ['finals'], title: 'Finals per week', descr
     return [...by.values()].sort((a, b) => (a.week < b.week ? -1 : 1));
   } });
 
-dash.calc('finals_rates', { inputs: ['finals'], title: 'Finals show and hire rates', description: 'Of finals held in the last 30 days: how many were booked, the share that showed, and the share of those who showed that were hired; plus finals booked in the next 14 days.',
+dash.calc('finals_rates', { inputs: ['finals'], title: 'Finals show and hire rates', description: 'Of finals held in the last 30 days: how many were booked, the share that showed, and the share of those who showed that were hired; plus finals booked in the next 14 days and all finals dated this month.',
   fn: (finals) => {
     const p = (n) => String(n).padStart(2, '0');
     const fmt = (d) => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
@@ -436,7 +497,10 @@ dash.calc('finals_rates', { inputs: ['finals'], title: 'Finals show and hire rat
     const past = finals.filter((r) => r.date_iso && r.date_iso >= from && r.date_iso < today);
     const showed = past.filter((r) => /^y/i.test(r.show || '')).length;
     const hired = past.filter((r) => /^y\b/i.test((r.hired || '').trim())).length;
-    return [{ booked: past.length, showed, hired, show_rate: past.length ? showed / past.length : null, hire_rate: showed ? hired / showed : null,
+    const ym = today.slice(0, 7);
+    return [{ booked: past.length, showed, hired,
+      booked_month: finals.filter((r) => r.date_iso && r.date_iso.startsWith(ym)).length,
+      month: now.toLocaleString('en', { month: 'long' }), show_rate: past.length ? showed / past.length : null, hire_rate: showed ? hired / showed : null,
       upcoming: finals.filter((r) => r.date_iso && r.date_iso >= today && r.date_iso <= to).length }];
   } });
 
@@ -487,7 +551,7 @@ dash.calc('followups', { inputs: ['school','licensing','finals'], title: 'Reach 
 dash.calc('stage_days', { inputs: ['school','licensing','coded','mia'], title: 'Days in stage', description: 'Everyone on the In School, Licensing, Coded and MIA tabs with their section (stage), days since hire and days since last contact. True days-in-stage needs a stage-entered date, which the sheet does not have yet; days since hire is the stand-in.',
   fn: (school, licensing, coded, mia) => {
     const out = [];
-    const add = (rows, tab) => { for (const r of rows) out.push({ name: r.name, tab, group: r.group, hire_date: r.hire_date, days_hire: sinceDay(r.hire_date_iso), days_contact: sinceDay(r.last_response_iso), manager: r.manager }); };
+    const add = (rows, tab) => { for (const r of rows) out.push({ name: r.name, tab, group: r.group, hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, progress: r.progress, days_hire: sinceDay(r.hire_date_iso), days_contact: sinceDay(r.last_response_iso), manager: r.manager }); };
     add(school, 'In school'); add(licensing, 'Licensing'); add(coded, 'Coded'); add(mia, 'MIA');
     return out.sort((a, b) => (b.days_hire ?? -1) - (a.days_hire ?? -1));
   } });
@@ -501,9 +565,9 @@ dash.calc('candidates', { inputs: ['finals','school','licensing','coded','mia'],
       if (d <= 0) up.push(r);
       else if (d <= 30 && /^n/i.test(r.show || '')) ns.push(r);
     }
-    for (const r of up) out.push({ name: r.name, category: 'Finals · Upcoming', group: 'Finals · Upcoming', hire_date: r.date, days_hire: null, days_contact: null, manager: '' });
-    for (const r of ns) out.push({ name: r.name, category: 'Finals · No-show', group: 'Finals · No-show', hire_date: r.date, days_hire: null, days_contact: null, manager: '' });
-    const add = (rows, tab) => { for (const r of rows) { const c = tab + ' · ' + (r.group || 'No section'); out.push({ name: r.name, category: c, group: c, hire_date: r.hire_date, days_hire: sinceDay(r.hire_date_iso), days_contact: sinceDay(r.last_response_iso), manager: r.manager }); } };
+    for (const r of up) out.push({ name: r.name, category: 'Finals · Upcoming', group: 'Finals · Upcoming', hire_date: r.date, hire_date_iso: r.date_iso, progress: '', days_hire: null, days_contact: null, manager: '' });
+    for (const r of ns) out.push({ name: r.name, category: 'Finals · No-show', group: 'Finals · No-show', hire_date: r.date, hire_date_iso: r.date_iso, progress: '', days_hire: null, days_contact: null, manager: '' });
+    const add = (rows, tab) => { for (const r of rows) { const c = tab + ' · ' + (r.group || 'No section'); out.push({ name: r.name, category: c, group: c, hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, progress: r.progress, days_hire: sinceDay(r.hire_date_iso), days_contact: sinceDay(r.last_response_iso), manager: r.manager }); } };
     add(school, 'In school'); add(licensing, 'Licensing'); add(coded, 'Coded'); add(mia, 'MIA');
     return out;
   } });
@@ -550,7 +614,7 @@ const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data 
 const failLine = (el, d) => { if (d.status === 'error') { const f = document.createElement('div'); f.className = 'vr-fail'; f.textContent = 'Failed to load'; el.replaceChildren(f); } else el.replaceChildren(); };
 const localToday = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
-const state = { finals: 'upcoming', finalsQ: '', group: {}, q: {}, sort: {} };
+const state = { finals: 'upcoming', finalsQ: '', group: {}, q: {}, sort: {}, org: {} };
 
 document.querySelectorAll('.vr-legend [data-swatch]').forEach((s) => { s.style.background = COLORS[+s.dataset.swatch]; });
 
@@ -636,6 +700,57 @@ const staleMark = (td, f, r) => {
   if (f === 'days_contact' && (r.days_contact === null || r.days_contact >= 7) && r.tab !== 'MIA' && r.tab !== 'Coded') td.classList.add('stale');
 };
 
+/* organize by month / week / course progress */
+const isoOf = (d) => { const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const weekOf = (iso) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); };
+const pctOf = (t) => { const m = String(t || '').match(/(\d{1,3})\s*%/); return m ? Math.min(100, +m[1]) : null; };
+const orgInfo = (mode, r, dateField) => {
+  if (mode === 'progress') {
+    const p = pctOf(r.progress);
+    if (p === null) return { key: '9', label: 'No progress listed', order: 9 };
+    if (p >= 100) return { key: '0', label: '100% complete', order: 0 };
+    if (p >= 75) return { key: '1', label: '75–99%', order: 1 };
+    if (p >= 50) return { key: '2', label: '50–74%', order: 2 };
+    if (p >= 1) return { key: '3', label: '1–49%', order: 3 };
+    return { key: '4', label: '0%, not started', order: 4 };
+  }
+  const iso = r[dateField + '_iso'];
+  if (!iso) return { key: '', label: 'No date', order: -1 };
+  if (mode === 'week') { const w = weekOf(iso); return { key: w, label: 'Week of ' + new Date(w + 'T12:00:00').toLocaleString('en', { month: 'short', day: 'numeric', year: 'numeric' }), order: 1 };}
+  return { key: iso.slice(0, 7), label: new Date(iso.slice(0, 7) + '-15T12:00:00').toLocaleString('en', { month: 'long', year: 'numeric' }), order: 1 };
+};
+const organizeRows = (rows, mode, dateField, newestFirst) => {
+  if (!mode) return { rows, infos: null };
+  const tagged = rows.map((r) => ({ r, o: orgInfo(mode, r, dateField) }));
+  const dir = newestFirst === false ? 1 : -1;
+  tagged.sort((a, b) => {
+    if (mode === 'progress') return a.o.order - b.o.order || (pctOf(b.r.progress) ?? -1) - (pctOf(a.r.progress) ?? -1) || String(a.r.name).localeCompare(String(b.r.name));
+    if (!a.o.key !== !b.o.key) return a.o.key ? -1 : 1;
+    if (a.o.key !== b.o.key) return a.o.key < b.o.key ? -dir : dir;
+    const ad = a.r[dateField + '_iso'] || '', bd = b.r[dateField + '_iso'] || '';
+    return ad === bd ? String(a.r.name).localeCompare(String(b.r.name)) : (ad < bd ? -dir : dir);
+  });
+  return { rows: tagged.map((t) => t.r), infos: tagged.map((t) => t.o) };
+};
+const addGroupHeaders = (tbody, infos) => {
+  if (!infos) return;
+  const trs = [...tbody.children];
+  const cols = tbody.closest('table').querySelectorAll('thead th').length;
+  const counts = new Map();
+  for (const o of infos) counts.set(o.label, (counts.get(o.label) || 0) + 1);
+  let prev = null;
+  trs.forEach((tr, i) => {
+    if (infos[i].label === prev) return;
+    prev = infos[i].label;
+    const h = document.createElement('tr'); h.className = 'gh';
+    const td = document.createElement('td'); td.className = 'gh-cell'; td.colSpan = cols;
+    td.textContent = infos[i].label;
+    const b = document.createElement('b'); b.textContent = counts.get(prev) + (counts.get(prev) === 1 ? ' person' : ' people'); td.append(b);
+    h.append(td); tbody.insertBefore(h, tr);
+  });
+};
+document.querySelectorAll('[data-organize-for]').forEach((sel) => sel.addEventListener('change', () => { state.org[sel.dataset.organizeFor] = sel.value; dash.draw('table-rows'); }));
+
 dash.draw('table-rows', (tbody) => {
   const ds = tbody.dataset.ds;
   const d = dash.data(ds);
@@ -647,16 +762,23 @@ dash.draw('table-rows', (tbody) => {
   if (so === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
   else if (so === 'hire') rows.sort((a, b) => (b.days_hire ?? -1) - (a.days_hire ?? -1));
   else if (so === 'silent') rows.sort((a, b) => (b.days_contact ?? 1e9) - (a.days_contact ?? 1e9));
-  fillTable(tbody, rows, ['name'], staleMark);
+  const og = organizeRows(rows, state.org[ds], 'hire_date', true);
+  fillTable(tbody, og.rows, ['name'], staleMark);
+  const bySection = !state.org[ds] && ['school', 'licensing', 'coded', 'mia', 'candidates'].includes(ds);
+  addGroupHeaders(tbody, bySection ? og.rows.map((r) => ({ label: r.group || 'No section' })) : og.infos);
 });
 
 /* finals table */
 const finalsFilter = document.getElementById('finals-filter');
 const finalsSearch = document.getElementById('finals-search');
+const finalsOrg = document.getElementById('finals-org');
+if (finalsOrg) finalsOrg.addEventListener('change', () => { state.org.finals = finalsOrg.value; dash.draw('finals-rows'); });
 if (finalsFilter) finalsFilter.addEventListener('change', () => { state.finals = finalsFilter.value; dash.draw('finals-rows'); });
 if (finalsSearch) finalsSearch.addEventListener('input', () => { state.finalsQ = finalsSearch.value.trim().toLowerCase(); dash.draw('finals-rows'); });
 dash.draw('finals-rows', (tbody) => {
   const d = dash.data('finals');
+  const table = tbody.closest('table');
+  if (table) table.classList.toggle('is-upcoming', state.finals === 'upcoming');
   if (d.status !== 'ok') { tbody.replaceChildren(); return; }
   const today = localToday(); const from = addDays(today, -14);
   let rows = d.data.filter((r) => {
@@ -667,10 +789,12 @@ dash.draw('finals-rows', (tbody) => {
   });
   if (state.finalsQ) rows = rows.filter((r) => [r.name, r.source, r.location, r.hired].join(' ').toLowerCase().includes(state.finalsQ));
   rows = rows.slice().sort((a, b) => state.finals === 'upcoming' ? (a.date_iso < b.date_iso ? -1 : 1) : (a.date_iso < b.date_iso ? 1 : -1));
-  fillTable(tbody, rows, ['date', 'name'], (td, f, r, tr) => {
+  const ogf = organizeRows(rows, state.org.finals, 'date', state.finals !== 'upcoming');
+  fillTable(tbody, ogf.rows, ['date', 'name'], (td, f, r, tr) => {
     if (f === 'show' || f === 'hired') { const v = (r[f] || '').trim(); if (/^y/i.test(v)) td.classList.add('yes'); else if (/^n\b/i.test(v)) td.classList.add('no'); }
     if (f === 'date' && r.date_iso === today) tr.classList.add('today');
   });
+  addGroupHeaders(tbody, ogf.infos);
 });
 
 /* finals chart */
