@@ -21,6 +21,7 @@ Email and phone are never included.
 - Final-interview hires: count rows where Hired Y/N is `Y`, grouped by the Source column of `SCHD FINALS` (shown as written in the sheet).
 - HMG hires (vendor): sheet "Bruce Viaje AO Globe Life - HMGHIRES" (id `1UkeCm2YFK8-q_UzZZdgTwG1EI4Ns9CQagvotY_BYbOw`), tab `2026`.
   Count rows whose Hire Date (column E) falls in the week. Skip the separator rows (all `-` or blank).
+- HMG, BV - HMG and LR - HMG are the same source: always shown as "HMG".
 - Total hires = final-interview hires + HMG hires. HMG hires do not go through final interviews, so nothing is counted twice.
 - Week of Nov 23-27, 2026: BV - New Vendor Qairs 5, HW - AO Careers 1, Deep PR 1, Vanessa PR 1, HMG 5 = 13.
 
