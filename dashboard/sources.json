@@ -37,6 +37,15 @@
         "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
         "range": "CODED!A1:Y400"
       }
+    },
+    "mia": {
+      "title": "Master MIA",
+      "connector": "Google Sheets",
+      "tool": "get_values",
+      "args": {
+        "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
+        "range": "'MASTER MIA'!A1:Y1200"
+      }
     }
   },
   "plan": {

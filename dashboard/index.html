@@ -14,9 +14,11 @@
   .vr h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 4px; }
   .vr-take { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
   .vr-take b { color: var(--text); font-weight: 600; }
-  .vr-seg { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--seg); border-radius: 9px; padding: 2px; gap: 2px; margin-bottom: 16px; }
-  .vr-seg button { border: 0; background: transparent; color: var(--text); font: 600 13px/1.15 var(--font); padding: 8px 4px; border-radius: 7px; cursor: pointer; }
-  .vr-seg button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 0.5px rgba(0,0,0,.06); }
+  .vr-seg { display: flex; align-items: flex-end; gap: 2px; margin-bottom: 16px; overflow-x: auto; border-bottom: 1px solid var(--border); background: var(--fill); padding: 6px 6px 0; border-radius: 8px 8px 0 0; }
+  .vr-seg button { flex: 0 0 auto; border: 0; border-bottom: 3px solid var(--tc, transparent); background: transparent; color: #3c4043; font: 500 13px/1.15 var(--font); padding: 10px 16px 8px; border-radius: 6px 6px 0 0; cursor: pointer; white-space: nowrap; }
+  .vr-seg button:hover { background: rgba(0,0,0,.05); }
+  .vr-seg button[aria-selected="true"] { background: #fff; color: #1a73e8; font-weight: 600; box-shadow: 0 -1px 0 var(--border), 1px 0 0 var(--border), -1px 0 0 var(--border); }
+  .vr-seg .vr-plan-tab { margin-left: auto; border-bottom-color: transparent; color: var(--muted); font-weight: 400; }
   .vr-seg button:focus-visible, .vr-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .vr-funnel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px; }
   @container (min-width: 640px) { .vr-funnel { grid-template-columns: repeat(4, 1fr); } }
@@ -102,11 +104,12 @@
   </div>
 
   <nav class="vr-seg" role="tablist" aria-label="Pipeline stage">
-    <button role="tab" data-tab="finals" id="tab-finals" aria-selected="true">Finals</button>
-    <button role="tab" data-tab="school" id="tab-school" aria-selected="false">In school</button>
-    <button role="tab" data-tab="licensing" id="tab-licensing" aria-selected="false">Licensing</button>
-    <button role="tab" data-tab="coded" id="tab-coded" aria-selected="false">Coded</button>
-    <button role="tab" data-tab="plan" id="tab-plan" aria-selected="false">Plan</button>
+    <button role="tab" data-tab="finals" id="tab-finals" aria-selected="true" style="--tc:#ff9900">SCHD FINALS</button>
+    <button role="tab" data-tab="school" id="tab-school" aria-selected="false" style="--tc:#00ff00">MASTER- IN SCHOOL-TESTING</button>
+    <button role="tab" data-tab="licensing" id="tab-licensing" aria-selected="false" style="--tc:#ff00ff">MASTER- PASSED EXAM- ADMIN-AGENT #</button>
+    <button role="tab" data-tab="coded" id="tab-coded" aria-selected="false" style="--tc:#00ffff">CODED</button>
+    <button role="tab" data-tab="mia" id="tab-mia" aria-selected="false" style="--tc:#ff0000">MASTER MIA</button>
+    <button role="tab" data-tab="plan" id="tab-plan" aria-selected="false" class="vr-plan-tab">Activity plan</button>
   </nav>
 
   <!-- FINALS -->
@@ -214,6 +217,27 @@
     </div>
   </section>
 
+  <!-- MIA -->
+  <section id="mia" class="vr-page" hidden>
+    <div class="vr-card">
+      <div class="vr-card-head"><h3>MIA by section</h3><p>Sections of the Master MIA tab</p></div>
+      <div class="vr-hbars" data-draw="hbars" data-src="mia_groups" data-source="mia_groups"></div>
+    </div>
+    <div class="vr-title">Master MIA</div>
+    <div class="vr-card">
+      <div class="vr-tools">
+        <select class="vr-pill" data-draw="group-select" data-src="mia_groups" data-for="mia" data-source="mia_groups" aria-label="Section"></select>
+        <input class="vr-search" data-search="mia" type="search" placeholder="Search name, manager, notes" aria-label="Search MIA">
+      </div>
+      <div class="vr-tablewrap">
+        <table data-source="mia" data-row-key="name">
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group" class="wrap opt">Section</th><th data-field="hire_date">Hired</th><th data-field="last_response">Last contact</th><th data-field="school" class="opt">School</th><th data-field="progress" class="wrap">Progress</th><th data-field="manager">Manager</th><th data-field="notes" class="notes opt">Notes</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="mia"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- PLAN -->
   <section id="plan" class="vr-page" hidden>
     <div class="vr-plan-head">
@@ -290,6 +314,8 @@ dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells
   fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out.',
   fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+dash.loader('mia', { description: 'The Master MIA cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out.',
+  fn: sheetLoader(['hire_date','last_response','name',null,null,'source','state','school','progress','setup_kit','exam_dates','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes','fingerprints','licence','agent_no','notes2'], { headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 
 /* ---------- Calculations ---------- */
 dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], title: 'People at each stage', description: 'Finals booked from today on, everyone on the In School and Licensing tabs, and agents under this month’s heading on the Coded tab.',
@@ -341,6 +367,8 @@ dash.calc('school_groups', { inputs: ['school'], title: 'In school by section', 
   fn: (school) => { const m = new Map(); for (const r of school) m.set(r.group || 'No section', (m.get(r.group || 'No section') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
 dash.calc('licensing_groups', { inputs: ['licensing'], title: 'Licensing by stage', description: 'People under each section heading of the Passed Exam / Admin / Agent # tab, in sheet order.',
   fn: (licensing) => { const m = new Map(); for (const r of licensing) m.set(r.group || 'No section', (m.get(r.group || 'No section') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
+dash.calc('mia_groups', { inputs: ['mia'], title: 'MIA by section', description: 'People under each section heading of the Master MIA tab, in sheet order.',
+  fn: (mia) => { const m = new Map(); for (const r of mia) m.set(r.group || 'No section', (m.get(r.group || 'No section') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
 dash.calc('coded_by_month', { inputs: ['coded'], title: 'Coded per month', description: 'Agents under each month heading of the Coded tab, in sheet order.',
   fn: (coded) => { const m = new Map(); for (const r of coded) m.set(r.group || 'No month', (m.get(r.group || 'No month') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
 
@@ -376,7 +404,7 @@ const state = { finals: 'upcoming', finalsQ: '', group: {}, q: {} };
 document.querySelectorAll('.vr-legend [data-swatch]').forEach((s) => { s.style.background = COLORS[+s.dataset.swatch]; });
 
 /* tabs */
-const TABS = ['finals','school','licensing','coded','plan'];
+const TABS = ['finals','school','licensing','coded','mia','plan'];
 const show = (name) => {
   if (!TABS.includes(name)) return;
   document.querySelectorAll('.vr-page').forEach((s) => { s.hidden = s.id !== name; });

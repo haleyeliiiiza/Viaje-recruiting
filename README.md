@@ -5,11 +5,13 @@ Recruiting pipeline dashboard for the Viaje Recruiting Workbook.
 **Open the dashboard:** https://claude.ai/artifact/GS99jPMUC75m1Dx8XLUQ7P
 
 ## Tabs
-- **Finals** – upcoming final interviews, show and hire rates, weekly booked / showed / hired
-- **In school** – everyone in pre-licensing or testing, by section and manager
-- **Licensing** – passed exams, licence and agent # stages
-- **Coded** – coded agents per month
-- **Plan** – monthly, weekly and daily activity plan, rewritten every Friday, plus a live list of people with no reply in 7+ days
+The tab bar mirrors the workbook's tabs, same names and colours:
+- **SCHD FINALS** (orange) – upcoming final interviews, show and hire rates, weekly booked / showed / hired
+- **MASTER- IN SCHOOL-TESTING** (green) – everyone in pre-licensing or testing, by section and manager
+- **MASTER- PASSED EXAM- ADMIN-AGENT #** (magenta) – passed exams, licence and agent # stages
+- **CODED** (cyan) – coded agents per month
+- **MASTER MIA** (red) – inactive / paused people, by section
+- **Activity plan** (right of the bar) – monthly, weekly and daily plan, rewritten every Friday, plus a live list of people with no reply in 7+ days
 
 ## Files
 - `dashboard/index.html` – the dashboard page (runs inside the Claude Dashboard artifact; it uses that runtime's `dash` API, so it doesn't open as a standalone web page)
