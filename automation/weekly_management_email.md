@@ -23,4 +23,5 @@ Lists to include: finished school, passed exams, applied for licence, licence is
 agent # applied for, agent # issued, coded.
 
 ## Delivery
+Subject: `AO Kaizen Recruiting Weekly Report: <week dates>`, e.g. `AO Kaizen Recruiting Weekly Report: Nov 23 - 27, 2026`.
 Draft in Gmail first. Send to management only after the user approves recipients and layout.
