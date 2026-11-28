@@ -182,6 +182,7 @@
           <option value="month">Organize: by month</option>
           <option value="week">Organize: by week</option>
         </select>
+        <select class="vr-pill" data-draw="month-select" data-ds="finals" data-datefield="date_iso" data-source="finals" aria-label="Month" id="finals-month"></select>
         <input class="vr-search" id="finals-search" type="search" placeholder="Search name, source, location" aria-label="Search finals">
       </div>
       <div class="vr-tablewrap">
@@ -215,6 +216,7 @@
           <option value="week">Organize: by hire week</option>
           <option value="progress">Organize: by course progress</option>
         </select>
+        <select class="vr-pill" data-draw="month-select" data-ds="school" data-datefield="hire_date_iso" data-source="school" aria-label="Month"></select>
         <input class="vr-search" data-search="school" type="search" placeholder="Search name, manager, notes" aria-label="Search in school">
       </div>
       <div class="vr-tablewrap">
@@ -243,6 +245,7 @@
           <option value="week">Organize: by hire week</option>
           <option value="progress">Organize: by course progress</option>
         </select>
+        <select class="vr-pill" data-draw="month-select" data-ds="licensing" data-datefield="hire_date_iso" data-source="licensing" aria-label="Month"></select>
         <input class="vr-search" data-search="licensing" type="search" placeholder="Search name, manager, notes" aria-label="Search licensing">
       </div>
       <div class="vr-tablewrap">
@@ -270,6 +273,7 @@
           <option value="week">Organize: by hire week</option>
           <option value="progress">Organize: by course progress</option>
         </select>
+        <select class="vr-pill" data-draw="month-select" data-ds="coded" data-datefield="hire_date_iso" data-source="coded" aria-label="Month"></select>
         <input class="vr-search" data-search="coded" type="search" placeholder="Search name, manager, agent #" aria-label="Search coded">
       </div>
       <div class="vr-tablewrap">
@@ -308,6 +312,7 @@
           <option value="week">Organize: by hire week</option>
           <option value="progress">Organize: by course progress</option>
         </select>
+        <select class="vr-pill" data-draw="month-select" data-ds="candidates" data-datefield="hire_date_iso" data-source="candidates" aria-label="Month"></select>
         <select class="vr-pill" data-sort-for="candidates" aria-label="Sort by">
           <option value="">Sort: category</option>
           <option value="name">Sort: name A–Z</option>
@@ -342,6 +347,7 @@
           <option value="week">Organize: by hire week</option>
           <option value="progress">Organize: by course progress</option>
         </select>
+        <select class="vr-pill" data-draw="month-select" data-ds="mia" data-datefield="hire_date_iso" data-source="mia" aria-label="Month"></select>
         <input class="vr-search" data-search="mia" type="search" placeholder="Search name, manager, notes" aria-label="Search MIA">
       </div>
       <div class="vr-tablewrap">
@@ -378,6 +384,7 @@
           <option value="week">Organize: by hire week</option>
           <option value="progress">Organize: by course progress</option>
         </select>
+        <select class="vr-pill" data-draw="month-select" data-ds="stage_days" data-datefield="hire_date_iso" data-source="stage_days" aria-label="Month"></select>
         <input class="vr-search" data-search="stage_days" type="search" placeholder="Search name, stage, manager" aria-label="Search days in stage"></div>
       <div class="vr-tablewrap">
         <table data-source="stage_days" data-row-key="name,tab">
@@ -629,7 +636,7 @@ const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data 
 const failLine = (el, d) => { if (d.status === 'error') { const f = document.createElement('div'); f.className = 'vr-fail'; f.textContent = 'Failed to load'; el.replaceChildren(f); } else el.replaceChildren(); };
 const localToday = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
-const state = { finals: 'all', finalsQ: '', group: {}, q: {}, sort: {}, org: {} };
+const state = { finals: 'all', finalsQ: '', group: {}, q: {}, sort: {}, org: {}, month: {} };
 
 document.querySelectorAll('.vr-legend [data-swatch]').forEach((s) => { s.style.background = COLORS[+s.dataset.swatch]; });
 
@@ -754,6 +761,22 @@ const organizeRows = (rows, mode, dateField, newestFirst) => {
   });
   return { rows: tagged.map((t) => t.r), infos: tagged.map((t) => t.o) };
 };
+dash.draw('month-select', (sel) => {
+  const ds = sel.dataset.ds; const f = sel.dataset.datefield;
+  const d = dash.data(ds);
+  const rows = d.status === 'ok' ? d.data : [];
+  const m = new Map();
+  for (const r of rows) { const k = (r[f] || '').slice(0, 7); if (k) m.set(k, (m.get(k) || 0) + 1); }
+  const keys = [...m.keys()].sort().reverse();
+  const name = (k) => new Date(k + '-15T12:00:00').toLocaleString('en', { month: 'long', year: 'numeric' });
+  sel.replaceChildren(new Option('All months', ''), ...keys.map((k) => new Option(name(k) + ' (' + m.get(k) + ')', k)));
+  sel.value = state.month[ds] || '';
+  sel.onchange = () => {
+    state.month[ds] = sel.value;
+    if (ds === 'finals') { if (sel.value && state.finals === 'upcoming') { state.finals = 'all'; if (finalsFilter) finalsFilter.value = 'all'; } dash.draw('finals-rows'); }
+    else dash.draw('table-rows');
+  };
+});
 const emptyRow = (tbody, text) => {
   if (tbody.children.length) return;
   const tr = document.createElement('tr'); const td = document.createElement('td');
@@ -784,7 +807,8 @@ dash.draw('table-rows', (tbody) => {
   if (d.status !== 'ok') { tbody.replaceChildren(); return; }
   const g = state.group[ds] || '';
   const q = state.q[ds] || '';
-  const rows = d.data.filter((r) => (!g || r.group === g) && (!q || Object.values(r).join(' ').toLowerCase().includes(q)));
+  const mo = state.month[ds] || '';
+  const rows = d.data.filter((r) => (!g || r.group === g) && (!mo || (r.hire_date_iso || '').startsWith(mo)) && (!q || Object.values(r).join(' ').toLowerCase().includes(q)));
   const so = state.sort[ds];
   if (so === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
   else if (so === 'hire') rows.sort((a, b) => (b.days_hire ?? -1) - (a.days_hire ?? -1));
@@ -815,6 +839,7 @@ dash.draw('finals-rows', (tbody) => {
     if (state.finals === 'noshow') return /resched|booking link|no show|not show/i.test(r.hired || '');
     return true;
   });
+  if (state.month.finals) rows = rows.filter((r) => (r.date_iso || '').startsWith(state.month.finals));
   if (state.finalsQ) rows = rows.filter((r) => [r.name, r.source, r.location, r.hired].join(' ').toLowerCase().includes(state.finalsQ));
   rows = rows.slice().sort((a, b) => state.finals === 'upcoming' ? (a.date_iso < b.date_iso ? -1 : 1) : (a.date_iso < b.date_iso ? 1 : -1));
   const ogf = organizeRows(rows, state.org.finals, 'date', state.finals !== 'upcoming');
