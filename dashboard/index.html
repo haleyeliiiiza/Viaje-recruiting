@@ -108,6 +108,7 @@
     <button role="tab" data-tab="licensing" id="tab-licensing" aria-selected="false" style="--tc:#ff00ff">MASTER- PASSED EXAM- ADMIN-AGENT #</button>
     <button role="tab" data-tab="coded" id="tab-coded" aria-selected="false" style="--tc:#00ffff">CODED</button>
     <button role="tab" data-tab="mia" id="tab-mia" aria-selected="false" style="--tc:#ff0000">MASTER MIA</button>
+    <button role="tab" data-tab="candidates" id="tab-candidates" aria-selected="false" style="--tc:#8e24aa">ALL CANDIDATES</button>
     <button role="tab" data-tab="plan" id="tab-plan" aria-selected="false" style="--tc:#4285f4">ACTIVITY PLAN</button>
   </nav>
 
@@ -214,6 +215,34 @@
         </table>
       </div>
     </div>
+  </section>
+
+  <!-- CANDIDATES -->
+  <section id="candidates" class="vr-page" hidden>
+    <div class="vr-card">
+      <div class="vr-card-head"><h3>Everyone by category</h3><p>Pick a category to filter, or choose All to see everyone and sort</p></div>
+      <div class="vr-hbars" data-draw="hbars" data-src="candidate_groups" data-source="candidate_groups"></div>
+    </div>
+    <div class="vr-title">Candidates and hires</div>
+    <div class="vr-card">
+      <div class="vr-tools">
+        <select class="vr-pill" data-draw="group-select" data-src="candidate_groups" data-for="candidates" data-source="candidate_groups" aria-label="Category"></select>
+        <select class="vr-pill" data-sort-for="candidates" aria-label="Sort by">
+          <option value="">Sort: category</option>
+          <option value="name">Sort: name A–Z</option>
+          <option value="hire">Sort: longest since hire</option>
+          <option value="silent">Sort: longest silent</option>
+        </select>
+        <input class="vr-search" data-search="candidates" type="search" placeholder="Search name, category, manager" aria-label="Search candidates">
+      </div>
+      <div class="vr-tablewrap">
+        <table data-source="candidates" data-row-key="name,category">
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="category" class="wrap">Category</th><th data-field="hire_date" class="opt">Hired / final</th><th data-field="days_hire">Days since hire</th><th data-field="days_contact">Days since contact</th><th data-field="manager">Manager</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="candidates"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="vr-foot">Days since contact in orange = no reply in 7+ days.</p>
   </section>
 
   <!-- MIA -->
@@ -425,6 +454,24 @@ dash.calc('stage_days', { inputs: ['school','licensing','coded','mia'], title: '
     add(school, 'In school'); add(licensing, 'Licensing'); add(coded, 'Coded'); add(mia, 'MIA');
     return out.sort((a, b) => (b.days_hire ?? -1) - (a.days_hire ?? -1));
   } });
+dash.calc('candidates', { inputs: ['finals','school','licensing','coded','mia'], title: 'All candidates and hires', description: 'Everyone in one list with a category (tab · section): upcoming finals and final no-shows from the last 30 days, then every person on the In School, Licensing, Coded and MIA tabs, in stage order.',
+  fn: (finals, school, licensing, coded, mia) => {
+    const out = [];
+    const up = [], ns = [];
+    for (const r of finals) {
+      const d = sinceDay(r.date_iso);
+      if (d === null) continue;
+      if (d <= 0) up.push(r);
+      else if (d <= 30 && /^n/i.test(r.show || '')) ns.push(r);
+    }
+    for (const r of up) out.push({ name: r.name, category: 'Finals · Upcoming', group: 'Finals · Upcoming', hire_date: r.date, days_hire: null, days_contact: null, manager: '' });
+    for (const r of ns) out.push({ name: r.name, category: 'Finals · No-show', group: 'Finals · No-show', hire_date: r.date, days_hire: null, days_contact: null, manager: '' });
+    const add = (rows, tab) => { for (const r of rows) { const c = tab + ' · ' + (r.group || 'No section'); out.push({ name: r.name, category: c, group: c, hire_date: r.hire_date, days_hire: sinceDay(r.hire_date_iso), days_contact: sinceDay(r.last_response_iso), manager: r.manager }); } };
+    add(school, 'In school'); add(licensing, 'Licensing'); add(coded, 'Coded'); add(mia, 'MIA');
+    return out;
+  } });
+dash.calc('candidate_groups', { inputs: ['candidates'], title: 'Candidates by category', description: 'People in each category, in stage order.',
+  fn: (c) => { const m = new Map(); for (const r of c) m.set(r.group, (m.get(r.group) || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
 dash.calc('alert_counts', { inputs: ['followups'], title: 'Alert counts', description: 'Urgent and watch counts on the reach-out list.',
   fn: (f) => [{ urgent: f.filter((r) => r.alert === 'Urgent').length, watch: f.filter((r) => r.alert === 'Watch').length }] });
 dash.calc('followup_count', { inputs: ['followups'], title: 'Overdue follow-up count', description: 'How many people are on the overdue follow-up list.',
@@ -436,12 +483,12 @@ const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data 
 const failLine = (el, d) => { if (d.status === 'error') { const f = document.createElement('div'); f.className = 'vr-fail'; f.textContent = 'Failed to load'; el.replaceChildren(f); } else el.replaceChildren(); };
 const localToday = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
-const state = { finals: 'upcoming', finalsQ: '', group: {}, q: {} };
+const state = { finals: 'upcoming', finalsQ: '', group: {}, q: {}, sort: {} };
 
 document.querySelectorAll('.vr-legend [data-swatch]').forEach((s) => { s.style.background = COLORS[+s.dataset.swatch]; });
 
 /* tabs */
-const TABS = ['finals','school','licensing','coded','mia','plan'];
+const TABS = ['finals','school','licensing','coded','mia','candidates','plan'];
 const show = (name) => {
   if (!TABS.includes(name)) return;
   document.querySelectorAll('.vr-page').forEach((s) => { s.hidden = s.id !== name; });
@@ -484,11 +531,12 @@ dash.draw('hbars', (el) => {
 dash.draw('group-select', (sel) => {
   const d = dash.data(sel.dataset.src);
   const key = sel.dataset.for;
-  const all = key === 'coded' ? 'All months' : 'All sections';
+  const all = key === 'coded' ? 'All months' : key === 'candidates' ? 'All categories' : 'All sections';
   sel.replaceChildren(new Option(all, ''), ...(d.status === 'ok' ? d.data : []).map((r) => new Option(`${r.label} (${r.n})`, r.label)));
   sel.value = state.group[key] || '';
   sel.onchange = () => { state.group[key] = sel.value; dash.draw('table-rows'); };
 });
+document.querySelectorAll('[data-sort-for]').forEach((sel) => sel.addEventListener('change', () => { state.sort[sel.dataset.sortFor] = sel.value; dash.draw('table-rows'); }));
 document.querySelectorAll('[data-search]').forEach((inp) => inp.addEventListener('input', () => { state.q[inp.dataset.search] = inp.value.trim().toLowerCase(); dash.draw('table-rows'); }));
 
 /* table filling */
@@ -526,6 +574,10 @@ dash.draw('table-rows', (tbody) => {
   const g = state.group[ds] || '';
   const q = state.q[ds] || '';
   const rows = d.data.filter((r) => (!g || r.group === g) && (!q || Object.values(r).join(' ').toLowerCase().includes(q)));
+  const so = state.sort[ds];
+  if (so === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
+  else if (so === 'hire') rows.sort((a, b) => (b.days_hire ?? -1) - (a.days_hire ?? -1));
+  else if (so === 'silent') rows.sort((a, b) => (b.days_contact ?? 1e9) - (a.days_contact ?? 1e9));
   fillTable(tbody, rows, ['name'], staleMark);
 });
 
