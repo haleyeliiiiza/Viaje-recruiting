@@ -703,7 +703,14 @@ const staleMark = (td, f, r) => {
 /* organize by month / week / course progress */
 const isoOf = (d) => { const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const weekOf = (iso) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoOf(d); };
-const pctOf = (t) => { const m = String(t || '').match(/(\d{1,3})\s*%/); return m ? Math.min(100, +m[1]) : null; };
+const pctOf = (t) => {
+  const x = String(t || '').trim();
+  const m = x.match(/(\d{1,3})\s*%/);
+  if (m) return Math.min(100, +m[1]);
+  const f = x.match(/^(\d{1,2})\s*\/\s*(\d{1,2})$/);
+  if (f && +f[2] > 0 && +f[2] <= 10 && +f[1] <= +f[2]) return Math.round(100 * f[1] / f[2]);
+  return /^\d{1,3}$/.test(x) ? Math.min(100, +x) : null;
+};
 const orgInfo = (mode, r, dateField) => {
   if (mode === 'progress') {
     const p = pctOf(r.progress);
