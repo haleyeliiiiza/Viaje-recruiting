@@ -14,7 +14,7 @@ Week = Mon–Fri ending the send date. Rows whose Final Interview Date falls in 
 | Show rate | Showed ÷ Booked |
 | Hire rate | Hired ÷ Showed |
 
-"Still to confirm" lists: hires with an enrolment date in the note, reschedules, and rows with an empty Show cell.
+No "Still to confirm" section (removed at the user's request).
 Email and phone are never included.
 
 ## Hires section (not built yet)
