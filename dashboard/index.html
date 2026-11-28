@@ -105,6 +105,7 @@
   .vr .vr-finals-table.is-upcoming .up-hide { display: none; }
   .vr .vr-finals-table.is-upcoming .up-keep { display: table-cell; }
   .vr tr.gh td { background: var(--fill); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; padding: 7px 10px; }
+  .vr td.gh-empty { color: var(--muted); padding: 14px 16px; }
   .vr tr.gh td b { color: var(--text); font-weight: 600; margin-left: 6px; }
   .vr-plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
   .vr-plan-head .r { font-size: 12px; color: var(--muted); }
@@ -174,7 +175,7 @@
           <option value="upcoming">Upcoming</option>
           <option value="recent">Last 14 days</option>
           <option value="noshow">Rescheduling / no-show</option>
-          <option value="all">All</option>
+          <option value="all" selected>All</option>
         </select>
         <select class="vr-pill" id="finals-org" aria-label="Organize by">
           <option value="">Organize: by date</option>
@@ -628,7 +629,7 @@ const ok = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data 
 const failLine = (el, d) => { if (d.status === 'error') { const f = document.createElement('div'); f.className = 'vr-fail'; f.textContent = 'Failed to load'; el.replaceChildren(f); } else el.replaceChildren(); };
 const localToday = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); const p = (x) => String(x).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
-const state = { finals: 'upcoming', finalsQ: '', group: {}, q: {}, sort: {}, org: {} };
+const state = { finals: 'all', finalsQ: '', group: {}, q: {}, sort: {}, org: {} };
 
 document.querySelectorAll('.vr-legend [data-swatch]').forEach((s) => { s.style.background = COLORS[+s.dataset.swatch]; });
 
@@ -753,6 +754,11 @@ const organizeRows = (rows, mode, dateField, newestFirst) => {
   });
   return { rows: tagged.map((t) => t.r), infos: tagged.map((t) => t.o) };
 };
+const emptyRow = (tbody, text) => {
+  if (tbody.children.length) return;
+  const tr = document.createElement('tr'); const td = document.createElement('td');
+  td.colSpan = tbody.closest('table').querySelectorAll('thead th').length; td.className = 'gh-empty'; td.textContent = text; tr.append(td); tbody.append(tr);
+};
 const addGroupHeaders = (tbody, infos) => {
   if (!infos) return;
   const trs = [...tbody.children];
@@ -787,13 +793,14 @@ dash.draw('table-rows', (tbody) => {
   fillTable(tbody, og.rows, ['name'], staleMark);
   const bySection = !state.org[ds] && ['school', 'licensing', 'coded', 'mia', 'candidates'].includes(ds);
   addGroupHeaders(tbody, bySection ? og.rows.map((r) => ({ label: r.group || 'No section' })) : og.infos);
+  emptyRow(tbody, 'No one matches this view.');
 });
 
 /* finals table */
 const finalsFilter = document.getElementById('finals-filter');
 const finalsSearch = document.getElementById('finals-search');
 const finalsOrg = document.getElementById('finals-org');
-if (finalsOrg) finalsOrg.addEventListener('change', () => { state.org.finals = finalsOrg.value; dash.draw('finals-rows'); });
+if (finalsOrg) finalsOrg.addEventListener('change', () => { state.org.finals = finalsOrg.value; if (finalsOrg.value && state.finals === 'upcoming') { state.finals = 'all'; if (finalsFilter) finalsFilter.value = 'all'; } dash.draw('finals-rows'); });
 if (finalsFilter) finalsFilter.addEventListener('change', () => { state.finals = finalsFilter.value; dash.draw('finals-rows'); });
 if (finalsSearch) finalsSearch.addEventListener('input', () => { state.finalsQ = finalsSearch.value.trim().toLowerCase(); dash.draw('finals-rows'); });
 dash.draw('finals-rows', (tbody) => {
@@ -816,6 +823,7 @@ dash.draw('finals-rows', (tbody) => {
     if (f === 'date' && r.date_iso === today) tr.classList.add('today');
   });
   addGroupHeaders(tbody, ogf.infos);
+  emptyRow(tbody, state.finals === 'upcoming' ? 'No upcoming finals are booked yet. Pick All or Last 14 days to see past ones.' : 'No interviews match this view.');
 });
 
 /* finals chart */
