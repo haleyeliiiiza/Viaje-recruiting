@@ -17,6 +17,13 @@ Week = Mon–Fri ending the send date. Rows whose Final Interview Date falls in 
 No "Still to confirm" section (removed at the user's request).
 Email and phone are never included.
 
+## Hires by source
+- Final-interview hires: count rows where Hired Y/N is `Y`, grouped by the Source column of `SCHD FINALS` (shown as written in the sheet).
+- HMG hires (vendor): sheet "Bruce Viaje AO Globe Life - HMGHIRES" (id `1UkeCm2YFK8-q_UzZZdgTwG1EI4Ns9CQagvotY_BYbOw`), tab `2026`.
+  Count rows whose Hire Date (column E) falls in the week. Skip the separator rows (all `-` or blank).
+- Total hires = final-interview hires + HMG hires. HMG hires do not go through final interviews, so nothing is counted twice.
+- Week of Nov 23-27, 2026: BV - New Vendor Qairs 5, HW - AO Careers 1, Deep PR 1, Vanessa PR 1, HMG 5 = 13.
+
 ## Hires section (not built yet)
 Needs a stage-entered date per person. Plan: a `Stage Log` tab, one row per person per stage change.
 Lists to include: finished school, passed exams, applied for licence, licence issued,
