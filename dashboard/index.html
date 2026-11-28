@@ -157,10 +157,14 @@
       <div class="vr-card vr-stat"><div class="k">Hire rate</div><div class="v" data-draw="val" data-fmt="pct" data-source="finals_rates" data-field="hire_rate" data-row="0">—</div><div class="h">Hired Y ÷ showed, last 30 days</div></div>
     </div>
 
-    <div class="vr-title">Finals per week</div>
+    <div class="vr-title">Finals by week</div>
     <div class="vr-card" id="finals-weekly">
-      <div class="vr-legend"><span><i data-swatch="0"></i>Booked</span><span><i data-swatch="1"></i>Showed</span><span><i data-swatch="2"></i>Hired</span></div>
-      <div class="vr-chart" data-draw="finals-chart" data-source="finals_weekly"></div>
+      <div class="vr-tablewrap">
+        <table data-source="finals_weekly" data-row-key="name">
+          <thead><tr><th data-field="name" class="name">Week</th><th data-field="booked">Booked</th><th data-field="showed">Showed</th><th data-field="hired">Hired</th><th data-field="hired_names" class="wrap">Hired (names)</th><th data-field="showed_names" class="wrap">Showed, not hired (names)</th></tr></thead>
+          <tbody data-draw="table-rows" data-ds="finals_weekly"></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="vr-title">Final interview list</div>
@@ -470,21 +474,31 @@ dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], tit
     ];
   } });
 
-dash.calc('finals_weekly', { inputs: ['finals'], title: 'Finals per week', description: 'Final interviews per week (Mon–Sun) for the last 8 weeks and any booked ahead: booked, showed (Show = Y), hired (Hired starts with Y).',
+dash.calc('finals_weekly', { inputs: ['finals'], title: 'Finals by week', description: 'Final interviews per week (Mon–Sun) for the last 8 weeks and any booked ahead, newest week first: booked, showed (Show = Y), hired (Hired starts with Y), with the names of who showed and who was hired.',
   fn: (finals) => {
     const p = (n) => String(n).padStart(2, '0');
     const fmt = (d) => `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
     const monday = (s) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return fmt(d); };
     const lo = new Date(); lo.setDate(lo.getDate() - 56); const from = monday(fmt(lo));
+    const clean = (n) => String(n || '').replace(/\s+/g, ' ').trim();
     const by = new Map();
     for (const r of finals) {
       if (!r.date_iso) continue;
       const w = monday(r.date_iso); if (w < from) continue;
-      const g = by.get(w) || { week: w, booked: 0, showed: 0, hired: 0 };
-      g.booked++; if (/^y/i.test(r.show || '')) g.showed++; if (/^y\b/i.test((r.hired || '').trim())) g.hired++;
+      const g = by.get(w) || { week: w, booked: 0, showed: 0, hired: 0, hiredNames: [], showedNames: [] };
+      g.booked++;
+      const showed = /^y/i.test(r.show || '');
+      const hired = /^y\b/i.test((r.hired || '').trim());
+      if (showed) g.showed++;
+      if (hired) { g.hired++; g.hiredNames.push(clean(r.name)); }
+      else if (showed) g.showedNames.push(clean(r.name));
       by.set(w, g);
     }
-    return [...by.values()].sort((a, b) => (a.week < b.week ? -1 : 1));
+    const label = (w) => 'Week of ' + new Date(w + 'T12:00:00').toLocaleString('en', { month: 'short', day: 'numeric' });
+    return [...by.values()].sort((a, b) => (a.week < b.week ? 1 : -1)).map((g) => ({
+      name: label(g.week), week: g.week, booked: g.booked, showed: g.showed, hired: g.hired,
+      hired_names: g.hiredNames.join(', '), showed_names: g.showedNames.join(', ')
+    }));
   } });
 
 dash.calc('finals_rates', { inputs: ['finals'], title: 'Finals show and hire rates', description: 'Of finals held in the last 30 days: how many were booked, the share that showed, and the share of those who showed that were hired; plus finals booked in the next 14 days and all finals dated this month.',
@@ -805,40 +819,6 @@ dash.draw('finals-rows', (tbody) => {
 });
 
 /* finals chart */
-dash.draw('finals-chart', (el) => {
-  const d = dash.data('finals_weekly');
-  if (d.status !== 'ok' || !d.data.length) { failLine(el, d); return; }
-  el.replaceChildren();
-  const rows = d.data; const series = ['booked', 'showed', 'hired']; const names = ['Booked', 'Showed', 'Hired'];
-  const W = Math.max(280, el.clientWidth - 24), H = 230, m = { t: 10, r: 6, b: 26, l: 30 };
-  const x = d3.scaleBand(rows.map((r) => r.week), [m.l, W - m.r]).padding(0.22);
-  const xi = d3.scaleBand(series, [0, x.bandwidth()]).padding(0.1);
-  const y = d3.scaleLinear([0, d3.max(rows, (r) => r.booked) || 1], [H - m.b, m.t]).nice();
-  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
-  const yt = y.ticks(4).filter(Number.isInteger);
-  svg.append('g').selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).attr('stroke', '#e5e5ea');
-  svg.append('g').selectAll('text').data(yt).join('text').attr('class', 'vr-tick').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(d3.format('d'));
-  const fw = d3.timeFormat('%b %-d');
-  const fit = Math.max(1, Math.floor((W - m.l - m.r) / 52)); const every = Math.ceil(rows.length / fit);
-  svg.append('g').selectAll('text').data(rows.filter((r, i) => i % every === 0)).join('text').attr('class', 'vr-tick')
-    .attr('x', (r) => x(r.week) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((r) => fw(new Date(r.week + 'T00:00:00')));
-  const today = localToday();
-  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.week)},0)`);
-  const bw = Math.min(xi.bandwidth(), 28);
-  g.selectAll('rect.b').data((r) => series.map((s, i) => ({ s, i, v: r[s], future: r.week > today }))).join('rect').attr('class', 'b')
-    .attr('x', (p) => xi(p.s) + (xi.bandwidth() - bw) / 2).attr('width', bw).attr('y', (p) => y(p.v)).attr('height', (p) => Math.max(0, y(0) - y(p.v)))
-    .attr('rx', 3).attr('fill', (p) => COLORS[p.i]).attr('fill-opacity', (p) => (p.future ? 0.45 : 1));
-  const tip = document.createElement('div'); tip.className = 'vr-tip'; tip.hidden = true; el.append(tip);
-  g.append('rect').attr('y', m.t).attr('width', x.bandwidth()).attr('height', H - m.t - m.b).attr('fill', 'transparent')
-    .on('pointermove', (ev, r) => {
-      const dt = document.createElement('div'); dt.className = 'd'; dt.textContent = 'Week of ' + d3.timeFormat('%b %-d, %Y')(new Date(r.week + 'T00:00:00'));
-      tip.replaceChildren(dt, ...series.map((s, i) => { const l = document.createElement('div'); const sw = document.createElement('span'); sw.className = 's'; sw.style.background = COLORS[i]; l.append(sw, `${names[i]}: ${r[s]}`); return l; }));
-      tip.hidden = false;
-      const box = el.getBoundingClientRect(); const px = ev.clientX - box.left; const tw = tip.offsetWidth;
-      tip.style.left = Math.max(4, Math.min(box.width - tw - 4, px + 12)) + 'px'; tip.style.top = '8px';
-    })
-    .on('pointerleave', () => { tip.hidden = true; });
-});
 
 /* plan */
 const planItem = (r) => {
