@@ -14,6 +14,16 @@ their template and personalized list. Sending is not automated yet.
 | 5 | Licence: applied, waiting | Applied for Licence |
 | 6 | Licence issued: agent number and coding | Licence Issued - Agent Number Requested / Agent # Issued - Ready to Code |
 
+## Every email asks them to reply
+"Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way."
+Plus status updates by template:
+1. expected course finish date
+2. expected course finish date
+3. exam dates (or when they will book), any exam results, whether the licence is applied for
+4. when fingerprints are booked, the date the licence application will be submitted, whether already applied
+5. the date applied, application status, anything the insurance council asked for
+6. agent number once received, day and time of the coding meeting
+
 ## What goes on each person's list (only if still outstanding in the sheet)
 - Set up kit: not "Exported to AAA" / "Final Approval" / completed -> complete your set up kit
 - Planet: not Established -> create your password for Planet Altig to establish your account

@@ -392,7 +392,7 @@
       </div>
       <div class="vr-tablewrap">
         <table data-source="monday_emails" data-row-key="name,group">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group" class="wrap">Template</th><th data-field="country" class="nw">Country</th><th data-field="manager" class="nw">Manager</th><th data-field="expectations" class="wrap exp">This week's expectations</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group" class="wrap">Template</th><th data-field="country" class="nw">Country</th><th data-field="manager" class="nw">Manager</th><th data-field="expectations" class="wrap exp">This week's expectations</th><th data-field="reply_with" class="wrap">They reply with</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="monday_emails"></tbody>
         </table>
       </div>
@@ -400,13 +400,13 @@
     <details class="vr-card vr-tpl">
       <summary>The six email templates</summary>
       <div class="vr-pad">
-        <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then “Please send me a quick reply once each item is done, or tell me if anything is in your way.” and your signature.</p>
-        <p><b>1. New hires: pre-licensing course.</b> Welcome and setup: set up kit, Planet Altig password, pre-licensing support Telegram chat, onboarding and career meeting, then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon.</p>
-        <p><b>2. Course not trackable.</b> Same setup items, plus a screenshot of course progress by Wednesday and the same weekly course goal (Canada: 2 modules; USA: 50% of the course).</p>
-        <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Wednesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training.</p>
-        <p><b>4. Licence: not applied yet.</b> Fingerprints and background check, submit the licence application by Friday, and Day 1-8 training.</p>
-        <p><b>5. Licence: applied, waiting.</b> Check in with the insurance council and send a status update, and Day 1-8 training.</p>
-        <p><b>6. Licence issued: agent number and coding.</b> Finish the set up kit so the agent number can be issued, and book the coding meeting for the week.</p>
+        <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then a reply request: “Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way.” plus the status updates that apply to their stage (below), and your signature.</p>
+        <p><b>1. New hires: pre-licensing course.</b> Welcome and setup: set up kit, Planet Altig password, pre-licensing support Telegram chat, onboarding and career meeting, then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
+        <p><b>2. Course not trackable.</b> Same setup items, plus a screenshot of course progress by Wednesday and the same weekly course goal (Canada: 2 modules; USA: 50% of the course). <b>Reply with:</b> your commitment for the week and your expected course finish date.</p>
+        <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Wednesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training. <b>Reply with:</b> your exam dates (or when you will book them), results of any exam already written, and whether you have applied for your licence.</p>
+        <p><b>4. Licence: not applied yet.</b> Fingerprints and background check, submit the licence application by Friday, and Day 1-8 training. <b>Reply with:</b> when your fingerprints are booked, the date you will submit your licence application, and whether you have already applied.</p>
+        <p><b>5. Licence: applied, waiting.</b> Check in with the insurance council and send a status update, and Day 1-8 training. <b>Reply with:</b> the date you applied, your application status, and anything the insurance council has asked you for.</p>
+        <p><b>6. Licence issued: agent number and coding.</b> Finish the set up kit so the agent number can be issued, and book the coding meeting for the week. <b>Reply with:</b> your agent number once you have it, and the day and time of your coding meeting.</p>
         <p class="vr-foot">Items only appear for what is still outstanding in the sheet, so a person who has already joined Telegram or finished onboarding is not asked again.</p>
       </div>
     </details>
@@ -665,7 +665,7 @@ dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], titl
     for (const r of rows) for (const c of ['total', ...cols]) tot[c] += r[c];
     return [...rows, tot];
   } });
-dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire emails', description: 'One personalized weekly email plan per hire in school or licensing, using one of six stage templates (new hire in course, course not trackable, course done, licence not applied, licence applied, licence issued / agent number). What each person needs this week comes from the sheet: set up kit, Planet, school chat, onboarding, career meeting, course progress (Canada: 2 modules a week; USA: 50% of the course a week), exam dates, fingerprints, licence and agent number. Day 1-8 training is only asked of people who finished the course. Bruce meetings are optional and never listed.',
+dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire emails', description: 'One personalized weekly email plan per hire (each asks them to reply with their commitment for the week and the status updates for their stage: exam dates, licence applied, and so on) in school or licensing, using one of six stage templates (new hire in course, course not trackable, course done, licence not applied, licence applied, licence issued / agent number). What each person needs this week comes from the sheet: set up kit, Planet, school chat, onboarding, career meeting, course progress (Canada: 2 modules a week; USA: 50% of the course a week), exam dates, fingerprints, licence and agent number. Day 1-8 training is only asked of people who finished the course. Bruce meetings are optional and never listed.',
   fn: (school, licensing) => {
     const T = ['New hires: pre-licensing course', 'Course not trackable', 'Course done: exams', 'Licence: not applied yet', 'Licence: applied, waiting', 'Licence issued: agent number and coding'];
     const d = new Date(); d.setHours(0, 0, 0, 0);
@@ -717,8 +717,16 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         need.push(`Book your coding meeting for this week (before ${friLabel})`);
         if (!yes(r.day1_8)) need.push('Attend the next new agent training (Day 1-8)');
       }
+      const asks = [
+        ['your commitment for the week', 'the date you expect to finish the course'],
+        ['your commitment for the week', 'your expected course finish date'],
+        ['your commitment for the week', 'your exam dates, or when you will book them', 'any exam results', 'whether you have applied for your licence'],
+        ['your commitment for the week', 'when your fingerprints are booked', 'the date you will submit your licence application', 'whether you have applied'],
+        ['your commitment for the week', 'the date you applied and your application status', 'anything the insurance council has asked of you'],
+        ['your commitment for the week', 'your agent number once you have it', 'the day and time of your coding meeting']
+      ][t];
       const seen = new Set(); const items = need.filter((x) => (seen.has(x) ? false : seen.add(x)));
-      out.push({ name: r.name, group: T[t], tpl: t, manager: r.manager || 'Unassigned', hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, stage: r.group, country: /^(AB|BC|MB|NB|NL|NF|NS|NT|NU|ON|PE|PEI|QC|SK|YT)$/i.test(String(r.state || '').trim()) ? 'Canada' : 'USA', count: items.length, expectations: items.map((x, i) => `${i + 1}. ${x}`).join('\n'), week_label: weekLabel, friday: friLabel });
+      out.push({ name: r.name, group: T[t], tpl: t, manager: r.manager || 'Unassigned', hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, stage: r.group, country: /^(AB|BC|MB|NB|NL|NF|NS|NT|NU|ON|PE|PEI|QC|SK|YT)$/i.test(String(r.state || '').trim()) ? 'Canada' : 'USA', count: items.length, expectations: items.map((x, i) => `${i + 1}. ${x}`).join('\n'), reply_with: asks.join('; '), week_label: weekLabel, friday: friLabel });
     }
     return out.sort((a, b) => a.tpl - b.tpl || String(a.name).localeCompare(String(b.name)));
   } });
