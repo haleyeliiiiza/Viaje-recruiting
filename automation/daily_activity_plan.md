@@ -40,3 +40,5 @@ Idea not built yet: prefill the Wednesday pipeline meeting rows automatically so
 Pipeline 50/day, AO Questionnaires 20/day, AO Careers 20/day (rotating batches). MIA only on Fridays, 20 at a time in weekly rotating batches.
 
 - Removed (Nov 29, Haley): the goal boxes (coded this month / ready to code / licence issued) and the "Moving through faster" line, plus the goal sentence in the intro. The email now opens "Here is the activity plan for <date>." then Meetings and the contact lists.
+
+- Nov 29 (Haley): pipeline and AO Questionnaires sections now list everyone (no "N more on the dashboard" cut-off). AO Careers stays at 20/day and MIA at 20 on Fridays, as rotating batches, because those lists are long. Samples for Mon Nov 30 and Fri Dec 4 (with MIA) were sent to Haley only.
