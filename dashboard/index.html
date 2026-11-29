@@ -747,7 +747,7 @@ dash.draw('source-select', (sel) => {
   const rows = d.status === 'ok' ? d.data : [];
   const m = new Map();
   for (const r of rows) { const k = srcOf(r); m.set(k, (m.get(k) || 0) + 1); }
-  const keys = [...m.keys()].sort((a, b) => m.get(b) - m.get(a) || a.localeCompare(b));
+  const keys = [...m.keys()].sort((a, b) => (a === '(no source)') - (b === '(no source)') || a.localeCompare(b, undefined, { sensitivity: 'base' }));
   sel.replaceChildren(new Option('All sources (' + rows.length + ')', ''), ...keys.map((k) => new Option(k + ' (' + m.get(k) + ')', k)));
   sel.value = state.source[ds] || '';
   sel.onchange = () => {
