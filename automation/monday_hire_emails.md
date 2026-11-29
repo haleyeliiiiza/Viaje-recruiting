@@ -41,7 +41,7 @@ Plus status updates by template:
 - Template 4: fingerprints and background check; submit the licence application by Friday
 - Template 5: check in with the insurance council and send a status update
 - Template 6: finish the set up kit so the agent number can be issued; book the coding meeting
-- Day 1-8 training: only for hires who finished the course (templates 3 to 6) and have not attended. Dates: Tuesday to Friday, December 1-11 (Dec 1-4 and 8-11), 12:00-2:00 PM MST, shown in the hire's own time zone from the Prov / State column (PST 11-1, MST 12-2, CST 1-3, EST 2-4, AST 3-5, NST 3:30-5:30, AKST 10-12, HST 9-11). After Dec 11 the email says the next dates will be sent. Unknown state: MST time with a note to convert.
+- Day 1-8 training: only for hires who finished the course (templates 3 to 6) and have not attended. Dates: Tuesday to Friday, December 1-11 (Dec 1-4 and 8-11), 12:00-2:00 PM MST, shown in the hire's own time zone from the Prov / State column (PST 11-1, MST 12-2, CST 1-3, EST 2-4, AST 3-5, NST 3:30-5:30, AKST 10-12, HST 9-11). After Dec 11 the email says the next dates will be sent. Unknown or unclear state: use MST (12:00-2:00 PM MST), no extra note.
 - Bruce meetings: optional, never listed
 
 Country is Canada when the Prov / State column is a Canadian province or territory, otherwise USA.

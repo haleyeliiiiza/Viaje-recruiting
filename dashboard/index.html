@@ -680,7 +680,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     const day18 = (st) => {
       if (d > new Date(2026, 11, 11)) return 'Attend the next new agent training (Day 1-8): we will send you the dates';
       const z = ZONE[String(st || '').trim().toUpperCase()];
-      return 'Attend Day 1-8 new agent training: Tuesday to Friday, December 1-11 (December 1-4 and 8-11), ' + (z ? TIMES[z] : '12:00-2:00 PM MST (please convert to your own time zone)');
+      return 'Attend Day 1-8 new agent training: Tuesday to Friday, December 1-11 (December 1-4 and 8-11), ' + TIMES[z || 'MT'];
     };
     const weekLabel = 'week of ' + short(mon);
     const range = mon.getMonth() === fri.getMonth() ? `${short(mon)}-${fri.getDate()}` : `${short(mon)}-${short(fri)}`;
