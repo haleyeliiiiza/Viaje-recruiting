@@ -75,3 +75,9 @@ Rules from Haley: draft an email to people who miss the pipeline meeting, onboar
 
 - Nov 29: questionnaire Progress values seen on the sheet: blank, Free (new candidates nobody has worked yet), Missed Interview, Not Interested, Hired/HIRED, Interview Scheduled, Ineligible, and comments like "JR Enrol 12/4", "JR 11/27 Followup", "No Show for Enrolment". The daily plan lists blank, Free and Missed Interview candidates only. ("Free" assumed to mean a new, unworked candidate: confirm with Haley.)
 - Questionnaire Progress workflow (id 1FVzgsWKY6NKpxgc) now also sets Progress to "Hired" when a BV - Luis Qairs candidate is marked Yes in Hired on SCHD FINALS (matched by email, newest two weekly tabs, unless it already says Hired). Wed and Fri 8:45am. Dry run: Kimberley Brown, Grace Wesley and Kyle Elder were already Hired, so nothing to change.
+
+## Updates (Nov 29)
+- Free in the AO Questionnaires Progress column only means the candidate was not paid for. It is ignored; a status can sit on the line below it (Free, then Missed Interview).
+- Candidates whose booked date (column C) is today or later are left out of the "to book" list.
+- Questionnaire Missed Interview Progress now writes the status below Free ("Free" + new line + "Missed Interview" or "Hired") and skips anyone who has a later interview booked.
+- Published Mon-Fri 7:00 AM Regina.

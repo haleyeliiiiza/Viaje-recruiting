@@ -56,3 +56,6 @@ Nothing is sent: the drafts are reviewed and sent by hand. Hires with no email a
 
 ## Weekly pipeline meeting (Nov 29)
 Every Monday expectation email now includes: "Weekly pipeline meeting: every Wednesday at 2:00 PM MST. Join Zoom ID 604-555-8585 and put "Pipeline" after your name. Everyone in the pipeline joins every week until they are coded, and you will give a short update." The reply list also asks whether they will be at Wednesday's pipeline meeting. Not run yet: the next real run drafts the emails Monday 7am.
+
+## Set up kit status: ASQ sent
+If the Set Up Kit Status column contains "ASQ" (for example "10/21 ASQ Sent", "11/24 asq form sent") and the kit is not already exported or completed, the email asks them to "Complete the New Agent Screening Questionnaire that was emailed to you so we can send you your employment contract (set up kit)" instead of the generic set up kit line.

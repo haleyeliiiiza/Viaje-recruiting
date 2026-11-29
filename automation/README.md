@@ -16,11 +16,12 @@ All times are America/Regina. "Draft" means a Gmail draft that Haley reviews and
 | New Hires To In School Tab (`8ClFCL4r0qVc9B91`) | Mon-Fri 6:30 AM | Adds new HMG hires and SCHD FINALS hires (Hired = Yes) to the top of "Enrolled in Pre Licensing Course"; HMG hires get manager Bruce. |
 | Kixie Call Log To Touchpoints (`oHzlKM6VCqK2wHws`) | Webhook | Logs each Kixie call to the Touchpoints tab. Waiting for Kixie to be pointed at the webhook address. |
 
+| Daily Activity Plan Email (`mzTaJscUyHrn4z2c`) | Mon-Fri 7:00 AM | Sent (not a draft) to Haley and Jessica: meetings, focus of the day, and who to contact. Turned on Nov 29. |
+
 ## n8n workflows that are OFF (built, waiting)
 
 | Workflow | Plan |
 |---|---|
-| Daily Activity Plan Email (`mzTaJscUyHrn4z2c`) | Mon-Fri 7:00 AM, sent to Haley and Jessica. Waiting for Haley's go. |
 | Projection Update Drafts Tuesday And Friday (`kJy5pOV2jEm3TnWw`) | Tue and Fri 8:00 AM draft to Alex and Jessica (code projection month, status, code meeting). Waiting for Haley's go. |
 
 ## One-time or old (OFF, done)
@@ -47,7 +48,7 @@ https://claude.ai/artifact/GS99jPMUC75m1Dx8XLUQ7P : tabs SCHD FINALS, In School,
 daily_activity_plan.md, weekly_management_email.md, monthly_review.md, monday_hire_emails.md, projection_update.md, final_interview_emails.md, new_hires_to_school_tab.md.
 
 ## Still to do
-- Turn on the Daily Activity Plan and the Projection Update (Haley's go).
+- Turn on the Projection Update (Haley's go).
 - Point Kixie's webhook at the Kixie workflow address (see final_interview_emails.md / daily_activity_plan.md).
 - Dashboard "Today" tab with quick logging; Zoom attendance process.
 - Onboarding email for new hires (trigger: Hired Y/N = Yes); emails for people who miss the pipeline, onboarding or career meetings.
