@@ -47,9 +47,5 @@
         "range": "'MASTER MIA'!A1:Y183"
       }
     }
-  },
-  "plan": {
-    "file": "activity_plan.json",
-    "refresh": "Every Friday 6:34 am America/Regina (scheduled task: Weekly pipeline plan refresh)"
   }
 }

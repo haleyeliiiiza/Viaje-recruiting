@@ -171,7 +171,7 @@
     <button role="tab" data-tab="coded" id="tab-coded" aria-selected="false" style="--tc:#00ffff">CODED</button>
     <button role="tab" data-tab="mia" id="tab-mia" aria-selected="false" style="--tc:#ff0000">MASTER MIA</button>
     <button role="tab" data-tab="candidates" id="tab-candidates" aria-selected="false" style="--tc:#8e24aa">ALL CANDIDATES</button>
-    <button role="tab" data-tab="plan" id="tab-plan" aria-selected="false" style="--tc:#4285f4">ACTIVITY PLAN</button>
+    <button role="tab" data-tab="plan" id="tab-plan" aria-selected="false" style="--tc:#4285f4">OUTREACH</button>
   </nav>
 
   <!-- FINALS -->
@@ -379,10 +379,6 @@
 
   <!-- PLAN -->
   <section id="plan" class="vr-page" hidden>
-    <div class="vr-plan-head">
-      <div class="vr-title" style="margin-top:0">Weekly plan · <span data-draw="val" data-source="plan" data-field="period" data-where="level=meta">—</span></div>
-      <div class="r">Refreshed <span data-draw="val" data-source="plan" data-field="refreshed" data-where="level=meta">—</span> · updates Fridays</div>
-    </div>
     <div class="vr-title">Monday hire emails · <span data-draw="val" data-source="monday_emails" data-field="week_label" data-row="0">—</span></div>
     <div class="vr-card">
       <div class="vr-card-head"><h3>What each hire needs this week</h3><p>One personalized email to every hire, every Monday, with jessicareimeraoglobelife@gmail.com copied. Drafts are created in Gmail at 7am Regina time on Mondays for you to review and send. Each person's list is built from the sheet. Day 1-8 training is only asked of people who finished their course (Tuesday to Friday, December 1-11, 12:00-2:00 PM MST for everyone), and Bruce meetings are optional.</p></div>
@@ -444,18 +440,6 @@
     </div>
     <p class="vr-foot">Days since hire stands in for days in stage until the sheet records a stage-entered date.</p>
 
-    <div class="vr-grid">
-      <div class="vr-card">
-        <div class="vr-card-head"><h3>This month</h3><p data-draw="val" data-source="plan" data-field="period" data-where="level=month_label">—</p></div>
-        <ul class="vr-list" data-draw="plan-list" data-level="month" data-source="plan"></ul>
-      </div>
-      <div class="vr-card">
-        <div class="vr-card-head"><h3>This week</h3><p data-draw="val" data-source="plan" data-field="period" data-where="level=week_label">—</p></div>
-        <ul class="vr-list" data-draw="plan-list" data-level="week" data-source="plan"></ul>
-      </div>
-    </div>
-    <div class="vr-title">Day by day</div>
-    <div class="vr-days" data-draw="plan-days" data-source="plan"></div>
 
   </section>
 </div></div>
@@ -1092,31 +1076,4 @@ dash.draw('finals-rows', (tbody) => {
 
 /* finals chart */
 
-/* plan */
-const planItem = (r) => {
-  const li = document.createElement('li');
-  const a = document.createElement('span'); a.className = 'a'; a.textContent = r.area;
-  const t = document.createElement('div'); t.className = 't'; t.textContent = r.task;
-  li.append(a, t);
-  if (r.who) { const w = document.createElement('div'); w.className = 'w'; w.textContent = r.who; li.append(w); }
-  return li;
-};
-dash.draw('plan-list', (ul) => {
-  const d = dash.data('plan');
-  if (d.status !== 'ok') { failLine(ul, d); return; }
-  ul.replaceChildren(...d.data.filter((r) => r.level === ul.dataset.level).map(planItem));
-});
-dash.draw('plan-days', (el) => {
-  const d = dash.data('plan');
-  if (d.status !== 'ok') { failLine(el, d); return; }
-  const today = localToday();
-  const days = d3.groups(d.data.filter((r) => r.level === 'day'), (r) => r.day);
-  el.replaceChildren(...days.map(([day, items]) => {
-    const card = document.createElement('div'); card.className = 'vr-card vr-day' + (day === today ? ' now' : '');
-    const h = document.createElement('div'); h.className = 'dh'; h.textContent = items[0].day_label;
-    if (day === today) { const s = document.createElement('small'); s.textContent = 'Today'; h.append(s); }
-    const ul = document.createElement('ul'); ul.className = 'vr-list'; ul.append(...items.map(planItem));
-    card.append(h, ul); return card;
-  }));
-});
 </script>
