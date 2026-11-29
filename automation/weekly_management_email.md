@@ -36,7 +36,7 @@ Subject: `AO Kaizen Recruiting Weekly Report: <week dates>`, e.g. `AO Kaizen Rec
 Draft in Gmail first. Send to management only after the user approves recipients and layout.
 
 ## Automation (built)
-n8n workflow "Friday Management Weekly Report Draft" (id EzpJzLE7BlptxXS9) runs Fridays 17:00 America/Regina,
+n8n workflow "Friday Management Weekly Report Draft" (id EzpJzLE7BlptxXS9) runs Fridays 14:00 (2pm) America/Regina,
 reads SCHD FINALS and the HMG hires sheet, and creates a Gmail DRAFT (not sent) addressed to
 bviaje18@gmail.com, alex.paguio@gmail.com, jessicareimeraoglobelife@gmail.com.
 Subject: `AO Kaizen Recruiting Weekly Report: Nov 23 - 27, 2026`.
@@ -45,3 +45,5 @@ The sheet now uses "Yes"/"No" in Show and Hired; both Y and Yes count. The hires
 Subject now reads "AO Kaizen Hiring Weekly Report: <week dates>" (Recruiting replaced by Hiring). The body intro still says "recruiting report". Published Nov 29, which also made the BV - HMG label and alphabetical sources live (the earlier edits had only been saved as a draft).
 
 - Nov 29 (Haley): the "Resched." column is removed from the day-by-day table (Day, Booked, Showed, Hired only). Published.
+
+- Nov 29 (Haley): approved. Draft is created Fridays at 2:00 PM Regina time (was 5pm) as a Gmail DRAFT to Bruce, Alex and Jessica for Haley to review and send. Published.
