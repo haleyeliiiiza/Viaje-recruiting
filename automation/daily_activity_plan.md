@@ -27,3 +27,7 @@ Decision (Haley): the artifact is the one place to view and update everything; t
 - Wednesday 2:00 PM MST pipeline meeting is now a confirmed weekly meeting for everyone in the pipeline.
 - Daily plan carries Haley's signature block in the HTML (API sends do not add the Gmail signature).
 - New-hire onboarding email (to build after the daily plan): trigger is Hired Y/N = Yes on SCHD FINALS; contents to be specified by Haley.
+
+## Attendance tracking (Nov 29)
+Zoom account is not accessible, so attendance is tracked by hand in the new `Attendance` tab of the AO Kaizen workbook: Date, Meeting (dropdown: Pipeline meeting, Onboarding, Career meeting, Day 1-8, Code meeting, Final interview), Name, Stage, Manager, Attended (Yes/No dropdown), Reason / note. Zoom ID 604-555-8585 (people put the meeting name after their name).
+Idea not built yet: prefill the Wednesday pipeline meeting rows automatically so only Yes/No needs ticking; feed attendance into the daily plan and reports.
