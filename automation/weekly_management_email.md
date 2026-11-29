@@ -25,10 +25,11 @@ Email and phone are never included.
 - Total hires = final-interview hires + HMG hires. HMG hires do not go through final interviews, so nothing is counted twice.
 - Week of Nov 23-27, 2026: BV - New Vendor Qairs 5, HW - AO Careers 1, Deep PR 1, Vanessa PR 1, HMG 5 = 13.
 
-## Hires section (not built yet)
-Needs a stage-entered date per person. Plan: a `Stage Log` tab, one row per person per stage change.
-Lists to include: finished school, passed exams, applied for licence, licence issued,
-agent # applied for, agent # issued, coded.
+## Hires moving through the pipeline (built)
+No Stage Log tab. A weekly snapshot in the n8n Data Table `Pipeline Stage Snapshot` (id NOSzXNHD9blVPeHr) stores each person's stage; every Friday the report compares the sheets with it.
+Stages come from the section headings on the School, Licensing and Coded tabs: 2 finished school, 3 passed exams, 4 applied for licence, 5 licence issued / agent # requested, 6 agent # issued, 7 coded.
+Only moves up to stage 2 or higher are listed, grouped by the stage reached. A person on several tabs counts at the highest stage.
+Baseline saved Nov 28, 2026 (115 people); first real movement shows Friday Dec 4.
 
 ## Scope
 Ignore anyone dated before Jan 1, 2026 (hire date, or interview date for finals).
