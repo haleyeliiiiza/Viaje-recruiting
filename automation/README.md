@@ -15,6 +15,7 @@ All times are America/Regina. "Draft" means a Gmail draft that Haley reviews and
 | Questionnaire Missed Interview Progress (`1FVzgsWKY6NKpxgc`) | Wed and Fri 8:45 AM | Sets Progress to "Missed Interview" (blank only) and "Hired" (BV - Luis Qairs hires) on the AO Questionnaires sheet. |
 | New Hires To In School Tab (`8ClFCL4r0qVc9B91`) | Mon-Fri 6:30 AM | Adds new HMG hires and SCHD FINALS hires (Hired = Yes) to the top of "Enrolled in Pre Licensing Course"; HMG hires get manager Bruce. |
 | Onboarding Email Drafts For New Hires (`hN8IsCHZVCjBynDD`) | Mon-Fri 9:00 AM | Draft "AO Globe Life AIL Division Onboarding" (cc Jessica) to each new hire (Hired = Yes on SCHD FINALS or added to the HMG sheet, from 11/30/2026 on), Canada and USA versions, once per person. Details in onboarding_email.md. |
+| Calendly Meetings To Attendance Tab (`5vsC5qR50kzwcW67`), Meeting Reminders Fridays 11am MST (`EroXOio6lJQRy3Us`), Missed Meeting Reschedule Drafts Fridays 3pm MST (`VDaSEiIo3m8vb7FD`) | Calendly bookings / Fri 11:00 / Fri 15:00 MST | Onboarding and career meeting bookings: Booked on the school tabs, Meeting Attendance rows, reminders, reschedule drafts. See meeting_attendance.md. |
 | Kixie Call Log To Touchpoints (`oHzlKM6VCqK2wHws`) | Webhook | Logs each Kixie call to the Touchpoints tab. Waiting for Kixie to be pointed at the webhook address. |
 
 | Daily Activity Plan Email (`mzTaJscUyHrn4z2c`) | Mon-Fri 7:00 AM | Sent (not a draft) to Haley and Jessica: meetings, focus of the day, and who to contact. Turned on Nov 29. |
