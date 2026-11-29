@@ -6,7 +6,7 @@ CC on every one: jessicareimeraoglobelife@gmail.com
 |---|---|
 | Reminder, evening before (subject `AO Globe Life Final Interview Reminder`) | n8n "Finals Reminders Evening Before And Hour Before" (id DgjirswAtRfz06eA), a Gmail draft from the Calendly bookings table, 6pm candidate time |
 | Reminder, one hour before (same subject) | same workflow, 45-75 minutes before the start |
-| Missed interview | n8n "Missed Final Interview Email Drafts" (id kv8xYUEAoqiOOFbS), daily 9am Regina. Gmail draft for each row dated in the last 3 days where Show = No (alone counts as a no-show) and an email is on file. One draft per person per interview (tracked in the "No Show Emails Drafted" data table). Subject: `AO Globe Life Missed Final Interview`. Rebook link https://calendly.com/haleywalker-ao/ao-globe-life-final-interview |
+| Missed interview | n8n "Missed Final Interview Email Drafts" (id kv8xYUEAoqiOOFbS), Wednesdays and Fridays 9am Regina (the day after Tuesday and Thursday interviews). Gmail draft for each row dated in the previous 3 days (today excluded) where Show = No (alone counts as a no-show) and an email is on file. One draft per person per interview (tracked in the "No Show Emails Drafted" data table). Subject: `AO Globe Life Missed Final Interview`. Rebook link https://calendly.com/haleywalker-ao/ao-globe-life-final-interview |
 
 Signature is typed as text (name, titles, AO Globe Life - AIL Division, cell).
 
@@ -19,3 +19,5 @@ Closing: "If something has come up, just reply to this email so we can help you 
 
 ## Interview times
 Final interviews are Tuesdays at 11:00 AM MST and Thursdays at 6:00 PM MST. Reminders show the time in MST for everyone, and the missed-interview email states both times.
+
+One-time November backfill (workflow id ndqGfPIKrXfuT5LN, run once on Nov 28): 42 drafts for everyone with Show = No in November who never later showed or was hired; one per email address, logged in the dedupe table so the recurring workflow does not repeat them.
