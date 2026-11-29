@@ -58,3 +58,9 @@ Pipeline 50/day, AO Questionnaires 20/day, AO Careers 20/day (rotating batches).
 
 ## Missed meeting emails (to build)
 Rules from Haley: draft an email to people who miss the pipeline meeting, onboarding meeting or career meeting. Onboarding and career meetings only need to be attended once; the pipeline meeting is every week until the person is coded. Source of attendance: the Attendance tab (Attended = No). Wording, recipients, cc and send timing still to be confirmed.
+
+## AO Questionnaires rules (Nov 29, Haley)
+- Daily plan candidate list: only people whose Progress (column D) is blank or exactly "Missed Interview". Not Interested, Hired, and any other comment (enrol date, follow-up date) are left out.
+- n8n workflow "Questionnaire Missed Interview Progress" (id 1FVzgsWKY6NKpxgc), Wed and Fri 8:45am America/Regina, published: finds SCHD FINALS interviews in the last 14 days with Show = No, matches the person by email to the newest two weekly tabs of the questionnaire sheet, and writes "Missed Interview" into column D only if column D is blank (never overwrites an existing value).
+- The missed-interview email draft is the existing workflow "Missed Final Interview Email Drafts" (id kv8xYUEAoqiOOFbS), Wed and Fri 9:00am: drafts for every Show = No in SCHD FINALS (cc Jessica), once per person per interview date.
+- Dry run on Nov 29 found no rows to mark (recent no-shows already have a Progress value). The write step has not been exercised on a real row yet.
