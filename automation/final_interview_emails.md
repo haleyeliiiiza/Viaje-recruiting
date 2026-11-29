@@ -55,3 +55,9 @@ When a booking comes in for someone who has a missed interview (Show = No) on th
 
 ## November catch-up (Nov 29)
 Everyone with Show = No on SCHD FINALS since Nov 1 who had not rebooked and was not marked not interested was checked. Drafts were created for Kristi Chapman, Colton Rickerson and Carlie Clifton. Matthew Peterson, Jaquon Benton and Brianne Malone were skipped because Jess had already emailed them the missed interview template (11/19-11/24, per the questionnaire notes); they are recorded as emailed so they are not drafted again. The normal Wed/Fri run now also skips anyone who has a later interview on the tab, is marked Hired, or has "not interested" or "resched" in the Notes column.
+
+## Dated "Rescheduled interview" note (Nov 29)
+When a booking is a reschedule, the Calendly workflow adds "<M/D> HW - Rescheduled interview" (M/D = the day it happens, Regina time) below the existing notes:
+- SCHD FINALS: the moved row keeps the old notes (for example "11/29 HW - Reschedule email sent") and the new note goes underneath. The old row's name capitalisation is kept.
+- AO Questionnaires (column A), AO Careers (Notes, column K), HW Applicants (column headed "Notes", once it exists) and the HW Interviews tab (Notes column, once it exists): the new note goes at the bottom, once.
+Phone numbers from Calendly lose a leading "+" because the sheet reads it as a formula (that produced #ERROR! on Kristi Chapman's row).
