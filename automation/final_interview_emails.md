@@ -61,3 +61,7 @@ When a booking is a reschedule, the Calendly workflow adds "<M/D> HW - Reschedul
 - SCHD FINALS: the moved row keeps the old notes (for example "11/29 HW - Reschedule email sent") and the new note goes underneath. The old row's name capitalisation is kept.
 - AO Questionnaires (column A), AO Careers (Notes, column K), HW Applicants (column headed "Notes", once it exists) and the HW Interviews tab (Notes column, once it exists): the new note goes at the bottom, once.
 Phone numbers from Calendly lose a leading "+" because the sheet reads it as a formula (that produced #ERROR! on Kristi Chapman's row).
+
+## Booking sets Progress to Interview Scheduled (Nov 29)
+When a final interview is booked, the Calendly workflow sets Progress on the AO Questionnaires sheet to "Interview Scheduled"; a free applicant keeps "Free" on the first line and "Interview Scheduled" below it. It only replaces a blank status or Missed Interview (Hired, Not Interested, Ineligible and enrol or follow-up comments are left alone). On the AO Careers tab it sets "Final Interview Scheduled" for Began / Called / Invited to Schedule Final or Missed. The HW Applicants tab already did this.
+Earlier the same day Tenea, Julie, Janvier, Vendla and Alexis were switched by hand to the dated note ("11/29 HW - Reschedule email sent" above "11/29 HW - Rescheduled interview") on SCHD FINALS and the questionnaire; Julie and Janvier's Progress was also set to Interview Scheduled.
