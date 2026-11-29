@@ -43,3 +43,5 @@ Subject: `AO Kaizen Recruiting Weekly Report: Nov 23 - 27, 2026`.
 The sheet now uses "Yes"/"No" in Show and Hired; both Y and Yes count. The hires-by-stage lists wait on the Stage Log tab and are not in the email yet.
 
 Subject now reads "AO Kaizen Hiring Weekly Report: <week dates>" (Recruiting replaced by Hiring). The body intro still says "recruiting report". Published Nov 29, which also made the BV - HMG label and alphabetical sources live (the earlier edits had only been saved as a draft).
+
+- Nov 29 (Haley): the "Resched." column is removed from the day-by-day table (Day, Booked, Showed, Hired only). Published.
