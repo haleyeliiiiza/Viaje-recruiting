@@ -61,3 +61,8 @@ Every Monday expectation email now includes: "New Agent Support Meeting: every W
 If the Set Up Kit Status column contains "ASQ" (for example "10/21 ASQ Sent", "11/24 asq form sent") and the kit is not already exported or completed, the email asks them to "Complete the New Agent Screening Questionnaire that was emailed to you so we can send you your employment contract (set up kit)" instead of the generic set up kit line.
 
 The meeting is called the "New Agent Support Meeting" in the Monday emails and the Daily Activity Plan (Wednesdays 2:00 PM MST, Zoom ID 604-555-8585, join with "New Agent Support" after your name). The Attendance tab meeting name can be "Pipeline" or "New Agent Support".
+
+## Nov 29 changes
+- Meeting is called "Weekly New Agent Support Meeting". Set up kit lines are headed "Complete your Employment Contract (Set Up Kit)".
+- Not onboarded: one item for the onboarding meeting (that week's Friday 11:45 AM MST) followed by the career meeting 12:00 PM MST, "Onboarding & Career Meeting" after the name. Onboarded but no career meeting: the career meeting line with the booking link only.
+- Exam stage emails no longer ask whether they applied for their licence (asked once they are on the not applied for licence tab). Licence issued emails no longer include the Telegram chat.
