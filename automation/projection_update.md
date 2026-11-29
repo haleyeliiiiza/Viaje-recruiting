@@ -13,3 +13,5 @@ Status: built as an n8n workflow (id kJy5pOV2jEm3TnWw), NOT switched on yet. A s
 Intro: "Hi team, Here is the projection update as of <weekday, month day>. People with no reply in 7 or more days are in red."
 
 Red text in Status: the Planet line when Planet is not Established (e.g. Unestablished or blank), the Set up kit line when it does not say AAA (not exported to AAA), and the Attended Day 1-8 line when it is No.
+
+Summary box label: "People in licencing stage" (was "People on this tab").
