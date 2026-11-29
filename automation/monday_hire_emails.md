@@ -14,7 +14,7 @@ their template and personalized list. Sending is not automated yet.
 | 5 | Licence: applied, waiting | Applied for Licence |
 | 6 | Licence issued: agent number and coding | Licence Issued - Agent Number Requested / Agent # Issued - Ready to Code |
 
-Subject: `AO Globe Life New Agent Expectations: <Mon>-<Sat>` e.g. `AO Globe Life New Agent Expectations: Nov 23-28` (week of Nov 30 is `Nov 30-Dec 5`)
+Subject: `AO Globe Life New Agent Expectations: <Mon>-<Fri>` e.g. `AO Globe Life New Agent Expectations: Nov 23-27` using Monday to Friday of the week (week of Nov 30 is `Nov 30-Dec 4`)
 
 CC on every email: jessicareimeraoglobelife@gmail.com
 
@@ -45,3 +45,8 @@ Plus status updates by template:
 - Bruce meetings: optional, never listed
 
 Country is Canada when the Prov / State column is a Canadian province or territory, otherwise USA.
+
+## Automation
+n8n workflow "Monday New Agent Expectations Drafts" (id 6VmALdtr1rxs8ln2) runs Mondays 07:00 America/Regina, reads the
+In School and Licensing tabs, and creates one Gmail DRAFT per hire (CC jessicareimeraoglobelife@gmail.com, signature as text).
+Nothing is sent: the drafts are reviewed and sent by hand. Hires with no email address on the sheet are skipped.

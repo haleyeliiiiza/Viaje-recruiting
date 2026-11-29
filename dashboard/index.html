@@ -385,7 +385,7 @@
     </div>
     <div class="vr-title">Monday hire emails · <span data-draw="val" data-source="monday_emails" data-field="week_label" data-row="0">—</span></div>
     <div class="vr-card">
-      <div class="vr-card-head"><h3>What each hire needs this week</h3><p>One personalized email to every hire, every Monday, with jessicareimeraoglobelife@gmail.com copied. Each person's list is built from the sheet. Day 1-8 training is only asked of people who finished their course, and Bruce meetings are optional.</p></div>
+      <div class="vr-card-head"><h3>What each hire needs this week</h3><p>One personalized email to every hire, every Monday, with jessicareimeraoglobelife@gmail.com copied. Drafts are created in Gmail at 7am Regina time on Mondays for you to review and send. Each person's list is built from the sheet. Day 1-8 training is only asked of people who finished their course, and Bruce meetings are optional.</p></div>
       <div class="vr-tools">
         <select class="vr-pill" data-draw="group-select" data-src="monday_groups" data-for="monday_emails" data-source="monday_groups" aria-label="Email template"></select>
         <input class="vr-search" data-search="monday_emails" type="search" placeholder="Search name, manager, task" aria-label="Search Monday emails">
@@ -400,7 +400,7 @@
     <details class="vr-card vr-tpl">
       <summary>The six email templates</summary>
       <div class="vr-pad">
-        <p><b>Subject:</b> <span data-draw="val" data-source="monday_emails" data-field="subject" data-row="0">—</span> (Monday to Saturday of that week).</p>
+        <p><b>Subject:</b> <span data-draw="val" data-source="monday_emails" data-field="subject" data-row="0">—</span> (Monday to Friday of that week).</p>
         <p><b>CC on every email:</b> jessicareimeraoglobelife@gmail.com.</p>
         <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then a reply request: “Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way.” plus the status updates that apply to their stage (below), and your signature.</p>
         <p><b>1. New hires: pre-licensing course.</b> Welcome and setup: set up kit, Planet Altig password, pre-licensing support Telegram chat, onboarding and career meeting, then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
@@ -676,8 +676,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     const fri = new Date(mon); fri.setDate(mon.getDate() + 4);
     const short = (x) => x.toLocaleString('en', { month: 'short', day: 'numeric' });
     const weekLabel = 'week of ' + short(mon);
-    const sat = new Date(mon); sat.setDate(mon.getDate() + 5);
-    const range = mon.getMonth() === sat.getMonth() ? `${short(mon)}-${sat.getDate()}` : `${short(mon)}-${short(sat)}`;
+    const range = mon.getMonth() === fri.getMonth() ? `${short(mon)}-${fri.getDate()}` : `${short(mon)}-${short(fri)}`;
     const subject = 'AO Globe Life New Agent Expectations: ' + range;
     const friLabel = fri.toLocaleString('en', { weekday: 'long', month: 'long', day: 'numeric' });
     const pctOf = (t) => { const x = String(t || '').trim(); const m = x.match(/(\d{1,3})\s*%/); if (m) return { kind: 'pct', v: Math.min(100, +m[1]) }; const f = x.match(/(\d)\s*\/\s*(\d)\b/); if (f && +f[2] > 0 && +f[2] <= 6) return { kind: 'frac', n: +f[1], of: +f[2] }; return null; };
