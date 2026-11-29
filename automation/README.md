@@ -24,7 +24,7 @@ All times are America/Regina. "Draft" means a Gmail draft that Haley reviews and
 
 | Workflow | Plan |
 |---|---|
-| Projection Update Drafts Tuesday And Friday (`kJy5pOV2jEm3TnWw`) | Tue and Fri 8:00 AM draft to Alex and Jessica (code projection month, status, code meeting). Waiting for Haley's go. |
+| Projection Update Drafts Tuesday And Friday (`kJy5pOV2jEm3TnWw`) | ON since Nov 29: Tue and Fri 8:00 AM Gmail draft to Alex and Jessica (code projection month, status, code meeting) for Haley to review and send. |
 
 ## One-time or old (OFF, done)
 - One Time Add Upcoming Calendly Interviews (`1j1Pf3JLm68uSlnj`): filled the 8 upcoming interviews.
@@ -50,7 +50,6 @@ https://claude.ai/artifact/GS99jPMUC75m1Dx8XLUQ7P : tabs SCHD FINALS, In School,
 daily_activity_plan.md, weekly_management_email.md, monthly_review.md, monday_hire_emails.md, projection_update.md, final_interview_emails.md, new_hires_to_school_tab.md.
 
 ## Still to do
-- Turn on the Projection Update (Haley's go).
 - Point Kixie's webhook at the Kixie workflow address (see final_interview_emails.md / daily_activity_plan.md).
 - Dashboard "Today" tab with quick logging; Zoom attendance process.
 - Emails for people who miss the pipeline, onboarding or career meetings.
