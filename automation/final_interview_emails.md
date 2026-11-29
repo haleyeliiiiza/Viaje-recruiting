@@ -47,4 +47,8 @@ Workflow "Missed Final Interview Email Drafts" (Wed and Fri 9:00 AM Regina) now 
 After "Missed Final Interview Email Drafts" creates a draft, it adds a note to the bottom of the person's Notes cell:
 - SCHD FINALS, column J, on the row for the interview they missed (matched by email and interview date).
 - AO Questionnaires, column A (newest two weekly tabs), matched by email.
+- AO Careers tab, Notes column (K), matched by email.
 Wording: "<M/D> HW - Reschedule email sent" (first email) or "<M/D> HW - Reschedule follow up email sent" (2-week follow-up). Existing notes are kept; the new note goes on a new line, and it is skipped if already there. Nothing runs when no new drafts are created.
+
+## When someone reschedules (Calendly workflow)
+When a booking comes in for someone who has a missed interview (Show = No) on the past list of SCHD FINALS, that past row is removed and the person goes into the upcoming rows at the top with the new date and the note "Rescheduled" (Show and Hired blank). The rest of that week's numbering in column A moves up by one. Only the most recent missed row is moved; earlier missed rows stay as history. A booking that replaces an upcoming booking also gets "Rescheduled". Notes now travel with their rows when the upcoming rows are re-sorted. On Nov 29 the existing duplicates (Julie, Janvier, Alexis, Vendla) were cleaned up the same way.
