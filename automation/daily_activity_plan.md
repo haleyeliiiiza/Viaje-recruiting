@@ -31,3 +31,5 @@ Decision (Haley): the artifact is the one place to view and update everything; t
 ## Attendance tracking (Nov 29)
 Zoom account is not accessible, so attendance is tracked by hand in the new `Attendance` tab of the AO Kaizen workbook: Date, Meeting (dropdown: Pipeline meeting, Onboarding, Career meeting, Day 1-8, Code meeting, Final interview), Name, Stage, Manager, Attended (Yes/No dropdown), Reason / note. Zoom ID 604-555-8585 (people put the meeting name after their name).
 Idea not built yet: prefill the Wednesday pipeline meeting rows automatically so only Yes/No needs ticking; feed attendance into the daily plan and reports.
+
+- AO Careers (Nov 29): everyone on the list stays in, however old. The daily email shows a rotating batch of 20 (most recent webinar first), so the whole list is reached about every 11 working days. Anyone already on the questionnaire sheet is skipped there.
