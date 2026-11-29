@@ -55,3 +55,6 @@ Pipeline 50/day, AO Questionnaires 20/day, AO Careers 20/day (rotating batches).
 - Friday: people scheduled for onboarding (11:45 AM MST) or the career meeting (12:00 PM MST) today, then MIA (20 per week). Scheduled people come from the Attendance tab (Meeting date, Meeting = Onboarding or Career meeting, Name, Confirmed Yes/No) and from the BV - HMG hires sheet notes that mention onboarding/career with today's date.
 - Attendance tab columns: Meeting date, Meeting, Name, Stage, Manager, Attended, Reason / note, Confirmed.
 - Incident: a test run on Nov 28 (night) sent one unreviewed daily plan email to Haley and Jessica because the send node was in real-recipient mode. Always verify a workflow update applied before executing.
+
+## Missed meeting emails (to build)
+Rules from Haley: draft an email to people who miss the pipeline meeting, onboarding meeting or career meeting. Onboarding and career meetings only need to be attended once; the pipeline meeting is every week until the person is coded. Source of attendance: the Attendance tab (Attended = No). Wording, recipients, cc and send timing still to be confirmed.

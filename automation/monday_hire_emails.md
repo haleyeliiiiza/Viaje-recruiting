@@ -53,3 +53,6 @@ Country is Canada when the Prov / State column is a Canadian province or territo
 n8n workflow "Monday New Agent Expectations Drafts" (id 6VmALdtr1rxs8ln2) runs Mondays 07:00 America/Regina, reads the
 In School and Licensing tabs, and creates one Gmail DRAFT per hire (CC jessicareimeraoglobelife@gmail.com, signature as text).
 Nothing is sent: the drafts are reviewed and sent by hand. Hires with no email address on the sheet are skipped.
+
+## Weekly pipeline meeting (Nov 29)
+Every Monday expectation email now includes: "Weekly pipeline meeting: every Wednesday at 2:00 PM MST. Join Zoom ID 604-555-8585 and put "Pipeline" after your name. Everyone in the pipeline joins every week until they are coded, and you will give a short update." The reply list also asks whether they will be at Wednesday's pipeline meeting. Not run yet: the next real run drafts the emails Monday 7am.
