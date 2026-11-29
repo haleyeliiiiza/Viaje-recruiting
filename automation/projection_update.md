@@ -11,3 +11,5 @@ Status: built as an n8n workflow (id kJy5pOV2jEm3TnWw), NOT switched on yet. A s
 - Anyone dated before Jan 1, 2026 is left out. Email and phone are never included.
 
 Intro: "Hi team, Here is the projection update as of <weekday, month day>. People with no reply in 7 or more days are in red."
+
+Red text in Status: the Planet line when Planet is not Established (e.g. Unestablished or blank), and the Set up kit line when it does not say AAA (not exported to AAA).
