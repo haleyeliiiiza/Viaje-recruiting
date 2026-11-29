@@ -14,3 +14,10 @@ Contents
 ## Update (candidates, HMG, Kixie direction)
 Contact list now has four parts: (1) pipeline people, (2) candidates from the "Bruce Viaje - AO Questionnaires" sheet (id 1Yfr-JRp1JSx7Bamlh_UP32-UV8iuziLkJUqd3Vv_IS0, newest two weekly tabs: not booked, missed interview, or follow-up; last contact read from the dated note lines), (3) AO Careers tab candidates (began or called to schedule a final, or missed one; skips anyone already on the questionnaire sheet), (4) BV - HMG hires (sheet 1UkeCm2YFK8-q_UzZZdgTwG1EI4Ns9CQagvotY_BYbOw, tab 2026) hired in the last 21 days with no confirmed onboarding meeting.
 Direction from Haley: texting takes too long. Move to Kixie power dialler lists, Monday expectation emails, and a weekly Wednesday pipeline meeting (2:00 PM MST) for everyone in the pipeline to give updates. Kixie list format and meeting invite details are still to be confirmed.
+
+## Touchpoints log (single log of calls, emails, meetings)
+Decision (Haley): the artifact is the one place to view and update everything; the Google Sheets stay the store so n8n can still read them.
+- New tab `Touchpoints` in the AO Kaizen workbook: Date, Person, List, Channel, Outcome, By, Note, Logged at, Phone.
+- n8n workflow "Kixie Call Log To Touchpoints" (id oHzlKM6VCqK2wHws) is a webhook receiver: POST https://haleyeliiiiza.app.n8n.cloud/webhook/kixie-calls-3d8d0c8cf4e96c82e16ed652 . It appends one row per Kixie call. Kixie field names are not confirmed, so the mapper looks each value up under several likely names; refine after the first real test call.
+- Zoom attendance (onboarding, career, Day 1-8, pipeline meeting): approach to be confirmed (Zoom participant webhook or attendance report into the same log).
+- Still to build: dashboard "Today" tab with the four contact lists and quick-log buttons, and a daily-plan rule that uses the log (drop people reached recently, flag two or more missed attempts).
