@@ -47,3 +47,5 @@ Subject now reads "AO Kaizen Hiring Weekly Report: <week dates>" (Recruiting rep
 - Nov 29 (Haley): the "Resched." column is removed from the day-by-day table (Day, Booked, Showed, Hired only). Published.
 
 - Nov 29 (Haley): approved. Draft is created Fridays at 2:00 PM Regina time (was 5pm) as a Gmail DRAFT to Bruce, Alex and Jessica for Haley to review and send. Published.
+
+Subject changed Nov 29 to the fixed text "Viaje Recruiting Weekly Hiring Report" (no date range).
