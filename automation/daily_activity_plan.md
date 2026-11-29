@@ -68,3 +68,5 @@ Rules from Haley: draft an email to people who miss the pipeline meeting, onboar
 - Ineligible (Nov 29, Haley): anyone with "Ineligible" anywhere on their row (Progress, notes, any column) is left out of every contact list in the daily plan (pipeline, questionnaire candidates, AO Careers, HMG hires, MIA). The MIA read now covers columns A:Y so notes there are checked too. The missed-interview Progress workflow never overwrites a non-blank Progress, so Ineligible stays.
 
 - Nov 29 (Haley): every weekday's Meetings list now includes "Daily Recruiting Power Hour (time to be announced)", listed after the timed meetings. When a time is set, add it to the meetings list in the Build Daily Plan node. Mondays also have a "To do today" item: send the new agent expectation emails (the drafts are created in Gmail at 7am Monday by the Monday workflow).
+
+- Nov 29 (Haley): the Monday "To do today" section is removed. The same task now sits in the Focus today banner on Mondays: "send the new agent expectation emails (the drafts are in your Gmail from 7am: review them and send) and book final interviews."
