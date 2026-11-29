@@ -33,3 +33,5 @@ Zoom account is not accessible, so attendance is tracked by hand in the new `Att
 Idea not built yet: prefill the Wednesday pipeline meeting rows automatically so only Yes/No needs ticking; feed attendance into the daily plan and reports.
 
 - AO Careers (Nov 29): everyone on the list stays in, however old. The daily email shows a rotating batch of 20 (most recent webinar first), so the whole list is reached about every 11 working days. Anyone already on the questionnaire sheet is skipped there.
+
+- MIA (Nov 29): everyone on MASTER MIA rows 1-183 except the "Resigned" section is reached through a rotating daily batch of 15 (section 5 of the email). Order: resuming at a later date, expired/inactive course, not enrolled, no response, other. People already in the pipeline tabs are skipped.
