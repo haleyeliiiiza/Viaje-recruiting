@@ -42,3 +42,9 @@ Workflow "Missed Final Interview Email Drafts" (Wed and Fri 9:00 AM Regina) now 
 - Drafted once the interview is 14 days old (checked for up to 20 days), and only for interviews from Nov 17 onward.
 - Skipped if the person has a later interview row on the tab (rescheduled), is marked Hired = Yes, or has "not interested" or "resched" in the Notes column.
 - Each person gets one follow-up (remembered in the No Show Emails Drafted data table with key email|date|followup).
+
+## Notes added automatically when a reschedule email is drafted
+After "Missed Final Interview Email Drafts" creates a draft, it adds a note to the bottom of the person's Notes cell:
+- SCHD FINALS, column J, on the row for the interview they missed (matched by email and interview date).
+- AO Questionnaires, column A (newest two weekly tabs), matched by email.
+Wording: "<M/D> HW - Reschedule email sent" (first email) or "<M/D> HW - Reschedule follow up email sent" (2-week follow-up). Existing notes are kept; the new note goes on a new line, and it is skipped if already there. Nothing runs when no new drafts are created.
