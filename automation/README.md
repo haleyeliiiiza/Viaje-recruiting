@@ -1,0 +1,54 @@
+# Viaje Recruiting: everything that runs (as of Nov 29, 2026)
+
+All times are America/Regina. "Draft" means a Gmail draft that Haley reviews and sends. Only the Daily Activity Plan sends an email by itself, and it is OFF.
+
+## n8n workflows that are ON
+
+| Workflow | When | What it does |
+|---|---|---|
+| Friday Management Weekly Report Draft (`EzpJzLE7BlptxXS9`) | Fridays 2:00 PM | Draft "AO Kaizen Hiring Weekly Report" to Bruce, Alex, Jessica: final interviews, day table, hires by source (BV - HMG merged, alphabetical). |
+| Monthly Recruiting Review Draft (`nQPSlNCwMejtliAu`) | 1st of the month 7:00 AM | Draft of the month that just ended: finals vs last month, weeks (Sun-Sat), hires by source, pipeline stage counts, coded this month. Same recipients. |
+| Monday New Agent Expectations Drafts (`6VmALdtr1rxs8ln2`) | Mondays 7:00 AM | One draft per new hire (cc Jessica) with their weekly plan, replies, and the Wednesday pipeline meeting. |
+| Missed Final Interview Email Drafts (`kv8xYUEAoqiOOFbS`) | Wed and Fri 9:00 AM | Draft to anyone with Show = No on SCHD FINALS (cc Jessica), once per person per interview. |
+| Finals Reminders Evening Before And Hour Before (`DgjirswAtRfz06eA`) | Before each final interview | Reminder emails to booked candidates. Not re-checked today. |
+| Calendly Finals To Bookings Table (`U0qQ0CyKvJ147psC`) | On every Calendly booking | Saves the booking, writes the date into "booked date" on the questionnaire sheet, adds the interview to the upcoming rows at the top of SCHD FINALS. |
+| Questionnaire Missed Interview Progress (`1FVzgsWKY6NKpxgc`) | Wed and Fri 8:45 AM | Sets Progress to "Missed Interview" (blank only) and "Hired" (BV - Luis Qairs hires) on the AO Questionnaires sheet. |
+| New Hires To In School Tab (`8ClFCL4r0qVc9B91`) | Mon-Fri 6:30 AM | Adds new HMG hires and SCHD FINALS hires (Hired = Yes) to the top of "Enrolled in Pre Licensing Course"; HMG hires get manager Bruce. |
+| Kixie Call Log To Touchpoints (`oHzlKM6VCqK2wHws`) | Webhook | Logs each Kixie call to the Touchpoints tab. Waiting for Kixie to be pointed at the webhook address. |
+
+## n8n workflows that are OFF (built, waiting)
+
+| Workflow | Plan |
+|---|---|
+| Daily Activity Plan Email (`mzTaJscUyHrn4z2c`) | Mon-Fri 7:00 AM, sent to Haley and Jessica. Waiting for Haley's go. |
+| Projection Update Drafts Tuesday And Friday (`kJy5pOV2jEm3TnWw`) | Tue and Fri 8:00 AM draft to Alex and Jessica (code projection month, status, code meeting). Waiting for Haley's go. |
+
+## One-time or old (OFF, done)
+- One Time Add Upcoming Calendly Interviews (`1j1Pf3JLm68uSlnj`): filled the 8 upcoming interviews.
+- One Time Fill Luis Qairs Phone And State (`6uxyQw2oJpKnpuyD`): filled phones, states and emails on SCHD FINALS.
+- Missed Interviews November Drafts One Time (`ndqGfPIKrXfuT5LN`), Six Stage Email Samples For Review (`R4cawVrveWPoOuz4`), Weekly Management Report Draft Nov 23-27 (`EQZQVCpAkCf6E5K9`).
+
+## Not part of this project (other n8n workflows on the account)
+Invoice Book to Finance Hub, Email Invoices to Finance Hub v2, Biweekly Invoice Drafts, Lead & Activity Tracker, My workflow.
+
+## n8n data tables
+Finals Bookings (`f2jBVLRbOSKknOxr`), No Show Emails Drafted (`z5QazssxMPZMegUz`), Pipeline Stage Snapshot (`NOSzXNHD9blVPeHr`, no longer used).
+
+## Google workbook (AO Kaizen Recruiting Workbook)
+New tabs added today: Touchpoints (calls, emails, meetings log) and Attendance (meeting schedule and attendance, Confirmed Yes/No).
+
+## Scheduled tasks (Claude)
+None for this project. (Three finished one-time reminders on the account belong to the Lead and Activity Tracker project.)
+
+## Dashboard artifact
+https://claude.ai/artifact/GS99jPMUC75m1Dx8XLUQ7P : tabs SCHD FINALS, In School, Passed Exam / Licensing, Coded, MIA, All Candidates, Outreach (was Activity Plan; the old weekly plan was removed). Code in `dashboard/index.html`, data sources in `dashboard/sources.json`.
+
+## Notes in this folder
+daily_activity_plan.md, weekly_management_email.md, monthly_review.md, monday_hire_emails.md, projection_update.md, final_interview_emails.md, new_hires_to_school_tab.md.
+
+## Still to do
+- Turn on the Daily Activity Plan and the Projection Update (Haley's go).
+- Point Kixie's webhook at the Kixie workflow address (see final_interview_emails.md / daily_activity_plan.md).
+- Dashboard "Today" tab with quick logging; Zoom attendance process.
+- Onboarding email for new hires (trigger: Hired Y/N = Yes); emails for people who miss the pipeline, onboarding or career meetings.
+- Delete the old [SAMPLE] drafts and emails in Gmail.
