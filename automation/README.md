@@ -53,3 +53,10 @@ daily_activity_plan.md, weekly_management_email.md, monthly_review.md, monday_hi
 - Dashboard "Today" tab with quick logging; Zoom attendance process.
 - Onboarding email for new hires (trigger: Hired Y/N = Yes); emails for people who miss the pipeline, onboarding or career meetings.
 - Delete the old [SAMPLE] drafts and emails in Gmail.
+
+## HW - AO Careers candidates (tracking sheet "Path to Partner - Road to 100")
+Sheet id `145aQbPQs2rB_FWtprpM-rTiGHJwqEAIkt_74O7gg3w0` (tabs: Applicants, Interviews, School/Exams, Licencing, Coded). HW - AO Careers candidates follow the same rules as BV - AO Careers and BV - Luis Qairs:
+- Calendly bookings: someone who is not on the AO Questionnaires sheet but is on the Applicants tab is added to SCHD FINALS with source "HW - AO Careers" (phone from Applicants), and their Applicants Progress becomes "Final Interview Scheduled" (not if Hired, Ineligible, Not Hired or Not Interested). Reschedules move the missed row to the top, as for everyone.
+- Questionnaire Missed Interview Progress (Wed and Fri 8:45 AM): on the Applicants Progress column, Show = No (latest interview, last 14 days) sets "Missed Interview" (replaces Final Interview Scheduled, Began Scheduling Final or Invited to Schedule Final); Hired = Yes (last 30 days) sets "Hired".
+- Missed Final Interview Email Drafts: also adds the reschedule note to the Applicants tab's column headed "Notes" once that column exists (add it, then ask for the notes of earlier emails to be filled in).
+- Daily Activity Plan: Invited / Began Scheduling and Missed Interview applicants are added to the AO Careers contact list (rotating batches of 20 a day), labelled "HW - AO Careers".
