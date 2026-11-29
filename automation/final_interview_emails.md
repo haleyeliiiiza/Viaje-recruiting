@@ -21,3 +21,6 @@ Closing: "If something has come up, just reply to this email so we can help you 
 Final interviews are Tuesdays at 11:00 AM MST and Thursdays at 6:00 PM MST. Reminders show the time in MST for everyone, and the missed-interview email states both times.
 
 One-time November backfill (workflow id ndqGfPIKrXfuT5LN, run once on Nov 28): 42 drafts for everyone with Show = No in November who never later showed or was hired; one per email address, logged in the dedupe table so the recurring workflow does not repeat them.
+
+## Calendly booking writes the date to the questionnaire sheet (Nov 29, Haley)
+n8n workflow "Calendly Finals To Bookings Table" (id U0qQ0CyKvJ147psC) now has a second branch. When someone books a Calendly "final interview" event, it finds them on the AO Questionnaires sheet (newest two weekly tabs) by email and writes the interview date as month/day (for example 12/1, in Mountain time) into column C "booked date". Rescheduling works because the new booking overwrites the date. Cancels do not clear the date. Progress is not changed by this step. People whose email is not on the sheet are skipped. Not tested with a live booking yet: the Calendly trigger cannot be run from here, so the first real booking is the test.
