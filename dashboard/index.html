@@ -62,7 +62,7 @@
   .vr-search { flex: 1 1 12rem; min-width: 0; border: 0; border-radius: 10px; background: var(--seg); color: var(--text); font: 14px var(--font); padding: 8px 12px; outline: none; }
   .vr-count { font-size: 12px; color: var(--muted); }
   .vr-tablewrap { max-height: 560px; overflow-y: auto; overflow-x: hidden; }
-  .vr table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .vr table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
   .vr th, .vr td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 0.5px solid var(--sep); }
   .vr th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--card); z-index: 1; white-space: normal; }
   .vr table { table-layout: auto; width: 100%; }
@@ -82,6 +82,11 @@
   .vr td.editable .msg { font-size: 11px; font-weight: 600; }
   .vr td.editable .msg.bad { color: var(--red); }
   .vr td.editable .msg.ok { color: var(--accent); }
+  .vr th.nw, .vr td.nw { white-space: nowrap; }
+  .vr table { font-size: 12.5px; }
+  .vr th, .vr td { padding: 8px 8px; }
+  .vr th { white-space: nowrap; }
+  .vr th.wrap { white-space: normal; }
   .vr td.stale { color: var(--orange); font-weight: 600; }
   .vr td.yes { color: var(--accent); font-weight: 600; }
   .vr td.no { color: var(--red); }
@@ -193,7 +198,7 @@
       </div>
       <div class="vr-tablewrap">
         <table class="vr-finals-table is-upcoming" data-source="finals" data-row-key="date,name">
-          <thead><tr><th data-field="date">Date</th><th data-field="name" class="name">Name</th><th data-field="source" class="opt up-keep">Source</th><th data-field="location" class="opt up-keep">Province / State</th><th data-field="show" class="up-hide">Show</th><th data-field="hired" class="wrap up-hide">Hired / outcome</th><th data-field="cat" class="wrap">Category</th></tr></thead>
+          <thead><tr><th data-field="date" class="nw">Date</th><th data-field="name" class="name">Name</th><th data-field="source" class="opt up-keep">Source</th><th data-field="location" class="opt up-keep">Province / State</th><th data-field="show" class="up-hide nw">Show</th><th data-field="hired" class="wrap up-hide">Hired / outcome</th><th data-field="cat" class="wrap">Category</th></tr></thead>
           <tbody data-draw="finals-rows"></tbody>
         </table>
       </div>
@@ -228,7 +233,7 @@
       </div>
       <div class="vr-tablewrap">
         <table data-source="school" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Section</th><th data-field="hire_date">Hired</th><th data-field="last_response">Last contact</th><th data-field="school" class="opt">School</th><th data-field="progress" class="wrap">Progress</th><th data-field="exam_dates" class="wrap">Exam dates</th><th data-field="manager">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Section</th><th data-field="hire_date" class="nw">Hired</th><th data-field="last_response" class="nw">Last contact</th><th data-field="school" class="opt">School</th><th data-field="progress" class="wrap">Progress</th><th data-field="exam_dates" class="wrap nw">Exam dates</th><th data-field="manager" class="nw">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="school"></tbody>
         </table>
       </div>
@@ -258,7 +263,7 @@
       </div>
       <div class="vr-tablewrap">
         <table data-source="licensing" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Stage</th><th data-field="last_response">Last contact</th><th data-field="fingerprints" class="opt">Fingerprints</th><th data-field="licence" class="wrap">Licence</th><th data-field="agent_no">Agent #</th><th data-field="manager">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Stage</th><th data-field="last_response" class="nw">Last contact</th><th data-field="fingerprints" class="opt nw">Fingerprints</th><th data-field="licence" class="wrap nw">Licence</th><th data-field="agent_no" class="nw">Agent #</th><th data-field="manager" class="nw">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="licensing"></tbody>
         </table>
       </div>
@@ -283,7 +288,7 @@
       </div>
       <div class="vr-tablewrap">
         <table data-source="coded" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group">Month</th><th data-field="coded_date">Coded</th><th data-field="agent_no">Agent #</th><th data-field="hire_date" class="opt">Hired</th><th data-field="manager">Manager</th><th data-field="state" class="opt">Prov / state</th><th data-field="source" class="opt">Source</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="group">Month</th><th data-field="coded_date" class="nw">Coded</th><th data-field="agent_no" class="nw">Agent #</th><th data-field="hire_date" class="opt nw">Hired</th><th data-field="manager" class="nw">Manager</th><th data-field="state" class="opt nw">Prov / state</th><th data-field="source" class="opt">Source</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="coded"></tbody>
         </table>
       </div>
@@ -296,7 +301,7 @@
     <div class="vr-card">
       <div class="vr-tablewrap">
         <table data-source="manager_stages" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Manager</th><th data-field="total">Total</th><th data-field="completed">Course done</th><th data-field="enrolled">In course</th><th data-field="cant_track">Can’t track</th><th data-field="not_applied">Licence not applied</th><th data-field="applied">Licence applied</th><th data-field="issued_wait">Licence, need agent #</th><th data-field="agent_ready">Ready to code</th><th data-field="coded">Coded this month</th><th data-field="mia">MIA</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Manager</th><th data-field="total" class="nw">Total</th><th data-field="completed" class="nw">Course done</th><th data-field="enrolled" class="nw">In course</th><th data-field="cant_track" class="nw">Can’t track</th><th data-field="not_applied" class="nw">Licence not applied</th><th data-field="applied" class="nw">Licence applied</th><th data-field="issued_wait" class="nw">Licence, need agent #</th><th data-field="agent_ready" class="nw">Ready to code</th><th data-field="coded" class="nw">Coded this month</th><th data-field="mia" class="nw">MIA</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="manager_stages"></tbody>
         </table>
       </div>
@@ -329,7 +334,7 @@
       </div>
       <div class="vr-tablewrap">
         <table data-source="candidates" data-row-key="name,category">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="category" class="wrap">Category</th><th data-field="hire_date" class="opt">Hired / final</th><th data-field="days_hire">Days since hire</th><th data-field="days_contact">Days since contact</th><th data-field="manager">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="category" class="wrap">Category</th><th data-field="hire_date" class="opt nw">Hired / final</th><th data-field="days_hire" class="nw">Days since hire</th><th data-field="days_contact" class="nw">Days since contact</th><th data-field="manager" class="nw">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="candidates"></tbody>
         </table>
       </div>
@@ -359,7 +364,7 @@
       </div>
       <div class="vr-tablewrap">
         <table data-source="mia" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Section</th><th data-field="hire_date">Hired</th><th data-field="last_response">Last contact</th><th data-field="school" class="opt">School</th><th data-field="progress" class="wrap">Progress</th><th data-field="manager">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Section</th><th data-field="hire_date" class="nw">Hired</th><th data-field="last_response" class="nw">Last contact</th><th data-field="school" class="opt">School</th><th data-field="progress" class="wrap">Progress</th><th data-field="manager" class="nw">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="mia"></tbody>
         </table>
       </div>
@@ -376,7 +381,7 @@
     <div class="vr-card">
       <div class="vr-tablewrap">
         <table data-source="followups" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="alert">Alert</th><th data-field="who">Who</th><th data-field="reason" class="wrap">Why</th><th data-field="stage">Tab</th><th data-field="group" class="wrap opt">Section</th><th data-field="last_response">Last contact / final</th><th data-field="days">Days</th><th data-field="manager">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="alert" class="nw">Alert</th><th data-field="who" class="nw">Who</th><th data-field="reason" class="wrap">Why</th><th data-field="stage">Tab</th><th data-field="group" class="wrap opt">Section</th><th data-field="last_response" class="nw">Last contact / final</th><th data-field="days" class="nw">Days</th><th data-field="manager" class="nw">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="followups"></tbody>
         </table>
       </div>
@@ -396,7 +401,7 @@
         <input class="vr-search" data-search="stage_days" type="search" placeholder="Search name, stage, manager" aria-label="Search days in stage"></div>
       <div class="vr-tablewrap">
         <table data-source="stage_days" data-row-key="name,tab">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="tab">Tab</th><th data-field="group" class="wrap">Stage</th><th data-field="hire_date" class="opt">Hired</th><th data-field="days_hire">Days since hire</th><th data-field="days_contact">Days since contact</th><th data-field="manager">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="tab">Tab</th><th data-field="group" class="wrap">Stage</th><th data-field="hire_date" class="opt nw">Hired</th><th data-field="days_hire" class="nw">Days since hire</th><th data-field="days_contact" class="nw">Days since contact</th><th data-field="manager" class="nw">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="stage_days"></tbody>
         </table>
       </div>
