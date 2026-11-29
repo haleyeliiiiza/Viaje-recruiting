@@ -35,3 +35,10 @@ For BV - Luis Qairs rows on SCHD FINALS with a blank phone or state, the phone (
 - One-time backfill (n8n workflow "One Time Add Upcoming Calendly Interviews", id 1j1Pf3JLm68uSlnj, unpublished): read the upcoming Calendly "final interview" bookings and wrote 8 into rows 2-9, newest first: Adrienne Smith 12/10; Jessica Reina and Jillian Majkiewicz 12/3; Tenea Manning, Julie Bushong, janvier grant, Vendla Taylor, Alexis Dalls 12/1. Haley's own TEST booking was left out.
 - Live: workflow "Calendly Finals To Bookings Table" (id U0qQ0CyKvJ147psC) now adds each new booking to that block automatically. Date (Mountain time), name, email, phone (Calendly, else the questionnaire sheet), source and state (from the AO Questionnaires sheet when the person is on it: source BV - Luis Qairs, state as a 2-letter code), Show = No, Hired = No. The block is kept sorted newest first. A reschedule replaces the person's earlier not-yet-held row (phone, source and state carried over). A booking already on the tab for that date is skipped. If the 9 slots fill up, extra rows are inserted at the top with the same formatting.
 - Not covered: cancellations do not remove the row. Not tested with a live booking yet (the Calendly trigger cannot be run from here); the logic was tested on the real sheet data.
+
+## Follow-up missed interview email (2 weeks later)
+Workflow "Missed Final Interview Email Drafts" (Wed and Fri 9:00 AM Regina) now also drafts a second email, "AO Globe Life Final Interview Follow Up" (cc Jessica), for anyone who missed an interview and did not reschedule.
+- Counts as missed: Show Y/N = No on SCHD FINALS.
+- Drafted once the interview is 14 days old (checked for up to 20 days), and only for interviews from Nov 17 onward.
+- Skipped if the person has a later interview row on the tab (rescheduled), is marked Hired = Yes, or has "not interested" or "resched" in the Notes column.
+- Each person gets one follow-up (remembered in the No Show Emails Drafted data table with key email|date|followup).
