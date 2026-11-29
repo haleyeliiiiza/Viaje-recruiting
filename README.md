@@ -19,4 +19,4 @@ The tab bar mirrors the workbook's tabs, same names and colours:
 - `dashboard/sources.json` – which Google Sheets tabs and ranges each section reads
 - `dashboard/activity_plan.json` – the current week's activity plan
 
-The numbers come live from the Google Sheet each time the dashboard opens. Viewers need their own Google Sheets access to the workbook.
+The numbers come live from the Google Sheet each time the dashboard opens. On the In school, Licensing and MIA tabs, clicking a Last contact date lets you change it, and the new date is written to that row in the sheet (using your own Google Sheets access). Viewers need their own Google Sheets access to the workbook.

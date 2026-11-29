@@ -71,6 +71,17 @@
   .vr td.wrap { min-width: 6rem; max-width: 14rem; }
   .vr td.notes > div { max-height: 5.6em; overflow: auto; white-space: pre-line; min-width: 0; width: 100%; color: #3a3a3c; font-size: 12px; }
   .vr th.notes, .vr td.notes { width: 26%; }
+  .vr td.editable { cursor: pointer; }
+  .vr td.editable:hover { background: var(--accent-soft); }
+  .vr td.editable:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .vr td.editable .ph { color: var(--muted); font-weight: 400; font-style: italic; }
+  .vr td.editable .ed { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .vr td.editable input[type=date] { font: 13px var(--font); padding: 4px 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
+  .vr td.editable .ed button { font: 600 12px var(--font); border: 0; border-radius: 8px; padding: 5px 9px; background: var(--seg); color: var(--accent); cursor: pointer; }
+  .vr td.editable.saving { opacity: .6; }
+  .vr td.editable .msg { font-size: 11px; font-weight: 600; }
+  .vr td.editable .msg.bad { color: var(--red); }
+  .vr td.editable .msg.ok { color: var(--accent); }
   .vr td.stale { color: var(--orange); font-weight: 600; }
   .vr td.yes { color: var(--accent); font-weight: 600; }
   .vr td.no { color: var(--red); }
@@ -446,6 +457,7 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
     if (opts.sections && !name && first && filled === 1) { group = first; continue; }
     if (!name) continue;
     const o = opts.sections ? { group } : {};
+    o.sheet_row = i + 1;
     cols.forEach((c, j) => { if (c) o[c] = clean(r[j]); });
     for (const k of opts.dates || []) o[k + '_iso'] = iso(o[k]);
     if (o.hire_date && /^(inactive|released|removed|active|agents in training)$/i.test(o.hire_date)) continue;
@@ -819,6 +831,77 @@ const addGroupHeaders = (tbody, infos) => {
 };
 document.querySelectorAll('[data-organize-for]').forEach((sel) => sel.addEventListener('change', () => { state.org[sel.dataset.organizeFor] = sel.value; dash.draw('table-rows'); }));
 
+/* click a Last contact date to change it; the new date is written to the Google Sheet */
+const SHEET_ID = '1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30';
+const EDIT = {
+  school: { sheet: 'MASTER- IN SCHOOL-TESTING', col: 'B', nameCol: 'C' },
+  licensing: { sheet: 'MASTER- PASSED EXAM- ADMIN-AGENT #', col: 'B', nameCol: 'C' },
+  mia: { sheet: 'MASTER MIA', col: 'B', nameCol: 'C' }
+};
+const sheetDate = (iso) => {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return '';
+  const thisYear = new Date().getFullYear();
+  return +m[1] === thisYear ? `${+m[2]}/${+m[3]}` : `${+m[2]}/${+m[3]}/${m[1]}`;
+};
+const norm = (x) => String(x || '').replace(/\s+/g, ' ').trim().toLowerCase();
+const editError = (e) => {
+  const c = e && e.code;
+  if (c === 'not_in_manifest' || c === 'consent_required') return 'Not allowed: Google Sheets access was declined for this page.';
+  if (c === 'needs_reauth') return 'Reconnect Google Sheets in claude.ai Settings, then try again.';
+  if (c === 'server_not_connected' || c === 'selection_required') return 'Add or choose your Google Sheets connector in claude.ai Settings.';
+  if (c === 'blocked_by_policy' || c === 'approval_required') return 'Your organization does not allow editing here.';
+  if (c === 'tool_error') return 'The sheet refused the change (you may only have view access).';
+  if (c === 'not_granted' || c === 'capability_disabled' || c === 'capability_removed') return 'Editing is not available in this view.';
+  return 'Could not save. Nothing was changed. Try again.';
+};
+const saveLastContact = async (td, ds, r, iso) => {
+  const cfg = EDIT[ds]; const cell = cfg.col + r.sheet_row; const value = sheetDate(iso);
+  const say = (cls, text) => { const m = document.createElement('div'); m.className = 'msg ' + cls; m.textContent = text; td.replaceChildren(m); };
+  td.classList.add('saving'); say('', 'Saving…');
+  try {
+    const mcp = await claude.use('mcp');
+    if (!mcp) { td.classList.remove('saving'); say('bad', 'Editing is not available in this view.'); return; }
+    const chk = await mcp.callTool('Google Sheets', 'get_values', { spreadsheetId: SHEET_ID, range: `'${cfg.sheet}'!${cfg.nameCol}${r.sheet_row}` }, { cache: false });
+    const p = chk && chk.payload; const vals = p && (p.values || (p.content && p.content.values)) || [];
+    const found = vals[0] && vals[0][0];
+    if (norm(found) !== norm(r.name)) { td.classList.remove('saving'); say('bad', 'The sheet has changed since this page loaded. Refresh and try again.'); return; }
+    await mcp.callTool('Google Sheets', 'update_values', { spreadsheetId: SHEET_ID, range: `'${cfg.sheet}'!${cell}`, values: [[value]] }, { cache: false });
+    td.classList.remove('saving'); say('ok', 'Saved ' + value);
+    r.last_response = value; r.last_response_iso = iso;
+    setTimeout(() => dash.refresh(ds), 1200);
+  } catch (e) {
+    td.classList.remove('saving'); say('bad', editError(e));
+  }
+};
+const makeEditable = (td, ds, r) => {
+  td.classList.remove('empty'); td.classList.add('editable'); td.tabIndex = 0; td.setAttribute('role', 'button');
+  td.title = 'Click to change this date. It is saved to the Google Sheet.';
+  const show = () => {
+    td.replaceChildren();
+    if (r.last_response) td.append(document.createTextNode(r.last_response));
+    else { const ph = document.createElement('span'); ph.className = 'ph'; ph.textContent = 'Set date'; td.append(ph); }
+  };
+  show();
+  let open = false;
+  const openEditor = () => {
+    if (open || td.classList.contains('saving')) return; open = true;
+    const wrap = document.createElement('div'); wrap.className = 'ed';
+    const inp = document.createElement('input'); inp.type = 'date'; inp.value = r.last_response_iso || localToday(); inp.setAttribute('aria-label', 'Last contact date');
+    const today = document.createElement('button'); today.type = 'button'; today.textContent = 'Today';
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel';
+    wrap.append(inp, today, cancel); td.replaceChildren(wrap); inp.focus();
+    const close = () => { open = false; show(); };
+    const commit = (iso) => { open = false; if (!iso) { show(); return; } saveLastContact(td, ds, r, iso); };
+    inp.addEventListener('change', () => { if (inp.value) commit(inp.value); });
+    today.addEventListener('click', (ev) => { ev.stopPropagation(); commit(localToday()); });
+    cancel.addEventListener('click', (ev) => { ev.stopPropagation(); close(); });
+    inp.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); close(); td.focus(); } });
+  };
+  td.addEventListener('click', openEditor);
+  td.addEventListener('keydown', (ev) => { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target === td) { ev.preventDefault(); openEditor(); } });
+};
+const decorateFor = (ds) => (td, f, r, tr) => { staleMark(td, f, r, tr); if (f === 'last_response' && EDIT[ds] && r.sheet_row) makeEditable(td, ds, r); };
+
 dash.draw('table-rows', (tbody) => {
   const ds = tbody.dataset.ds;
   const d = dash.data(ds);
@@ -826,13 +909,13 @@ dash.draw('table-rows', (tbody) => {
   const g = state.group[ds] || '';
   const q = state.q[ds] || '';
   const mo = state.month[ds] || '';
-  const rows = d.data.filter((r) => (!g || r.group === g) && (!mo || (r.hire_date_iso || '').startsWith(mo)) && (!state.source[ds] || srcOf(r) === state.source[ds]) && (!q || Object.values(r).join(' ').toLowerCase().includes(q)));
+  const rows = d.data.filter((r) => (!g || r.group === g) && (!mo || (r.hire_date_iso || '').startsWith(mo)) && (!state.source[ds] || srcOf(r) === state.source[ds]) && (!q || Object.entries(r).filter(([k]) => k !== 'sheet_row').map(([, v]) => v).join(' ').toLowerCase().includes(q)));
   const so = state.sort[ds];
   if (so === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
   else if (so === 'hire') rows.sort((a, b) => (b.days_hire ?? -1) - (a.days_hire ?? -1));
   else if (so === 'silent') rows.sort((a, b) => (b.days_contact ?? 1e9) - (a.days_contact ?? 1e9));
   const og = organizeRows(rows, state.org[ds], 'hire_date', true);
-  fillTable(tbody, og.rows, ['name'], staleMark);
+  fillTable(tbody, og.rows, ['name'], decorateFor(ds));
   const bySection = !state.org[ds] && ['school', 'licensing', 'coded', 'mia', 'candidates'].includes(ds);
   addGroupHeaders(tbody, bySection ? og.rows.map((r) => ({ label: r.group || 'No section' })) : og.infos);
   emptyRow(tbody, 'No one matches this view.');
