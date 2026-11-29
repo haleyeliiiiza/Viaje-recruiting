@@ -433,7 +433,12 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
   const clean = (v) => String(v ?? '').replace(/\r/g, '').trim();
   const rows = [];
   let group = '';
-  for (let i = opts.headerRows; i < values.length; i++) {
+  let start = opts.headerRows;
+  if (opts.findHeader) {
+    const h = values.findIndex((row) => (row || []).some((c) => /^name$/i.test(clean(c))));
+    if (h >= 0) start = h + 1;
+  }
+  for (let i = start; i < values.length; i++) {
     const r = values[i] || [];
     const name = clean(r[opts.nameCol]);
     const first = clean(r[0]);
@@ -454,9 +459,9 @@ const PEOPLE = ['hire_date','last_response','name',null,null,'source','state','s
 dash.loader('finals', { description: 'The SCHD FINALS cells as rows: first row names the columns, rows without a name are skipped, dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
   fn: sheetLoader([null,'date','name',null,null,'source','location','show','hired'], { since: '2026-01-01', headerRows: 1, nameCol: 2, dates: ['date'] }) });
 dash.loader('school', { description: 'The In School / Testing cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
-  fn: sheetLoader(PEOPLE, { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+  fn: sheetLoader(PEOPLE, { since: '2026-01-01', findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
-  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { since: '2026-01-01', findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
   fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, drop: 1, dates: ['hire_date','last_response'] }) });
 dash.loader('mia', { description: 'The Master MIA cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',

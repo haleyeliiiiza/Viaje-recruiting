@@ -17,7 +17,7 @@
       "tool": "get_values",
       "args": {
         "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
-        "range": "'MASTER- IN SCHOOL-TESTING'!A5:S400"
+        "range": "'MASTER- IN SCHOOL-TESTING'!A1:S440"
       }
     },
     "licensing": {
@@ -26,7 +26,7 @@
       "tool": "get_values",
       "args": {
         "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
-        "range": "'MASTER- PASSED EXAM- ADMIN-AGENT #'!A4:W400"
+        "range": "'MASTER- PASSED EXAM- ADMIN-AGENT #'!A1:W1000"
       }
     },
     "coded": {
