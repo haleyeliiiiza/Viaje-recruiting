@@ -19,3 +19,9 @@ Summary box label: "People in licencing stage" (was "People on this tab").
 Code projection: a column built from the colour of each person's Name cell. The legend at the top of the tab gives the colours
 (December = blue, January = green). Pink is treated as November (no November legend row exists on the tab now). Yellow, white or any other colour = no month, shown as "-".
 The email also shows a one-line count by month.
+
+## Update (code meeting, Powers, header matching)
+- Columns are now found by heading name (the licensing tab gained "Attended Code Meeting", which shifted later columns). Range is A1:X1000.
+- Status adds "Attended Code Meeting: Yes/No"; No or blank shows in red.
+- The "ignore before Jan 2026" rule no longer applies to this tab, so Stefanie Powers is included.
+- Monday hire emails use the same heading-based lookup and also include everyone on the licensing tab.

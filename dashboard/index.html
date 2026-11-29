@@ -486,9 +486,19 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
   const rows = [];
   let group = '';
   let start = opts.headerRows;
+  let useCols = cols;
   if (opts.findHeader) {
     const h = values.findIndex((row) => (row || []).some((c) => /^name$/i.test(clean(c))));
-    if (h >= 0) start = h + 1;
+    if (h >= 0) {
+      start = h + 1;
+      const HMAP = { 'hire date': 'hire_date', 'last response / meeting': 'last_response', 'name': 'name', 'email': null, 'phone number': null, 'source': 'source', 'prov / state': 'state', 'province / state': 'state', 'school enrolled in': 'school', 'school progress': 'progress', 'exam progress': 'exam_dates', 'exam dates': 'exam_dates', 'set up kit status': 'setup_kit', 'planet status': 'planet', 'on school chat': 'school_chat', 'onboarded': 'onboarded', 'attended career meeting': 'career_mtg', 'attended bruce meeting': 'bruce_mtg', 'attended day 1-8': 'day1_8', 'attended code meeting': 'code_meeting', 'direct manager': 'manager', 'fingerprints/background check': 'fingerprints', 'license': 'licence', 'licence': 'licence', 'agent #': 'agent_no' };
+      let notesSeen = 0;
+      useCols = (values[h] || []).map((c) => {
+        const k = clean(c).replace(/\s+/g, ' ').toLowerCase();
+        if (k === 'notes') { notesSeen += 1; return notesSeen === 1 ? 'notes' : 'notes' + notesSeen; }
+        return HMAP[k] === undefined ? null : HMAP[k];
+      });
+    }
   }
   for (let i = start; i < values.length; i++) {
     const r = values[i] || [];
@@ -499,7 +509,7 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
     if (!name) continue;
     const o = opts.sections ? { group } : {};
     o.sheet_row = i + 1;
-    cols.forEach((c, j) => { if (c) o[c] = clean(r[j]); });
+    useCols.forEach((c, j) => { if (c) o[c] = clean(r[j]); });
     for (const k of opts.dates || []) o[k + '_iso'] = iso(o[k]);
     if (o.hire_date && /^(inactive|released|removed|active|agents in training)$/i.test(o.hire_date)) continue;
     const firstDate = (opts.dates || [])[0];
@@ -513,8 +523,8 @@ dash.loader('finals', { description: 'The SCHD FINALS cells as rows: first row n
   fn: sheetLoader([null,'date','name',null,null,'source','location','show','hired'], { since: '2026-01-01', headerRows: 1, nameCol: 2, dates: ['date'] }) });
 dash.loader('school', { description: 'The In School / Testing cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
   fn: sheetLoader(PEOPLE, { since: '2026-01-01', findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
-dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
-  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { since: '2026-01-01', findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Everyone on the tab is included, whatever the hire date. Columns are matched by their heading names, so inserted columns do not shift the data.',
+  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
   fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, drop: 1, dates: ['hire_date','last_response'] }) });
 dash.loader('mia', { description: 'The Master MIA cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
