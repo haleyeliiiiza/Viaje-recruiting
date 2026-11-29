@@ -48,3 +48,10 @@ Pipeline 50/day, AO Questionnaires 20/day, AO Careers 20/day (rotating batches).
 - Thursday: pipeline people who have NOT replied to that week's Monday expectation email and did NOT attend the Wednesday pipeline meeting (reply = Last Response date on/after Monday; attendance = Yes for "Pipeline meeting" in the Attendance tab). Then the candidate lists.
 - Friday: MIA (not resigned, 20 per week in rotating batches) and onboarding bookings first, then candidates.
 - Pipeline people are only in the email on Thursdays. Sections are numbered 1, 2, 3 on whichever days they appear. Each email opens with a one-line "Focus today".
+
+## Weekday plan (final, Nov 29)
+- Mon-Wed: AO Questionnaires candidates (everyone), AO Careers (20/day batch), BV - HMG hires to book for onboarding.
+- Thursday: ONLY pipeline people who did not reply to that week's Monday expectation email and did not attend the Wednesday pipeline meeting.
+- Friday: people scheduled for onboarding (11:45 AM MST) or the career meeting (12:00 PM MST) today, then MIA (20 per week). Scheduled people come from the Attendance tab (Meeting date, Meeting = Onboarding or Career meeting, Name, Confirmed Yes/No) and from the BV - HMG hires sheet notes that mention onboarding/career with today's date.
+- Attendance tab columns: Meeting date, Meeting, Name, Stage, Manager, Attended, Reason / note, Confirmed.
+- Incident: a test run on Nov 28 (night) sent one unreviewed daily plan email to Haley and Jessica because the send node was in real-recipient mode. Always verify a workflow update applied before executing.
