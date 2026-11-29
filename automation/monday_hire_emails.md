@@ -26,7 +26,7 @@ Plus status updates by template:
 3. exam dates (or when they will book), any exam results, whether the licence is applied for
 4. when fingerprints are booked, the date the licence application will be submitted, whether already applied
 5. licence application status (not the date applied), anything the insurance council asked for
-6. agent number once received, day and time of the coding meeting
+6. agent number once received, when they are available to schedule the coding meeting
 
 ## What goes on each person's list (only if still outstanding in the sheet)
 - Set up kit: not "Exported to AAA" / "Final Approval" / completed -> complete your set up kit; look for the email with the subject "Globe Life: American Income Division Agent Appointment Invitation"
@@ -40,7 +40,7 @@ Plus status updates by template:
 - Template 3: book exams and send dates by Wednesday (or write them as scheduled, results the same day)
 - Template 4: fingerprints and background check; submit the licence application by Friday
 - Template 5: check in with the insurance council and send a status update
-- Template 6: finish the set up kit so the agent number can be issued; book the coding meeting
+- Template 6: finish the set up kit so the agent number can be issued; tell us when they are available to schedule the coding meeting
 - Day 1-8 training: only for hires who finished the course (templates 3 to 6) and have not attended. Dates: Tuesday to Friday, December 1-11 (Dec 1-4 and 8-11), 12:00-2:00 PM MST, shown in the hire's own time zone from the Prov / State column (PST 11-1, MST 12-2, CST 1-3, EST 2-4, AST 3-5, NST 3:30-5:30, AKST 10-12, HST 9-11). After Dec 11 the email says the next dates will be sent. Unknown or unclear state: use MST (12:00-2:00 PM MST), no extra note.
 - Bruce meetings: optional, never listed
 

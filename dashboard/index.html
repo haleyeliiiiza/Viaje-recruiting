@@ -408,7 +408,7 @@
         <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Wednesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training. <b>Reply with:</b> your exam dates (or when you will book them), results of any exam already written, and whether you have applied for your licence.</p>
         <p><b>4. Licence: not applied yet.</b> Fingerprints and background check, submit the licence application by Friday, and Day 1-8 training. <b>Reply with:</b> when your fingerprints are booked, the date you will submit your licence application, and whether you have already applied.</p>
         <p><b>5. Licence: applied, waiting.</b> Check in with the insurance council and send a status update, and Day 1-8 training. <b>Reply with:</b> your licence application status, and anything the insurance council has asked you for.</p>
-        <p><b>6. Licence issued: agent number and coding.</b> Finish the set up kit so the agent number can be issued, and book the coding meeting for the week. <b>Reply with:</b> your agent number once you have it, and the day and time of your coding meeting.</p>
+        <p><b>6. Licence issued: agent number and coding.</b> Finish the set up kit so the agent number can be issued, and tell us when you are available to schedule the coding meeting. <b>Reply with:</b> your agent number once you have it, and when you are available to schedule your coding meeting.</p>
         <p class="vr-foot">Items only appear for what is still outstanding in the sheet, so a person who has already joined Telegram or finished onboarding is not asked again.</p>
       </div>
     </details>
@@ -725,7 +725,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         if (!yes(r.day1_8)) need.push(day18(r.state));
       } else {
         if (!r.agent_no || /request/i.test(r.agent_no) && !/[A-Z]{2,3}\d{2}/i.test(r.agent_no)) need.push('Finish your set up kit so your agent number can be issued');
-        need.push(`Book your coding meeting for this week (before ${friLabel})`);
+        need.push('Let us know when you are available this week to schedule your coding meeting');
         if (!yes(r.day1_8)) need.push(day18(r.state));
       }
       const asks = [
@@ -734,7 +734,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         ['your commitment for the week', 'your exam dates, or when you will book them', 'any exam results', 'whether you have applied for your licence'],
         ['your commitment for the week', 'when your fingerprints are booked', 'the date you will submit your licence application', 'whether you have applied'],
         ['your commitment for the week', 'your licence application status', 'anything the insurance council has asked of you'],
-        ['your commitment for the week', 'your agent number once you have it', 'the day and time of your coding meeting']
+        ['your commitment for the week', 'your agent number once you have it', 'when you are available to schedule your coding meeting']
       ][t];
       const seen = new Set(); const items = need.filter((x) => (seen.has(x) ? false : seen.add(x)));
       out.push({ name: r.name, group: T[t], tpl: t, manager: r.manager || 'Unassigned', hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, stage: r.group, country: /^(AB|BC|MB|NB|NL|NF|NS|NT|NU|ON|PE|PEI|QC|SK|YT)$/i.test(String(r.state || '').trim()) ? 'Canada' : 'USA', count: items.length, expectations: items.map((x, i) => `${i + 1}. ${x}`).join('\n'), reply_with: asks.join('; '), week_label: weekLabel, subject, friday: friLabel });
