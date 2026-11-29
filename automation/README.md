@@ -14,6 +14,7 @@ All times are America/Regina. "Draft" means a Gmail draft that Haley reviews and
 | Calendly Finals To Bookings Table (`U0qQ0CyKvJ147psC`) | On every Calendly booking | Saves the booking, writes the date into "booked date" on the questionnaire sheet, adds the interview to the upcoming rows at the top of SCHD FINALS (Show and Hired left blank). |
 | Questionnaire Missed Interview Progress (`1FVzgsWKY6NKpxgc`) | Wed and Fri 8:45 AM | Sets Progress to "Missed Interview" (blank only) and "Hired" (BV - Luis Qairs hires) on the AO Questionnaires sheet. |
 | New Hires To In School Tab (`8ClFCL4r0qVc9B91`) | Mon-Fri 6:30 AM | Adds new HMG hires and SCHD FINALS hires (Hired = Yes) to the top of "Enrolled in Pre Licensing Course"; HMG hires get manager Bruce. |
+| Onboarding Email Drafts For New Hires (`hN8IsCHZVCjBynDD`) | Mon-Fri 9:00 AM | Draft "Welcome to AO Globe Life: your next steps" (cc Jessica) to each SCHD FINALS hire (Hired = Yes, interview date from 11/30/2026 on), once per person. Details in onboarding_email.md. |
 | Kixie Call Log To Touchpoints (`oHzlKM6VCqK2wHws`) | Webhook | Logs each Kixie call to the Touchpoints tab. Waiting for Kixie to be pointed at the webhook address. |
 
 | Daily Activity Plan Email (`mzTaJscUyHrn4z2c`) | Mon-Fri 7:00 AM | Sent (not a draft) to Haley and Jessica: meetings, focus of the day, and who to contact. Turned on Nov 29. |
@@ -51,7 +52,7 @@ daily_activity_plan.md, weekly_management_email.md, monthly_review.md, monday_hi
 - Turn on the Projection Update (Haley's go).
 - Point Kixie's webhook at the Kixie workflow address (see final_interview_emails.md / daily_activity_plan.md).
 - Dashboard "Today" tab with quick logging; Zoom attendance process.
-- Onboarding email for new hires (trigger: Hired Y/N = Yes); emails for people who miss the pipeline, onboarding or career meetings.
+- Emails for people who miss the pipeline, onboarding or career meetings.
 - Delete the old [SAMPLE] drafts and emails in Gmail.
 
 ## HW - AO Careers candidates (tracking sheet "Path to Partner - Road to 100")
