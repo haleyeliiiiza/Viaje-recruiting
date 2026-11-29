@@ -36,3 +36,10 @@ Ignore anyone dated before Jan 1, 2026 (hire date, or interview date for finals)
 ## Delivery
 Subject: `AO Kaizen Recruiting Weekly Report: <week dates>`, e.g. `AO Kaizen Recruiting Weekly Report: Nov 23 - 27, 2026`.
 Draft in Gmail first. Send to management only after the user approves recipients and layout.
+
+## Automation (built)
+n8n workflow "Friday Management Weekly Report Draft" (id EzpJzLE7BlptxXS9) runs Fridays 17:00 America/Regina,
+reads SCHD FINALS and the HMG hires sheet, and creates a Gmail DRAFT (not sent) addressed to
+bviaje18@gmail.com, alex.paguio@gmail.com, jessicareimeraoglobelife@gmail.com.
+Subject: `AO Kaizen Recruiting Weekly Report: Nov 23 - 27, 2026`.
+The sheet now uses "Yes"/"No" in Show and Hired; both Y and Yes count. The hires-by-stage lists wait on the Stage Log tab and are not in the email yet.
