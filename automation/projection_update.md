@@ -1,0 +1,11 @@
+# Projection Update emails (Tuesday and Friday mornings)
+
+Status: built as an n8n workflow (id kJy5pOV2jEm3TnWw), NOT switched on yet. A sample draft was created for review.
+
+- Sheet: Viaje Recruiting Workbook, tab `MASTER- PASSED EXAM- ADMIN-AGENT #`
+- Schedule: Tuesdays and Fridays 8:00 AM America/Regina
+- To: alex.paguio@gmail.com, jessicareimeraoglobelife@gmail.com (a Gmail draft for review, not sent)
+- Subject: `AO Kaizen Projection Update: <weekday, month day>`
+- Content: counts per section (Agent # Issued - Ready to Code, Licence Issued - Agent Number Requested, Applied for Licence, Have NOT Applied for Licence),
+  then a table per section: name, manager, last contact (days since, red at 7+ days), status (exams, fingerprints, licence, agent #), latest note.
+- Anyone dated before Jan 1, 2026 is left out. Email and phone are never included.
