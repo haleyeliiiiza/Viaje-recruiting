@@ -385,7 +385,7 @@
     </div>
     <div class="vr-title">Monday hire emails · <span data-draw="val" data-source="monday_emails" data-field="week_label" data-row="0">—</span></div>
     <div class="vr-card">
-      <div class="vr-card-head"><h3>What each hire needs this week</h3><p>One personalized email to every hire, every Monday, with jessicareimeraoglobelife@gmail.com copied. Drafts are created in Gmail at 7am Regina time on Mondays for you to review and send. Each person's list is built from the sheet. Day 1-8 training is only asked of people who finished their course, and Bruce meetings are optional.</p></div>
+      <div class="vr-card-head"><h3>What each hire needs this week</h3><p>One personalized email to every hire, every Monday, with jessicareimeraoglobelife@gmail.com copied. Drafts are created in Gmail at 7am Regina time on Mondays for you to review and send. Each person's list is built from the sheet. Day 1-8 training is only asked of people who finished their course (Tuesday to Friday, December 1-11, 12:00-2:00 PM MST, converted to each person's time zone), and Bruce meetings are optional.</p></div>
       <div class="vr-tools">
         <select class="vr-pill" data-draw="group-select" data-src="monday_groups" data-for="monday_emails" data-source="monday_groups" aria-label="Email template"></select>
         <input class="vr-search" data-search="monday_emails" type="search" placeholder="Search name, manager, task" aria-label="Search Monday emails">
@@ -667,7 +667,7 @@ dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], titl
     for (const r of rows) for (const c of ['total', ...cols]) tot[c] += r[c];
     return [...rows, tot];
   } });
-dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire emails', description: 'One personalized weekly email plan per hire (each asks them to reply with their commitment for the week and the status updates for their stage: exam dates, licence applied, and so on) in school or licensing, using one of six stage templates (new hire in course, course not trackable, course done, licence not applied, licence applied, licence issued / agent number). What each person needs this week comes from the sheet: set up kit, Planet, school chat, onboarding, career meeting, course progress (Canada: 2 modules a week; USA: 50% of the course a week), exam dates, fingerprints, licence and agent number. Day 1-8 training is only asked of people who finished the course. Bruce meetings are optional and never listed.',
+dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire emails', description: 'One personalized weekly email plan per hire (each asks them to reply with their commitment for the week and the status updates for their stage: exam dates, licence applied, and so on) in school or licensing, using one of six stage templates (new hire in course, course not trackable, course done, licence not applied, licence applied, licence issued / agent number). What each person needs this week comes from the sheet: set up kit, Planet, school chat, onboarding, career meeting, course progress (Canada: 2 modules a week; USA: 50% of the course a week), exam dates, fingerprints, licence and agent number. Day 1-8 training (Tuesday to Friday, Dec 1-11, 12-2 PM MST, shown in each hire’s own time zone) is only asked of people who finished the course. Bruce meetings are optional and never listed.',
   fn: (school, licensing) => {
     const T = ['New hires: pre-licensing course', 'Course not trackable', 'Course done: exams', 'Licence: not applied yet', 'Licence: applied, waiting', 'Licence issued: agent number and coding'];
     const d = new Date(); d.setHours(0, 0, 0, 0);
@@ -675,6 +675,13 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     const mon = new Date(d); mon.setDate(d.getDate() + (dow === 0 ? 1 : dow === 6 ? 2 : 1 - dow));
     const fri = new Date(mon); fri.setDate(mon.getDate() + 4);
     const short = (x) => x.toLocaleString('en', { month: 'short', day: 'numeric' });
+    const ZONE = { BC: 'PT', WA: 'PT', OR: 'PT', CA: 'PT', NV: 'PT', AB: 'MT', YT: 'MT', NT: 'MT', ID: 'MT', MT: 'MT', WY: 'MT', UT: 'MT', CO: 'MT', NM: 'MT', AZ: 'MT', SK: 'CT', MB: 'CT', NU: 'CT', ND: 'CT', SD: 'CT', NE: 'CT', KS: 'CT', OK: 'CT', TX: 'CT', MN: 'CT', IA: 'CT', MO: 'CT', AR: 'CT', LA: 'CT', WI: 'CT', IL: 'CT', MS: 'CT', AL: 'CT', TN: 'CT', ON: 'ET', QC: 'ET', MI: 'ET', IN: 'ET', OH: 'ET', KY: 'ET', WV: 'ET', PA: 'ET', NY: 'ET', VT: 'ET', NH: 'ET', ME: 'ET', MA: 'ET', RI: 'ET', CT: 'ET', NJ: 'ET', DE: 'ET', MD: 'ET', DC: 'ET', VA: 'ET', NC: 'ET', SC: 'ET', GA: 'ET', FL: 'ET', NB: 'AT', NS: 'AT', PE: 'AT', PEI: 'AT', NL: 'NT', NF: 'NT', AK: 'AK', HI: 'HI' };
+    const TIMES = { PT: '11:00 AM-1:00 PM PST', MT: '12:00-2:00 PM MST', CT: '1:00-3:00 PM CST', ET: '2:00-4:00 PM EST', AT: '3:00-5:00 PM AST', NT: '3:30-5:30 PM NST', AK: '10:00 AM-12:00 PM AKST', HI: '9:00-11:00 AM HST' };
+    const day18 = (st) => {
+      if (d > new Date(2026, 11, 11)) return 'Attend the next new agent training (Day 1-8): we will send you the dates';
+      const z = ZONE[String(st || '').trim().toUpperCase()];
+      return 'Attend Day 1-8 new agent training: Tuesday to Friday, December 1-11 (December 1-4 and 8-11), ' + (z ? TIMES[z] : '12:00-2:00 PM MST (please convert to your own time zone)');
+    };
     const weekLabel = 'week of ' + short(mon);
     const range = mon.getMonth() === fri.getMonth() ? `${short(mon)}-${fri.getDate()}` : `${short(mon)}-${short(fri)}`;
     const subject = 'AO Globe Life New Agent Expectations: ' + range;
@@ -708,18 +715,18 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
       } else if (t === 2) {
         if (!r.exam_dates) need.push(`Book your licensing exams and send me the dates by Wednesday`);
         else need.push(`Write your exams as scheduled (${String(r.exam_dates).replace(/\s+/g, ' ').trim()}) and send me your results the same day`);
-        if (!yes(r.day1_8)) need.push('Attend the next new agent training (Day 1-8)');
+        if (!yes(r.day1_8)) need.push(day18(r.state));
       } else if (t === 3) {
         if (!/^done|^y/i.test(r.fingerprints || '')) need.push('Complete your fingerprints and background check');
         need.push(`Submit your licence application by ${friLabel}`);
-        if (!yes(r.day1_8)) need.push('Attend the next new agent training (Day 1-8)');
+        if (!yes(r.day1_8)) need.push(day18(r.state));
       } else if (t === 4) {
         need.push('Check in with the insurance council on your licence status and send me an update');
-        if (!yes(r.day1_8)) need.push('Attend the next new agent training (Day 1-8)');
+        if (!yes(r.day1_8)) need.push(day18(r.state));
       } else {
         if (!r.agent_no || /request/i.test(r.agent_no) && !/[A-Z]{2,3}\d{2}/i.test(r.agent_no)) need.push('Finish your set up kit so your agent number can be issued');
         need.push(`Book your coding meeting for this week (before ${friLabel})`);
-        if (!yes(r.day1_8)) need.push('Attend the next new agent training (Day 1-8)');
+        if (!yes(r.day1_8)) need.push(day18(r.state));
       }
       const asks = [
         ['your commitment for the week', 'the date you expect to finish the course'],
