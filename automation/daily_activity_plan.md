@@ -21,3 +21,9 @@ Decision (Haley): the artifact is the one place to view and update everything; t
 - n8n workflow "Kixie Call Log To Touchpoints" (id oHzlKM6VCqK2wHws) is a webhook receiver: POST https://haleyeliiiiza.app.n8n.cloud/webhook/kixie-calls-3d8d0c8cf4e96c82e16ed652 . It appends one row per Kixie call. Kixie field names are not confirmed, so the mapper looks each value up under several likely names; refine after the first real test call.
 - Zoom attendance (onboarding, career, Day 1-8, pipeline meeting): approach to be confirmed (Zoom participant webhook or attendance report into the same log).
 - Still to build: dashboard "Today" tab with the four contact lists and quick-log buttons, and a daily-plan rule that uses the log (drop people reached recently, flag two or more missed attempts).
+
+## Decisions (Nov 29)
+- Thursday final interview is 6:00 PM MST only (the 1pm was a typo).
+- Wednesday 2:00 PM MST pipeline meeting is now a confirmed weekly meeting for everyone in the pipeline.
+- Daily plan carries Haley's signature block in the HTML (API sends do not add the Gmail signature).
+- New-hire onboarding email (to build after the daily plan): trigger is Hired Y/N = Yes on SCHD FINALS; contents to be specified by Haley.
