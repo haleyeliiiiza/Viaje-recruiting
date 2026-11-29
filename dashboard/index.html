@@ -403,7 +403,7 @@
         <p><b>Subject:</b> <span data-draw="val" data-source="monday_emails" data-field="subject" data-row="0">—</span> (Monday to Friday of that week).</p>
         <p><b>CC on every email:</b> jessicareimeraoglobelife@gmail.com.</p>
         <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then a reply request: “Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way.” plus the status updates that apply to their stage (below), and your signature.</p>
-        <p><b>1. New hires: pre-licensing course.</b> Welcome and setup: set up kit, Planet Altig password, pre-licensing support Telegram chat, onboarding and career meeting, then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
+        <p><b>1. New hires: pre-licensing course.</b> Welcome and setup: set up kit (look for the email “Globe Life: American Income Division Agent Appointment Invitation”), Planet Altig password, the Telegram Pre Licencing Support Group Chat (link included), onboarding and a career meeting (Calendly link included), then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
         <p><b>2. Course not trackable.</b> Same setup items, plus a screenshot of course progress by Wednesday and the same weekly course goal (Canada: 2 modules; USA: 50% of the course). <b>Reply with:</b> your commitment for the week and your expected course finish date.</p>
         <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Wednesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training. <b>Reply with:</b> your exam dates (or when you will book them), results of any exam already written, and whether you have applied for your licence.</p>
         <p><b>4. Licence: not applied yet.</b> Fingerprints and background check, submit the licence application by Friday, and Day 1-8 training. <b>Reply with:</b> when your fingerprints are booked, the date you will submit your licence application, and whether you have already applied.</p>
@@ -686,11 +686,11 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     for (const r of [...school, ...licensing]) {
       const t = tpl(r.group); if (t < 0) continue;
       const need = [];
-      if (!/exported to aaa|final approval|completed/i.test(r.setup_kit || '')) need.push('Complete your set up kit (check your email for the invitation)');
+      if (!/exported to aaa|final approval|completed/i.test(r.setup_kit || '')) need.push('Complete your set up kit (look in your email for the message with the subject "Globe Life: American Income Division Agent Appointment Invitation")');
       if (!/^established/i.test(r.planet || '')) need.push('Create your password for Planet Altig to establish your account');
-      if (!/^established|^y/i.test(r.school_chat || '')) need.push('Join the pre-licensing support Telegram chat');
+      if (!/^established|^y/i.test(r.school_chat || '')) need.push('Join the Telegram Pre Licencing Support Group Chat: https://t.me/+JVyZp-3RWsczOGNh');
       if (!yes(r.onboarded)) need.push('Attend your onboarding meeting');
-      if (!yes(r.career_mtg)) need.push('Attend a career meeting');
+      if (!yes(r.career_mtg)) need.push('Attend a career meeting: https://calendly.com/jessicareimeraoglobelife/ao-builders-meeting-career-pathway');
       const prog = pctOf(r.progress);
       const exp = (String(r.progress || '').match(/EXP\s*([\d/]+)/i) || [])[1];
       if (t <= 1) {

@@ -29,11 +29,11 @@ Plus status updates by template:
 6. agent number once received, day and time of the coding meeting
 
 ## What goes on each person's list (only if still outstanding in the sheet)
-- Set up kit: not "Exported to AAA" / "Final Approval" / completed -> complete your set up kit
+- Set up kit: not "Exported to AAA" / "Final Approval" / completed -> complete your set up kit; look for the email with the subject "Globe Life: American Income Division Agent Appointment Invitation"
 - Planet: not Established -> create your password for Planet Altig to establish your account
-- On School Chat: not Established -> join the pre-licensing support Telegram chat
+- On School Chat: not Established -> join the Telegram Pre Licencing Support Group Chat: https://t.me/+JVyZp-3RWsczOGNh
 - Onboarded: not Yes -> attend your onboarding meeting
-- Attended Career Meeting: not Yes -> attend a career meeting
+- Attended Career Meeting: not Yes -> attend a career meeting: https://calendly.com/jessicareimeraoglobelife/ao-builders-meeting-career-pathway
 - Course goal (templates 1 and 2): Canada = 2 modules a week; USA = 50% of the course a week; due Friday
 - Course expiry: if the progress cell has "EXP date" -> mention it, offer an extension
 - Template 2 also: send a screenshot of course progress by Wednesday
