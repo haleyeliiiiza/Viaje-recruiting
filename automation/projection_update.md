@@ -7,7 +7,7 @@ Status: built as an n8n workflow (id kJy5pOV2jEm3TnWw), NOT switched on yet. A s
 - To: alex.paguio@gmail.com, jessicareimeraoglobelife@gmail.com (a Gmail draft for review, not sent)
 - Subject: `AO Kaizen Projection Update: <weekday, month day>`
 - Content: counts per section (Agent # Issued - Ready to Code, Licence Issued - Agent Number Requested, Applied for Licence, Have NOT Applied for Licence),
-  then a table per section: name, manager, last contact (days since, red at 7+ days), status (exams, fingerprints, licence, agent #), latest note.
+  then a table per section: name, manager, last contact (days since, red at 7+ days), status (exams, fingerprints, licence, agent #). No notes column (removed at the user's request).
 - Anyone dated before Jan 1, 2026 is left out. Email and phone are never included.
 
 Intro: "Hi team, Here is the projection update as of <weekday, month day>. People with no reply in 7 or more days are in red."
