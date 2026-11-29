@@ -5,3 +5,5 @@ Runs 8am America/Regina on days 28-31, continues only on the last day of the mon
 Subject: `AO Kaizen Recruiting Monthly Review: November 2026`.
 Contents: final interviews booked/showed/hired with change vs the previous month, show and hire rates, a by-week table, hires by source (HMG merged, includes HMG vendor hires), pipeline counts by stage today, coded this month.
 November 2026 sample: booked 99, showed 33, hired 15, total hires 31 (October 23), coded in November 1.
+
+Changes (Nov 29): week table runs Sunday to Saturday; pipeline list no longer shows total coded (only "Coded in <month>"); HMG source is shown as "BV - HMG" (also in the Friday report); sources sorted alphabetically.
