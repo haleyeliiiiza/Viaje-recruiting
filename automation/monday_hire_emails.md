@@ -25,7 +25,7 @@ Plus status updates by template:
 2. expected course finish date
 3. exam dates (or when they will book), any exam results, whether the licence is applied for
 4. when fingerprints are booked, the date the licence application will be submitted, whether already applied
-5. the date applied, application status, anything the insurance council asked for
+5. licence application status (not the date applied), anything the insurance council asked for
 6. agent number once received, day and time of the coding meeting
 
 ## What goes on each person's list (only if still outstanding in the sheet)
