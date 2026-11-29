@@ -10,7 +10,7 @@ The tab bar mirrors the workbook's tabs, same names and colours:
 - **MASTER- IN SCHOOL-TESTING** (green) – everyone in pre-licensing or testing, by section and manager
 - **MASTER- PASSED EXAM- ADMIN-AGENT #** (magenta) – passed exams, licence and agent # stages
 - **CODED** (cyan) – coded agents per month
-- **MASTER MIA** (red) – inactive / paused people, by section
+- **MASTER MIA** (red) – inactive / paused people, by section (sheet rows 1–183 only)
 - **ALL CANDIDATES** (purple) – everyone in one list with a category dropdown (tab · section, with counts), an All option, sorting (category, name, longest since hire, longest silent) and search
 - **ACTIVITY PLAN** (blue) – a live “Reach out this week” list (final no-shows from the last 14 days, plus people with no reply in 7+ days), then the monthly, weekly and daily plan rewritten every Friday
 

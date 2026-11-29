@@ -44,7 +44,7 @@
       "tool": "get_values",
       "args": {
         "spreadsheetId": "1y4PXjKVWyh24-i73MgdN3XlpPv0VyVtaNL9Z8uwKE30",
-        "range": "'MASTER MIA'!A1:Y1200"
+        "range": "'MASTER MIA'!A1:Y183"
       }
     }
   },
