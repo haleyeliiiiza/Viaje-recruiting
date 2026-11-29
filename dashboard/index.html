@@ -528,11 +528,15 @@ dash.calc('mia_groups', { inputs: ['mia'], title: 'MIA by section', description:
 dash.calc('coded_by_month', { inputs: ['coded'], title: 'Coded per month', description: 'Agents under each month heading of the Coded tab, in sheet order.',
   fn: (coded) => { const m = new Map(); for (const r of coded) m.set(r.group || 'No month', (m.get(r.group || 'No month') || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
 
-dash.calc('managers', { inputs: ['school','licensing'], title: 'Open pipeline by manager', description: 'People in school or licensing per Direct Manager (blank = Unassigned), most first.',
+dash.calc('managers', { inputs: ['school','licensing'], title: 'Open pipeline by manager', description: 'People in school or licensing per Direct Manager (blank = Unassigned), in the agency order: MGA - Bruce, GA - Tanner, SA - Melanie, SA - Haley, GA - Vanessa, SA - Deep, SA - Rajat, MGA - Ian, GA - Derek, MGA - Cheryl, then anyone else by size, Unassigned last.',
   fn: (school, licensing) => {
+    const order = ['bruce', 'tanner', 'melanie', 'haley', 'vanessa', 'deep', 'rajat', 'ian', 'derek', 'cheryl'];
+    const title = { bruce: 'MGA - Bruce', tanner: 'GA - Tanner', melanie: 'SA - Melanie', haley: 'SA - Haley', vanessa: 'GA - Vanessa', deep: 'SA - Deep', rajat: 'SA - Rajat', ian: 'MGA - Ian', derek: 'GA - Derek', cheryl: 'MGA - Cheryl' };
+    const rank = (k) => { const i = order.indexOf(String(k).trim().toLowerCase()); return i < 0 ? (String(k).trim().toLowerCase() === 'unassigned' ? 1001 : 1000) : i; };
+    const shown = (k) => title[String(k).trim().toLowerCase()] || k;
     const m = new Map();
     for (const r of [...school, ...licensing]) { const k = (r.manager || '').trim() || 'Unassigned'; m.set(k, (m.get(k) || 0) + 1); }
-    return [...m].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n);
+    return [...m].map(([k, n]) => ({ key: k, label: shown(k), n })).sort((a, b) => rank(a.key) - rank(b.key) || b.n - a.n).map(({ label, n }) => ({ label, n }));
   } });
 
 const sinceDay = (iso) => { if (!iso) return null; const n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((n - new Date(iso + 'T00:00:00')) / 864e5); };
@@ -587,8 +591,12 @@ dash.calc('candidates', { inputs: ['finals','school','licensing','coded','mia'],
   } });
 dash.calc('candidate_groups', { inputs: ['candidates'], title: 'Candidates by category', description: 'People in each category, in stage order.',
   fn: (c) => { const m = new Map(); for (const r of c) m.set(r.group, (m.get(r.group) || 0) + 1); return [...m].map(([label, n]) => ({ label, n })); } });
-dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], title: 'Hires by manager and stage', description: 'For each Direct Manager (blank = Unassigned): how many hires sit in each stage, using the section headings of the In School, Licensing, Coded (this month) and MIA tabs, plus a total row.',
+dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], title: 'Hires by manager and stage', description: 'For each Direct Manager in the agency order (MGA - Bruce first; blank = Unassigned last): how many hires sit in each stage, using the section headings of the In School, Licensing, Coded (this month) and MIA tabs, plus a total row.',
   fn: (school, licensing, coded, mia) => {
+    const order = ['bruce', 'tanner', 'melanie', 'haley', 'vanessa', 'deep', 'rajat', 'ian', 'derek', 'cheryl'];
+    const title = { bruce: 'MGA - Bruce', tanner: 'GA - Tanner', melanie: 'SA - Melanie', haley: 'SA - Haley', vanessa: 'GA - Vanessa', deep: 'SA - Deep', rajat: 'SA - Rajat', ian: 'MGA - Ian', derek: 'GA - Derek', cheryl: 'MGA - Cheryl' };
+    const rank = (k) => { const i = order.indexOf(String(k).trim().toLowerCase()); return i < 0 ? (String(k).trim().toLowerCase() === 'unassigned' ? 1001 : 1000) : i; };
+    const shown = (k) => title[String(k).trim().toLowerCase()] || k;
     const month = new Date().toLocaleString('en-US', { month: 'long' }).toLowerCase();
     const key = (tab, g) => {
       g = (g || '').toLowerCase();
@@ -607,12 +615,13 @@ dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], titl
     const m = new Map();
     const add = (rows, tab) => { for (const r of rows) {
       const k = key(tab, r.group); if (!k) continue;
-      const who = (r.manager || '').trim() || 'Unassigned';
-      if (!m.has(who)) m.set(who, Object.fromEntries([['name', who], ['total', 0], ...cols.map((c) => [c, 0])]));
+      const raw = (r.manager || '').trim() || 'Unassigned';
+      const who = shown(raw);
+      if (!m.has(who)) m.set(who, Object.fromEntries([['key', raw], ['name', who], ['total', 0], ...cols.map((c) => [c, 0])]));
       const o = m.get(who); o[k]++; o.total++;
     } };
     add(school, 'school'); add(licensing, 'licensing'); add(coded, 'coded'); add(mia, 'mia');
-    const rows = [...m.values()].sort((a, b) => b.total - a.total);
+    const rows = [...m.values()].sort((a, b) => rank(a.key) - rank(b.key) || b.total - a.total);
     const tot = Object.fromEntries([['name', 'All managers'], ['total', 0], ...cols.map((c) => [c, 0])]);
     for (const r of rows) for (const c of ['total', ...cols]) tot[c] += r[c];
     return [...rows, tot];
