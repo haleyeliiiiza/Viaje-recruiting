@@ -7,7 +7,7 @@ All times are America/Regina. "Draft" means a Gmail draft that Haley reviews and
 | Workflow | When | What it does |
 |---|---|---|
 | Friday Management Weekly Report Draft (`EzpJzLE7BlptxXS9`) | Fridays 2:00 PM | Draft "Viaje Recruiting Weekly Hiring Report" to Bruce, Alex, Jessica: final interviews, day table, hires by source (BV - HMG merged, alphabetical). |
-| Monthly Recruiting Review Draft (`nQPSlNCwMejtliAu`) | 1st of the month 7:00 AM | Draft of the month that just ended: finals vs last month, weeks (Sun-Sat), hires by source, pipeline stage counts, coded this month. Same recipients. |
+| Monthly Recruiting Review Draft (`nQPSlNCwMejtliAu`) | 1st of the month 7:00 AM | Draft "Viaje Recruiting Monthly Hiring & Pipeline Review - <Month>" of the month that just ended: finals vs last month, weeks (Sun-Sat), hires by source, pipeline stage counts, coded this month. Same recipients. |
 | Monday New Agent Expectations Drafts (`6VmALdtr1rxs8ln2`) | Mondays 7:00 AM | One draft per new hire (cc Jessica) with their weekly plan, replies, and the Wednesday pipeline meeting. |
 | Missed Final Interview Email Drafts (`kv8xYUEAoqiOOFbS`) | Wed and Fri 9:00 AM | Draft to anyone with Show = No on SCHD FINALS (cc Jessica), once per person per interview. Also a follow-up draft 14 days later if they did not reschedule. |
 | Finals Reminders Evening Before And Hour Before (`DgjirswAtRfz06eA`) | Before each final interview | Reminder emails to booked candidates. Not re-checked today. |

@@ -9,3 +9,5 @@ November 2026 sample: booked 99, showed 33, hired 15, total hires 31 (October 23
 Changes (Nov 29): week table runs Sunday to Saturday; pipeline list no longer shows total coded (only "Coded in <month>"); HMG source is shown as "BV - HMG" (also in the Friday report); sources sorted alphabetically.
 
 - Nov 29 (Haley): the first two pipeline categories are combined into one row, "Enrolled in Pre Licencing Course" (enrolled + progress can't be tracked; 34 + 13 = 47 on the last sample). Republished.
+
+Subject changed Nov 29 to "Viaje Recruiting Monthly Hiring & Pipeline Review - <Month>" (month that just ended, e.g. November; set in the Gmail draft node).
