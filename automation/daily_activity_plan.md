@@ -42,3 +42,9 @@ Pipeline 50/day, AO Questionnaires 20/day, AO Careers 20/day (rotating batches).
 - Removed (Nov 29, Haley): the goal boxes (coded this month / ready to code / licence issued) and the "Moving through faster" line, plus the goal sentence in the intro. The email now opens "Here is the activity plan for <date>." then Meetings and the contact lists.
 
 - Nov 29 (Haley): pipeline and AO Questionnaires sections now list everyone (no "N more on the dashboard" cut-off). AO Careers stays at 20/day and MIA at 20 on Fridays, as rotating batches, because those lists are long. Samples for Mon Nov 30 and Fri Dec 4 (with MIA) were sent to Haley only.
+
+## Weekday plan (Nov 29, Haley)
+- Mon-Wed focus: book final interviews (Tue 11:00 AM MST, Thu 6:00 PM MST). Lists: AO Questionnaires candidates (everyone), AO Careers (20/day batch), BV - HMG hires to book for onboarding.
+- Thursday: pipeline people who have NOT replied to that week's Monday expectation email and did NOT attend the Wednesday pipeline meeting (reply = Last Response date on/after Monday; attendance = Yes for "Pipeline meeting" in the Attendance tab). Then the candidate lists.
+- Friday: MIA (not resigned, 20 per week in rotating batches) and onboarding bookings first, then candidates.
+- Pipeline people are only in the email on Thursdays. Sections are numbered 1, 2, 3 on whichever days they appear. Each email opens with a one-line "Focus today".
