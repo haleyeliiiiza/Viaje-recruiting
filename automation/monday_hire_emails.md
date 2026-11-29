@@ -28,6 +28,8 @@ Plus status updates by template:
 5. licence application status (not the date applied), anything the insurance council asked for
 6. agent number once received, when they are available to schedule the coding meeting
 
+Any email that includes the Day 1-8 training line also asks: whether or not they will attend, and if not, the reason.
+
 ## What goes on each person's list (only if still outstanding in the sheet)
 - Set up kit: not "Exported to AAA" / "Final Approval" / completed -> complete your set up kit; look for the email with the subject "Globe Life: American Income Division Agent Appointment Invitation"
 - Planet: not Established -> create your password for Planet Altig to establish your account
