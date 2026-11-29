@@ -400,6 +400,7 @@
     <details class="vr-card vr-tpl">
       <summary>The six email templates</summary>
       <div class="vr-pad">
+        <p><b>Subject:</b> <span data-draw="val" data-source="monday_emails" data-field="subject" data-row="0">—</span> (Monday to Saturday of that week).</p>
         <p><b>CC on every email:</b> jessicareimeraoglobelife@gmail.com.</p>
         <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then a reply request: “Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way.” plus the status updates that apply to their stage (below), and your signature.</p>
         <p><b>1. New hires: pre-licensing course.</b> Welcome and setup: set up kit, Planet Altig password, pre-licensing support Telegram chat, onboarding and career meeting, then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
@@ -675,6 +676,9 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     const fri = new Date(mon); fri.setDate(mon.getDate() + 4);
     const short = (x) => x.toLocaleString('en', { month: 'short', day: 'numeric' });
     const weekLabel = 'week of ' + short(mon);
+    const sat = new Date(mon); sat.setDate(mon.getDate() + 5);
+    const range = mon.getMonth() === sat.getMonth() ? `${short(mon)}-${sat.getDate()}` : `${short(mon)}-${short(sat)}`;
+    const subject = 'AO Globe Life New Agent Expectations: ' + range;
     const friLabel = fri.toLocaleString('en', { weekday: 'long', month: 'long', day: 'numeric' });
     const pctOf = (t) => { const x = String(t || '').trim(); const m = x.match(/(\d{1,3})\s*%/); if (m) return { kind: 'pct', v: Math.min(100, +m[1]) }; const f = x.match(/(\d)\s*\/\s*(\d)\b/); if (f && +f[2] > 0 && +f[2] <= 6) return { kind: 'frac', n: +f[1], of: +f[2] }; return null; };
     const tpl = (g) => { g = (g || '').toLowerCase(); if (g.includes('enrolled in pre')) return 0; if (g.includes("can't track")) return 1; if (g.includes('completed pre')) return 2; if (g.includes('have not applied')) return 3; if (g.includes('applied for licence')) return 4; if (g.includes('licence issued') || g.includes('agent #')) return 5; return -1; };
@@ -727,7 +731,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         ['your commitment for the week', 'your agent number once you have it', 'the day and time of your coding meeting']
       ][t];
       const seen = new Set(); const items = need.filter((x) => (seen.has(x) ? false : seen.add(x)));
-      out.push({ name: r.name, group: T[t], tpl: t, manager: r.manager || 'Unassigned', hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, stage: r.group, country: /^(AB|BC|MB|NB|NL|NF|NS|NT|NU|ON|PE|PEI|QC|SK|YT)$/i.test(String(r.state || '').trim()) ? 'Canada' : 'USA', count: items.length, expectations: items.map((x, i) => `${i + 1}. ${x}`).join('\n'), reply_with: asks.join('; '), week_label: weekLabel, friday: friLabel });
+      out.push({ name: r.name, group: T[t], tpl: t, manager: r.manager || 'Unassigned', hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, stage: r.group, country: /^(AB|BC|MB|NB|NL|NF|NS|NT|NU|ON|PE|PEI|QC|SK|YT)$/i.test(String(r.state || '').trim()) ? 'Canada' : 'USA', count: items.length, expectations: items.map((x, i) => `${i + 1}. ${x}`).join('\n'), reply_with: asks.join('; '), week_label: weekLabel, subject, friday: friLabel });
     }
     return out.sort((a, b) => a.tpl - b.tpl || String(a.name).localeCompare(String(b.name)));
   } });

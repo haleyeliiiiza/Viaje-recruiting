@@ -14,6 +14,8 @@ their template and personalized list. Sending is not automated yet.
 | 5 | Licence: applied, waiting | Applied for Licence |
 | 6 | Licence issued: agent number and coding | Licence Issued - Agent Number Requested / Agent # Issued - Ready to Code |
 
+Subject: `AO Globe Life New Agent Expectations: <Mon>-<Sat>` e.g. `AO Globe Life New Agent Expectations: Nov 23-28` (week of Nov 30 is `Nov 30-Dec 5`)
+
 CC on every email: jessicareimeraoglobelife@gmail.com
 
 ## Every email asks them to reply
