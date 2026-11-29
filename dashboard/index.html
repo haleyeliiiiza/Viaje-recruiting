@@ -61,19 +61,22 @@
     background-repeat: no-repeat; background-position: right 11px center; }
   .vr-search { flex: 1 1 12rem; min-width: 0; border: 0; border-radius: 10px; background: var(--seg); color: var(--text); font: 14px var(--font); padding: 8px 12px; outline: none; }
   .vr-count { font-size: 12px; color: var(--muted); }
-  .vr-tablewrap { max-height: 560px; overflow: auto; }
+  .vr-tablewrap { max-height: 560px; overflow-y: auto; overflow-x: hidden; }
   .vr table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
   .vr th, .vr td { padding: 8px 10px; text-align: left; vertical-align: top; border-bottom: 0.5px solid var(--sep); }
-  .vr th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--card); z-index: 1; white-space: nowrap; }
-  .vr td.name, .vr th.name { font-weight: 600; min-width: 9rem; }
-  .vr td.wrap { min-width: 9rem; max-width: 16rem; }
-  .vr td.notes > div { max-height: 5.6em; overflow: auto; white-space: pre-line; min-width: 14rem; color: #3a3a3c; font-size: 12px; }
+  .vr th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--card); z-index: 1; white-space: normal; }
+  .vr table { table-layout: auto; width: 100%; }
+  .vr th, .vr td { overflow-wrap: anywhere; }
+  .vr td.name, .vr th.name { font-weight: 600; min-width: 7rem; }
+  .vr td.wrap { min-width: 6rem; max-width: 14rem; }
+  .vr td.notes > div { max-height: 5.6em; overflow: auto; white-space: pre-line; min-width: 0; width: 100%; color: #3a3a3c; font-size: 12px; }
+  .vr th.notes, .vr td.notes { width: 26%; }
   .vr td.stale { color: var(--orange); font-weight: 600; }
   .vr td.yes { color: var(--accent); font-weight: 600; }
   .vr td.no { color: var(--red); }
   .vr tr.today td { background: var(--accent-soft); }
   /* phone: no side-scrolling. Tables become stacked cards showing every field. */
-  @container (max-width: 700px) {
+  @container (max-width: 960px) {
     .vr-tablewrap { max-height: none; overflow: visible; }
     .vr table, .vr tbody, .vr tr, .vr td { display: block; width: 100%; box-sizing: border-box; }
     .vr thead { display: none; }
@@ -101,7 +104,7 @@
     .vr-tools { flex-direction: column; align-items: stretch; }
     .vr-tools .vr-pill, .vr-tools .vr-search { width: 100%; flex: none; }
   }
-  @container (max-width: 700px) { .vr .vr-finals-table.is-upcoming td.up-keep { display: flex; } .vr .vr-finals-table.is-upcoming td.up-hide { display: none; } }
+  @container (max-width: 960px) { .vr .vr-finals-table.is-upcoming td.up-keep { display: flex; } .vr .vr-finals-table.is-upcoming td.up-hide { display: none; } }
   .vr .vr-finals-table.is-upcoming .up-hide { display: none; }
   .vr .vr-finals-table.is-upcoming .up-keep { display: table-cell; }
   .vr tr.gh td { background: var(--fill); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; padding: 7px 10px; }
