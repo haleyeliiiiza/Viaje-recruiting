@@ -35,3 +35,6 @@ Idea not built yet: prefill the Wednesday pipeline meeting rows automatically so
 - AO Careers (Nov 29): everyone on the list stays in, however old. The daily email shows a rotating batch of 20 (most recent webinar first), so the whole list is reached about every 11 working days. Anyone already on the questionnaire sheet is skipped there.
 
 - MIA (Nov 29): everyone on MASTER MIA rows 1-183 except the "Resigned" section is reached through a rotating daily batch of 15 (section 5 of the email). Order: resuming at a later date, expired/inactive course, not enrolled, no response, other. People already in the pipeline tabs are skipped.
+
+## Daily limits (Nov 29)
+Pipeline 50/day, AO Questionnaires 20/day, AO Careers 20/day (rotating batches). MIA only on Fridays, 20 at a time in weekly rotating batches.
