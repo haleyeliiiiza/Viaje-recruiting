@@ -1,0 +1,33 @@
+# Monday hire emails (weekly plan)
+
+Every Monday each hire in school or licensing gets one personalized email with what is expected of them
+for the week ahead, using one of six stage templates. The dashboard's ACTIVITY PLAN tab lists every hire with
+their template and personalized list. Sending is not automated yet.
+
+## Templates (by section on the workbook tab)
+| # | Template | Sheet section |
+|---|---|---|
+| 1 | New hires: pre-licensing course | Enrolled in Pre Licensing Course |
+| 2 | Course not trackable | Can't Track Pre Licencing Course |
+| 3 | Course done: exams | Completed Pre Licencing Course |
+| 4 | Licence: not applied yet | Have NOT Applied for Licence |
+| 5 | Licence: applied, waiting | Applied for Licence |
+| 6 | Licence issued: agent number and coding | Licence Issued - Agent Number Requested / Agent # Issued - Ready to Code |
+
+## What goes on each person's list (only if still outstanding in the sheet)
+- Set up kit: not "Exported to AAA" / "Final Approval" / completed -> complete your set up kit
+- Planet: not Established -> create your password for Planet Altig to establish your account
+- On School Chat: not Established -> join the pre-licensing support Telegram chat
+- Onboarded: not Yes -> attend your onboarding meeting
+- Attended Career Meeting: not Yes -> attend a career meeting
+- Course goal (templates 1 and 2): Canada = 2 modules a week; USA = 50% of the course a week; due Friday
+- Course expiry: if the progress cell has "EXP date" -> mention it, offer an extension
+- Template 2 also: send a screenshot of course progress by Wednesday
+- Template 3: book exams and send dates by Wednesday (or write them as scheduled, results the same day)
+- Template 4: fingerprints and background check; submit the licence application by Friday
+- Template 5: check in with the insurance council and send a status update
+- Template 6: finish the set up kit so the agent number can be issued; book the coding meeting
+- Day 1-8 training: only for hires who finished the course (templates 3 to 6) and have not attended
+- Bruce meetings: optional, never listed
+
+Country is Canada when the Prov / State column is a Canadian province or territory, otherwise USA.
