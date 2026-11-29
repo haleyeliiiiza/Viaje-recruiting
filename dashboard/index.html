@@ -677,10 +677,10 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     const short = (x) => x.toLocaleString('en', { month: 'short', day: 'numeric' });
     const ZONE = { BC: 'PT', WA: 'PT', OR: 'PT', CA: 'PT', NV: 'PT', AB: 'MT', YT: 'MT', NT: 'MT', ID: 'MT', MT: 'MT', WY: 'MT', UT: 'MT', CO: 'MT', NM: 'MT', AZ: 'MT', SK: 'CT', MB: 'CT', NU: 'CT', ND: 'CT', SD: 'CT', NE: 'CT', KS: 'CT', OK: 'CT', TX: 'CT', MN: 'CT', IA: 'CT', MO: 'CT', AR: 'CT', LA: 'CT', WI: 'CT', IL: 'CT', MS: 'CT', AL: 'CT', TN: 'CT', ON: 'ET', QC: 'ET', MI: 'ET', IN: 'ET', OH: 'ET', KY: 'ET', WV: 'ET', PA: 'ET', NY: 'ET', VT: 'ET', NH: 'ET', ME: 'ET', MA: 'ET', RI: 'ET', CT: 'ET', NJ: 'ET', DE: 'ET', MD: 'ET', DC: 'ET', VA: 'ET', NC: 'ET', SC: 'ET', GA: 'ET', FL: 'ET', NB: 'AT', NS: 'AT', PE: 'AT', PEI: 'AT', NL: 'NT', NF: 'NT', AK: 'AK', HI: 'HI' };
     const TIMES = { PT: '11:00 AM-1:00 PM PST', MT: '12:00-2:00 PM MST', CT: '1:00-3:00 PM CST', ET: '2:00-4:00 PM EST', AT: '3:00-5:00 PM AST', NT: '3:30-5:30 PM NST', AK: '10:00 AM-12:00 PM AKST', HI: '9:00-11:00 AM HST' };
-    const day18 = (st) => {
+    const day18 = (st, who) => {
       if (d > new Date(2026, 11, 11)) return 'Attend the next new agent training (Day 1-8): we will send you the dates';
       const z = ZONE[String(st || '').trim().toUpperCase()];
-      return 'Attend Day 1-8 new agent training: Tuesday to Friday, December 1-11 (December 1-4 and 8-11), ' + TIMES[z || 'MT'];
+      return 'Attend Day 1-8 new agent training: Tuesday to Friday, December 1-11 (December 1-4 and 8-11), ' + TIMES[z || 'MT'] + '. Join Zoom ID 604-555-8585 and put "Day 1-8" after your name (for example: ' + who + ' Day 1-8)';
     };
     const weekLabel = 'week of ' + short(mon);
     const range = mon.getMonth() === fri.getMonth() ? `${short(mon)}-${fri.getDate()}` : `${short(mon)}-${short(fri)}`;
@@ -697,7 +697,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
       if (!/^established/i.test(r.planet || '')) need.push('Create your password for Planet Altig to establish your account');
       if (!/^established|^y/i.test(r.school_chat || '')) need.push('Join the Telegram Pre Licencing Support Group Chat: https://t.me/+JVyZp-3RWsczOGNh');
       if (!yes(r.onboarded)) need.push('Attend your onboarding meeting');
-      if (!yes(r.career_mtg)) need.push('Attend a career meeting: https://calendly.com/jessicareimeraoglobelife/ao-builders-meeting-career-pathway');
+      if (!yes(r.career_mtg)) need.push('Attend a career meeting: https://calendly.com/jessicareimeraoglobelife/ao-builders-meeting-career-pathway. Join Zoom ID 604-555-8585 and put "Career Meeting" after your name (for example: ' + r.name + ' Career Meeting)');
       const prog = pctOf(r.progress);
       const exp = (String(r.progress || '').match(/EXP\s*([\d/]+)/i) || [])[1];
       if (t <= 1) {
@@ -715,17 +715,17 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
       } else if (t === 2) {
         if (!r.exam_dates) need.push(`Book your licensing exams and send me the dates by Wednesday`);
         else need.push(`Write your exams as scheduled (${String(r.exam_dates).replace(/\s+/g, ' ').trim()}) and send me your results the same day`);
-        if (!yes(r.day1_8)) need.push(day18(r.state));
+        if (!yes(r.day1_8)) need.push(day18(r.state, r.name));
       } else if (t === 3) {
         need.push(`Submit your licence application by ${friLabel}`);
-        if (!yes(r.day1_8)) need.push(day18(r.state));
+        if (!yes(r.day1_8)) need.push(day18(r.state, r.name));
       } else if (t === 4) {
         need.push('Check in with the insurance council on your licence status and send me an update');
-        if (!yes(r.day1_8)) need.push(day18(r.state));
+        if (!yes(r.day1_8)) need.push(day18(r.state, r.name));
       } else {
         if (!r.agent_no || /request/i.test(r.agent_no) && !/[A-Z]{2,3}\d{2}/i.test(r.agent_no)) need.push('Finish your set up kit so your agent number can be issued');
         need.push('Let us know when you are available this week to schedule your coding meeting');
-        if (!yes(r.day1_8)) need.push(day18(r.state));
+        if (!yes(r.day1_8)) need.push(day18(r.state, r.name));
       }
       const asks = [
         ['your commitment for the week', 'the date you expect to finish the course'],
