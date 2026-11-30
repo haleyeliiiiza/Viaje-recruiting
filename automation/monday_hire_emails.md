@@ -38,7 +38,7 @@ Any email that includes the Day 1-8 training line also asks: whether or not they
 - Attended Career Meeting: not Yes -> attend a career meeting: https://calendly.com/jessicareimeraoglobelife/ao-builders-meeting-career-pathway
 - Course goal (templates 1 and 2): Canada = 2 modules a week; USA = 50% of the course a week; due Friday
 - Course expiry: if the progress cell has "EXP date" -> mention it, offer an extension
-- Template 2 also: send a screenshot of course progress by Tuesday
+- Template 2 also: send a screenshot of course progress by tomorrow
 - Template 3: book exams and send dates by Tuesday (or write them as scheduled, results the same day)
 - Template 4: submit the licence application by Friday (fingerprints and the background check are part of the application, so they are not listed)
 - Template 5: check in with the insurance council and send a status update
