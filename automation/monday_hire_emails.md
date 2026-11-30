@@ -66,3 +66,7 @@ The meeting is called the "New Agent Support Meeting" in the Monday emails and t
 - Meeting is called "Weekly New Agent Support Meeting". Set up kit lines are headed "Complete your Employment Contract (Set Up Kit)".
 - Not onboarded: one item for the onboarding meeting (that week's Friday 11:45 AM MST) followed by the career meeting 12:00 PM MST, "Onboarding & Career Meeting" after the name. Onboarded but no career meeting: the career meeting line with the booking link only.
 - Exam stage emails no longer ask whether they applied for their licence (asked once they are on the not applied for licence tab). Licence issued emails no longer include the Telegram chat.
+
+## Nov 30: personalized course goals and exam lines
+- Course goal each week (from the School Progress note on the school tab): Canada = 2 modules (from module N to N+2, or "finish your last module"); USA = 50% of the course: under 50% the goal is 50%, 50% or more the goal is 100% (module fractions are converted to a percentage). Cannot-track people send a screenshot of their progress by tomorrow.
+- Exam stage (Exam Progress note): a question mark, no date, or words like need to book / rebook / rewrite mean "book your licensing exams and send me your exam dates by Tuesday" and the reply list asks for the exam dates once booked; if the note has dates (for example "Dec 3 all exams") the item is "write your exams as scheduled on <dates>" and the reply list asks for "your exam results after you write them on <dates>".
