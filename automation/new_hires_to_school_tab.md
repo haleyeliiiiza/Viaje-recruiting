@@ -13,3 +13,5 @@ First live run (Nov 29): added Bobbi Lee Davidson (HMG hire, 11/28) at row 26. E
 Runs before the 7am daily activity plan so new hires show up in its onboarding list that morning.
 
 Nov 29 (Haley): default Direct Manager for HMG hires is Bruce. Bobbi Lee Davidson's row was updated to Bruce as well.
+
+Nov 30: new hires added by the workflow get a blank Notes cell (it used to say "Added automatically on <date> from the HMG hires sheet").
