@@ -88,3 +88,5 @@ The New Agent Support Meeting is now Tuesdays 2:00 PM MST (was Wednesdays). Upda
 Recruiting Power Hour with Jessica: daily Mon-Fri 9:00 AM MST (set Nov 30). Listed first in the Meetings today section of the plan.
 
 Nov 30: the HMG hires list (Daily Activity Plan, Mon-Wed) only shows HMG hires whose Onboarded cell is No (or blank). Booked and Yes are left out, so someone booked for onboarding is not contacted again.
+
+Nov 30: the Meetings today list in the plan no longer shows Zoom IDs, joining instructions or "with Jessica" (e.g. "9:00 AM MST - Daily Recruiting Power Hour", "2:00 PM MST - New Agent Support Meeting").
