@@ -84,3 +84,5 @@ Rules from Haley: draft an email to people who miss the pipeline meeting, onboar
 
 ## Nov 30: meeting moved to Tuesdays
 The New Agent Support Meeting is now Tuesdays 2:00 PM MST (was Wednesdays). Updated in the Monday emails (meeting text, reply list, and the by-Tuesday deadlines), the onboarding email, the Daily Activity Plan (Tuesday meetings list, Thursday follow-up wording). Thursday stays the day the plan lists people who did not reply to the Monday email or attend the meeting.
+
+Recruiting Power Hour with Jessica: daily Mon-Fri 9:00 AM MST (set Nov 30). Listed first in the Meetings today section of the plan.
