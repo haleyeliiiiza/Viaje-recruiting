@@ -38,8 +38,8 @@ Any email that includes the Day 1-8 training line also asks: whether or not they
 - Attended Career Meeting: not Yes -> attend a career meeting: https://calendly.com/jessicareimeraoglobelife/ao-builders-meeting-career-pathway
 - Course goal (templates 1 and 2): Canada = 2 modules a week; USA = 50% of the course a week; due Friday
 - Course expiry: if the progress cell has "EXP date" -> mention it, offer an extension
-- Template 2 also: send a screenshot of course progress by Wednesday
-- Template 3: book exams and send dates by Wednesday (or write them as scheduled, results the same day)
+- Template 2 also: send a screenshot of course progress by Tuesday
+- Template 3: book exams and send dates by Tuesday (or write them as scheduled, results the same day)
 - Template 4: submit the licence application by Friday (fingerprints and the background check are part of the application, so they are not listed)
 - Template 5: check in with the insurance council and send a status update
 - Template 6: finish the set up kit so the agent number can be issued; tell us when they are available to schedule the coding meeting
@@ -55,12 +55,12 @@ In School and Licensing tabs, and creates one Gmail DRAFT per hire (CC jessicare
 Nothing is sent: the drafts are reviewed and sent by hand. Hires with no email address on the sheet are skipped.
 
 ## Weekly pipeline meeting (Nov 29)
-Every Monday expectation email now includes: "New Agent Support Meeting: every Wednesday at 2:00 PM MST. Join Zoom ID 604-555-8585 and put "New Agent Support" after your name. All new agents join every week until they are released into the field, and you will give a short update on where you are and what is in your way." The reply list also asks whether they will be at Wednesday's pipeline meeting. Not run yet: the next real run drafts the emails Monday 7am.
+Every Monday expectation email now includes: "New Agent Support Meeting: every Tuesday at 2:00 PM MST. Join Zoom ID 604-555-8585 and put "New Agent Support" after your name. All new agents join every week until they are released into the field, and you will give a short update on where you are and what is in your way." The reply list also asks whether they will be at Tuesday's pipeline meeting. Not run yet: the next real run drafts the emails Monday 7am.
 
 ## Set up kit status: ASQ sent
 If the Set Up Kit Status column contains "ASQ" (for example "10/21 ASQ Sent", "11/24 asq form sent") and the kit is not already exported or completed, the email asks them to "Complete the New Agent Screening Questionnaire that was emailed to you so we can send you your employment contract (set up kit)" instead of the generic set up kit line.
 
-The meeting is called the "New Agent Support Meeting" in the Monday emails and the Daily Activity Plan (Wednesdays 2:00 PM MST, Zoom ID 604-555-8585, join with "New Agent Support" after your name). The Attendance tab meeting name can be "Pipeline" or "New Agent Support".
+The meeting is called the "New Agent Support Meeting" in the Monday emails and the Daily Activity Plan (Tuesdays 2:00 PM MST, Zoom ID 604-555-8585, join with "New Agent Support" after your name). The Attendance tab meeting name can be "Pipeline" or "New Agent Support".
 
 ## Nov 29 changes
 - Meeting is called "Weekly New Agent Support Meeting". Set up kit lines are headed "Complete your Employment Contract (Set Up Kit)".

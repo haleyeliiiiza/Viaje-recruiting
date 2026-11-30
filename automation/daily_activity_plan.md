@@ -13,7 +13,7 @@ Contents
 
 ## Update (candidates, HMG, Kixie direction)
 Contact list now has four parts: (1) pipeline people, (2) candidates from the "Bruce Viaje - AO Questionnaires" sheet (id 1Yfr-JRp1JSx7Bamlh_UP32-UV8iuziLkJUqd3Vv_IS0, newest two weekly tabs: not booked, missed interview, or follow-up; last contact read from the dated note lines), (3) AO Careers tab candidates (began or called to schedule a final, or missed one; skips anyone already on the questionnaire sheet), (4) BV - HMG hires (sheet 1UkeCm2YFK8-q_UzZZdgTwG1EI4Ns9CQagvotY_BYbOw, tab 2026) hired in the last 21 days with no confirmed onboarding meeting.
-Direction from Haley: texting takes too long. Move to Kixie power dialler lists, Monday expectation emails, and a weekly Wednesday pipeline meeting (2:00 PM MST) for everyone in the pipeline to give updates. Kixie list format and meeting invite details are still to be confirmed.
+Direction from Haley: texting takes too long. Move to Kixie power dialler lists, Monday expectation emails, and a weekly pipeline meeting (now Tuesdays 2:00 PM MST, moved from Wednesdays on Nov 30) for everyone in the pipeline to give updates. Kixie list format and meeting invite details are still to be confirmed.
 
 ## Touchpoints log (single log of calls, emails, meetings)
 Decision (Haley): the artifact is the one place to view and update everything; the Google Sheets stay the store so n8n can still read them.
@@ -24,7 +24,7 @@ Decision (Haley): the artifact is the one place to view and update everything; t
 
 ## Decisions (Nov 29)
 - Thursday final interview is 6:00 PM MST only (the 1pm was a typo).
-- Wednesday 2:00 PM MST pipeline meeting is now a confirmed weekly meeting for everyone in the pipeline.
+- Tuesday 2:00 PM MST (was Wednesday) New Agent Support Meeting is now a confirmed weekly meeting for everyone in the pipeline.
 - Daily plan carries Haley's signature block in the HTML (API sends do not add the Gmail signature).
 - New-hire onboarding email (to build after the daily plan): trigger is Hired Y/N = Yes on SCHD FINALS; contents to be specified by Haley.
 
@@ -45,7 +45,7 @@ Pipeline 50/day, AO Questionnaires 20/day, AO Careers 20/day (rotating batches).
 
 ## Weekday plan (Nov 29, Haley)
 - Mon-Wed focus: book final interviews (Tue 11:00 AM MST, Thu 6:00 PM MST). Lists: AO Questionnaires candidates (everyone), AO Careers (20/day batch), BV - HMG hires to book for onboarding.
-- Thursday: pipeline people who have NOT replied to that week's Monday expectation email and did NOT attend the Wednesday pipeline meeting (reply = Last Response date on/after Monday; attendance = Yes for "Pipeline meeting" in the Attendance tab). Then the candidate lists.
+- Thursday: pipeline people who have NOT replied to that week's Monday expectation email and did NOT attend the Tuesday New Agent Support Meeting (was Wednesday) (reply = Last Response date on/after Monday; attendance = Yes for "Pipeline meeting" in the Attendance tab). Then the candidate lists.
 - Friday: MIA (not resigned, 20 per week in rotating batches) and onboarding bookings first, then candidates.
 - Pipeline people are only in the email on Thursdays. Sections are numbered 1, 2, 3 on whichever days they appear. Each email opens with a one-line "Focus today".
 
@@ -81,3 +81,6 @@ Rules from Haley: draft an email to people who miss the pipeline meeting, onboar
 - Candidates whose booked date (column C) is today or later are left out of the "to book" list.
 - Questionnaire Missed Interview Progress now writes the status below Free ("Free" + new line + "Missed Interview" or "Hired") and skips anyone who has a later interview booked.
 - Published Mon-Fri 7:00 AM Regina.
+
+## Nov 30: meeting moved to Tuesdays
+The New Agent Support Meeting is now Tuesdays 2:00 PM MST (was Wednesdays). Updated in the Monday emails (meeting text, reply list, and the by-Tuesday deadlines), the onboarding email, the Daily Activity Plan (Tuesday meetings list, Thursday follow-up wording). Thursday stays the day the plan lists people who did not reply to the Monday email or attend the meeting.

@@ -8,7 +8,7 @@ All times are America/Regina. "Draft" means a Gmail draft that Haley reviews and
 |---|---|---|
 | Friday Management Weekly Report Draft (`EzpJzLE7BlptxXS9`) | Fridays 2:00 PM | Draft "Viaje Recruiting Weekly Hiring Report" to Bruce, Alex, Jessica: final interviews, day table, hires by source (BV - HMG merged, alphabetical). |
 | Monthly Recruiting Review Draft (`nQPSlNCwMejtliAu`) | 1st of the month 7:00 AM | Draft "Viaje Recruiting Monthly Hiring & Pipeline Review - <Month>" of the month that just ended: finals vs last month, weeks (Sun-Sat), hires by source, pipeline stage counts, coded this month. Same recipients. |
-| Monday New Agent Expectations Drafts (`6VmALdtr1rxs8ln2`) | Mondays 7:00 AM | One draft per new hire (cc Jessica) with their weekly plan, replies, and the Wednesday pipeline meeting. |
+| Monday New Agent Expectations Drafts (`6VmALdtr1rxs8ln2`) | Mondays 7:00 AM | One draft per new hire (cc Jessica) with their weekly plan, replies, and the Tuesday New Agent Support Meeting. |
 | Missed Final Interview Email Drafts (`kv8xYUEAoqiOOFbS`) | Wed and Fri 9:00 AM | Draft to anyone with Show = No on SCHD FINALS (cc Jessica), once per person per interview. Also a follow-up draft 14 days later if they did not reschedule. |
 | Calendly Final Interview Cancellations (`lLLOBraZ41txtmVs`) | On each cancellation | Adds the dated Cancelled interview note on all sheets and drafts a reschedule email (cc Jessica). |
 | Finals Reminders Evening Before And Hour Before (`DgjirswAtRfz06eA`) | Before each final interview | Reminder emails to booked candidates. Not re-checked today. |
@@ -66,5 +66,5 @@ Sheet id `145aQbPQs2rB_FWtprpM-rTiGHJwqEAIkt_74O7gg3w0` (tabs: Applicants, Inter
 
 ## Nov 29 notes
 - The HW Applicants tab now has a Notes column at the front. Every workflow that reads that tab finds its columns by heading (Source, Email, Notes), so a column added at the front does not shift anything.
-- The Daily Activity Plan reads the Meeting Attendance tab. On Thursdays it lists pipeline people who have not replied since Monday or attended Wednesday's New Agent Support Meeting (add that meeting's attendance to Meeting Attendance on Wednesdays, meeting name containing New Agent Support).
+- The Daily Activity Plan reads the Meeting Attendance tab. On Thursdays it lists pipeline people who have not replied since Monday or attended Tuesday's New Agent Support Meeting (add that meeting's attendance to Meeting Attendance on Tuesdays, meeting name containing New Agent Support).
 - Questionnaire Missed Interview Progress also sets Interview Scheduled (AO Questionnaires) and Final Interview Scheduled (HW Applicants) for upcoming bookings.

@@ -400,8 +400,8 @@
         <p><b>CC on every email:</b> jessicareimeraoglobelife@gmail.com.</p>
         <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then a reply request: “Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way.” plus the status updates that apply to their stage (below), and your signature.</p>
         <p><b>1. New hires: pre-licensing course.</b> Setup (no welcome line; the email goes straight to the plan): set up kit (look for the email “Globe Life: American Income Division Agent Appointment Invitation”), Planet Altig password, the Telegram Pre Licencing Support Group Chat (link included), onboarding and a career meeting (Calendly link included), then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
-        <p><b>2. Course not trackable.</b> Same setup items, plus a screenshot of course progress by Wednesday and the same weekly course goal (Canada: 2 modules; USA: 50% of the course). <b>Reply with:</b> your commitment for the week and your expected course finish date.</p>
-        <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Wednesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training. <b>Reply with:</b> your exam dates (or when you will book them), results of any exam already written, whether you have applied for your licence, and whether you will attend Day 1-8 training (and the reason if not).</p>
+        <p><b>2. Course not trackable.</b> Same setup items, plus a screenshot of course progress by Tuesday and the same weekly course goal (Canada: 2 modules; USA: 50% of the course). <b>Reply with:</b> your commitment for the week and your expected course finish date.</p>
+        <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Tuesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training. <b>Reply with:</b> your exam dates (or when you will book them), results of any exam already written, whether you have applied for your licence, and whether you will attend Day 1-8 training (and the reason if not).</p>
         <p><b>4. Licence: not applied yet.</b> Submit the licence application by Friday (fingerprints and the background check are part of the application), and Day 1-8 training. <b>Reply with:</b> the date you will submit your licence application, whether you have already applied, and whether you will attend Day 1-8 training (and the reason if not).</p>
         <p><b>5. Licence: applied, waiting.</b> Check in with the insurance council and send a status update, and Day 1-8 training. <b>Reply with:</b> your licence application status, anything the insurance council has asked you for, and whether you will attend Day 1-8 training (and the reason if not).</p>
         <p><b>6. Licence issued: agent number and coding.</b> Finish the set up kit so the agent number can be issued, and tell us when you are available to schedule the coding meeting. <b>Reply with:</b> your agent number once you have it, when you are available to schedule your coding meeting, and whether you will attend Day 1-8 training (and the reason if not).</p>
@@ -692,7 +692,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
       const prog = pctOf(r.progress);
       const exp = (String(r.progress || '').match(/EXP\s*([\d/]+)/i) || [])[1];
       if (t <= 1) {
-        if (t === 1) need.push('Send a screenshot of your course progress by Wednesday');
+        if (t === 1) need.push('Send a screenshot of your course progress by Tuesday');
         const ca = /^(AB|BC|MB|NB|NL|NF|NS|NT|NU|ON|PE|PEI|QC|SK|YT)$/i.test(String(r.state || '').trim());
         if (prog && ((prog.kind === 'pct' && prog.v >= 100) || (prog.kind === 'frac' && prog.n >= prog.of))) need.push('Your course is complete: book your exams');
         else if (ca) {
@@ -704,7 +704,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         else need.push(`Complete 50% of your course by ${friLabel}`);
         if (exp) need.push(`Your course access expires ${exp}: tell us if you need an extension`);
       } else if (t === 2) {
-        if (!r.exam_dates) need.push(`Book your licensing exams and send me the dates by Wednesday`);
+        if (!r.exam_dates) need.push(`Book your licensing exams and send me the dates by Tuesday`);
         else need.push(`Write your exams as scheduled (${String(r.exam_dates).replace(/\s+/g, ' ').trim()}) and send me your results the same day`);
         if (!yes(r.day1_8)) need.push(day18(r.name));
       } else if (t === 3) {
