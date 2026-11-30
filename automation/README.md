@@ -51,6 +51,7 @@ https://claude.ai/artifact/GS99jPMUC75m1Dx8XLUQ7P : tabs SCHD FINALS, In School,
 daily_activity_plan.md, weekly_management_email.md, monthly_review.md, monday_hire_emails.md, projection_update.md, final_interview_emails.md, new_hires_to_school_tab.md.
 
 ## Still to do
+- Daily Activity Plan on Fridays (Haley, Nov 30): replace the contact lists with the day's meetings plus a checklist (update school progress, update set up kit status, make sure Meeting Attendance is up to date, check that all tracking sheets are up to date). Waiting on the n8n connection to be re-authorized.
 - Move new hires to a different tab when they finish their course (Haley asked for a reminder on Dec 1; decide which tab and what marks "finished").
 - Point Kixie's webhook at the Kixie workflow address (see final_interview_emails.md / daily_activity_plan.md).
 - Dashboard "Today" tab with quick logging; Zoom attendance process.
