@@ -399,12 +399,13 @@
         <p><b>Subject:</b> <span data-draw="val" data-source="monday_emails" data-field="subject" data-row="0">—</span> (Monday to Friday of that week).</p>
         <p><b>CC on every email:</b> jessicareimeraoglobelife@gmail.com.</p>
         <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then a reply request: “Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way.” plus the status updates that apply to their stage (below), and your signature.</p>
-        <p><b>1. New hires: pre-licensing course.</b> Setup (no welcome line; the email goes straight to the plan): set up kit (look for the email “Globe Life: American Income Division Agent Appointment Invitation”), Planet Altig password, the Telegram Pre Licencing Support Group Chat (link included), onboarding and a career meeting (Calendly link included), then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
+        <p><b>1. New hires: pre-licensing course.</b> Setup (no welcome line; the email goes straight to the plan): Employment Contract (Set Up Kit) (look for the email “Globe Life: American Income Division Agent Appointment Invitation”; if the set up kit status says ASQ, complete the New Agent Screening Questionnaire first), Planet Altig password, the Telegram Pre Licencing Support Group Chat (link included, not once the licence is issued), the onboarding meeting on that week’s Friday at 11:45 AM MST followed by the career meeting at 12:00 PM MST (both Calendly booking links included; someone already onboarded who still needs the career meeting gets just that link), then the weekly course goal (Canada: 2 modules; USA: 50% of the course) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
         <p><b>2. Course not trackable.</b> Same setup items, plus a screenshot of course progress by Tuesday and the same weekly course goal (Canada: 2 modules; USA: 50% of the course). <b>Reply with:</b> your commitment for the week and your expected course finish date.</p>
-        <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Tuesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training. <b>Reply with:</b> your exam dates (or when you will book them), results of any exam already written, whether you have applied for your licence, and whether you will attend Day 1-8 training (and the reason if not).</p>
+        <p><b>3. Course done: exams.</b> Book the licensing exams and send the dates by Tuesday (or write them as scheduled and send results the same day), and attend the next Day 1-8 new agent training. <b>Reply with:</b> your exam dates (or when you will book them), results of any exam already written, and whether you will attend Day 1-8 training (the question about applying for a licence is asked once they are on the licence tab) (and the reason if not).</p>
         <p><b>4. Licence: not applied yet.</b> Submit the licence application by Friday (fingerprints and the background check are part of the application), and Day 1-8 training. <b>Reply with:</b> the date you will submit your licence application, whether you have already applied, and whether you will attend Day 1-8 training (and the reason if not).</p>
         <p><b>5. Licence: applied, waiting.</b> Check in with the insurance council and send a status update, and Day 1-8 training. <b>Reply with:</b> your licence application status, anything the insurance council has asked you for, and whether you will attend Day 1-8 training (and the reason if not).</p>
-        <p><b>6. Licence issued: agent number and coding.</b> Finish the set up kit so the agent number can be issued, and tell us when you are available to schedule the coding meeting. <b>Reply with:</b> your agent number once you have it, when you are available to schedule your coding meeting, and whether you will attend Day 1-8 training (and the reason if not).</p>
+        <p><b>6. Licence issued: agent number and coding.</b> Complete your Employment Contract (Set Up Kit) so the agent number can be issued, and tell us when you are available to schedule the coding meeting. <b>Reply with:</b> your agent number once you have it, when you are available to schedule your coding meeting, and whether you will attend Day 1-8 training (and the reason if not).</p>
+        <p><b>Weekly New Agent Support Meeting</b> (in every email): every Tuesday at 2:00 PM MST on Zoom ID 604-555-8585, “New Agent Support” after the name. All new agents join every week until they are released into the field and give a short update on where they are and what is in their way. The reply request also asks whether they will be at Tuesday’s meeting.</p>
         <p class="vr-foot">Items only appear for what is still outstanding in the sheet, so a person who has already joined Telegram or finished onboarding is not asked again.</p>
       </div>
     </details>
@@ -684,11 +685,11 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     for (const r of [...school, ...licensing]) {
       const t = tpl(r.group); if (t < 0) continue;
       const need = [];
-      if (!/exported to aaa|final approval|completed/i.test(r.setup_kit || '')) need.push('Complete your set up kit (look in your email for the message with the subject "Globe Life: American Income Division Agent Appointment Invitation")');
+      if (!/exported to aaa|final approval|completed/i.test(r.setup_kit || '')) need.push(/asq/i.test(r.setup_kit || '') ? 'Complete your Employment Contract (Set Up Kit): complete the New Agent Screening Questionnaire that was emailed to you so we can send your employment contract (set up kit)' : 'Complete your Employment Contract (Set Up Kit): look in your email for the message with the subject "Globe Life: American Income Division Agent Appointment Invitation"');
       if (!/^established/i.test(r.planet || '')) need.push('Create your password for Planet Altig to establish your account');
-      if (!/^established|^y/i.test(r.school_chat || '')) need.push('Join the Telegram Pre Licencing Support Group Chat: https://t.me/+JVyZp-3RWsczOGNh');
-      if (!yes(r.onboarded)) need.push('Attend your onboarding meeting');
-      if (!yes(r.career_mtg)) need.push('Attend a career meeting: https://calendly.com/jessicareimeraoglobelife/ao-builders-meeting-career-pathway. Join Zoom ID 604-555-8585 and put "Career Meeting" after your name (for example: ' + r.name + ' Career Meeting)');
+      if (t < 5 && !/^established|^y/i.test(r.school_chat || '')) need.push('Join the Telegram Pre Licencing Support Group Chat: https://t.me/+JVyZp-3RWsczOGNh');
+      if (!yes(r.onboarded)) need.push('Attend the onboarding meeting on ' + friLabel + ' at 11:45 AM MST, followed by the career meeting at 12:00 PM MST. Both are on Zoom ID 604-555-8585. Put "Onboarding & Career Meeting" after your name (for example: ' + r.name + ' Onboarding & Career Meeting). Please book both: https://calendly.com/haleywalker-ao/ao-globe-life-onboarding and https://calendly.com/haleywalker-ao/ao-globe-life-career-meeting');
+      else if (!yes(r.career_mtg)) need.push('Attend a career meeting: https://calendly.com/haleywalker-ao/ao-globe-life-career-meeting. Join Zoom ID 604-555-8585 and put "Career Meeting" after your name (for example: ' + r.name + ' Career Meeting)');
       const prog = pctOf(r.progress);
       const exp = (String(r.progress || '').match(/EXP\s*([\d/]+)/i) || [])[1];
       if (t <= 1) {
@@ -714,20 +715,20 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         need.push('Check in with the insurance council on your licence status and send me an update');
         if (!yes(r.day1_8)) need.push(day18(r.name));
       } else {
-        if (!r.agent_no || /request/i.test(r.agent_no) && !/[A-Z]{2,3}\d{2}/i.test(r.agent_no)) need.push('Finish your set up kit so your agent number can be issued');
+        if (!r.agent_no || /request/i.test(r.agent_no) && !/[A-Z]{2,3}\d{2}/i.test(r.agent_no)) need.push('Complete your Employment Contract (Set Up Kit) so your agent number can be issued');
         need.push('Let us know when you are available this week to schedule your coding meeting');
         if (!yes(r.day1_8)) need.push(day18(r.name));
       }
       const asks = [
         ['your commitment for the week', 'the date you expect to finish the course'],
         ['your commitment for the week', 'your expected course finish date'],
-        ['your commitment for the week', 'your exam dates, or when you will book them', 'any exam results', 'whether you have applied for your licence'],
+        ['your commitment for the week', 'your exam dates, or when you will book them', 'any exam results'],
         ['your commitment for the week', 'the date you will submit your licence application', 'whether you have applied'],
         ['your commitment for the week', 'your licence application status', 'anything the insurance council has asked of you'],
         ['your commitment for the week', 'your agent number once you have it', 'when you are available to schedule your coding meeting']
       ][t];
       const seen = new Set(); const items = need.filter((x) => (seen.has(x) ? false : seen.add(x)));
-      const asksAll = asks.slice(); if (items.some((x) => x.indexOf('Attend Day 1-8 new agent training') === 0)) asksAll.push('whether or not you will be attending the Day 1-8 training, and if not, the reason');
+      const asksAll = asks.slice(); if (items.some((x) => x.indexOf('Attend Day 1-8 new agent training') === 0)) asksAll.push('whether or not you will be attending the Day 1-8 training, and if not, the reason'); asksAll.push("whether you will be at Tuesday's Weekly New Agent Support Meeting");
       out.push({ name: r.name, group: T[t], tpl: t, manager: r.manager || 'Unassigned', hire_date: r.hire_date, hire_date_iso: r.hire_date_iso, stage: r.group, country: /^(AB|BC|MB|NB|NL|NF|NS|NT|NU|ON|PE|PEI|QC|SK|YT)$/i.test(String(r.state || '').trim()) ? 'Canada' : 'USA', count: items.length, expectations: items.map((x, i) => `${i + 1}. ${x}`).join('\n'), reply_with: asksAll.join('; '), week_label: weekLabel, subject, friday: friLabel });
     }
     return out.sort((a, b) => a.tpl - b.tpl || String(a.name).localeCompare(String(b.name)));
