@@ -79,3 +79,10 @@ Sheet id `145aQbPQs2rB_FWtprpM-rTiGHJwqEAIkt_74O7gg3w0` (tabs: Applicants, Inter
 - The HW Applicants tab now has a Notes column at the front. Every workflow that reads that tab finds its columns by heading (Source, Email, Notes), so a column added at the front does not shift anything.
 - The Daily Activity Plan reads the Meeting Attendance tab. On Thursdays it lists pipeline people who have not replied since Monday or attended Tuesday's New Agent Support Meeting (add that meeting's attendance to Meeting Attendance on Tuesdays, meeting name containing New Agent Support).
 - Questionnaire Missed Interview Progress also sets Interview Scheduled (AO Questionnaires) and Final Interview Scheduled (HW Applicants) for upcoming bookings.
+
+## Done Dec 1
+- MIA Follow Up Email Drafts (`xDwLGMrjY5zgrK9u`): weekdays 8am Regina. Drafts a check-in email (cc Jessica) to everyone on the MASTER MIA tab in the five active sections (Resuming at Later Date, Inactive / Expired Pre Licensing Course, Not Enrolled, No Response, Miscellaneous), resends to anyone whose last "MIA follow-up" row on the Email Tracker is 30+ days old. First 124 drafts created Nov 30. Logged on the Email Tracker.
+- Daily Activity Plan: Wednesdays now include "MIA follow-up calls": 20 people from those sections not called in the last 7 days (a note line containing a date and "call"), in section order, longest since last call first. Fridays still have no contact lists.
+- Email spelling: license / licensing everywhere (a "Spelling Fix License" step before the Gmail node in the Monday, onboarding, daily plan, projection and monthly workflows).
+- Email Tracker logging added to the 8 email workflows (see earlier notes).
+- New hires start with Planet Status "Not Added". Monday emails: exam dates in a note win over "rewrite/failed" words, exams after this week say keep studying, career-attended people only need the onboarding meeting.
