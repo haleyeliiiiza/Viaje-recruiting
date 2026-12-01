@@ -86,3 +86,5 @@ Sheet id `145aQbPQs2rB_FWtprpM-rTiGHJwqEAIkt_74O7gg3w0` (tabs: Applicants, Inter
 - Email spelling: license / licensing everywhere (a "Spelling Fix License" step before the Gmail node in the Monday, onboarding, daily plan, projection and monthly workflows).
 - Email Tracker logging added to the 8 email workflows (see earlier notes).
 - New hires start with Planet Status "Not Added". Monday emails: exam dates in a note win over "rewrite/failed" words, exams after this week say keep studying, career-attended people only need the onboarding meeting.
+- Reminders (Dec 1): the evening-before reminders workflow (`EroXOio6lJQRy3Us`) now drafts at 5pm MST (was 8pm) and every reminder draft is logged on the Email Tracker (type "Reminder"). The hour-before final interview reminders (`DgjirswAtRfz06eA`, every 15 minutes) are logged too.
+- Kixie: all calls log as "No answer" unless the disposition is Booked or Not Interested; today's Touchpoints rows and "11/30 Called:" notes were updated to match.
