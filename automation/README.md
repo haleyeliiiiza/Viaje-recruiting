@@ -111,3 +111,5 @@ Sheet id `145aQbPQs2rB_FWtprpM-rTiGHJwqEAIkt_74O7gg3w0` (tabs: Applicants, Inter
 - Update Email Tracker Sent Status (`Iq7skGEFFNyCJNub`) confirmed working: Drafted rows are set to Sent every 30 minutes.
 - Meeting Attendance: New Agent Support meeting rows added (12/2/2026) for Tamara Doss, Esther (Emma Monroe) Maoh, Samantha Adams, Kyle Elder, Billy-Joe Hawkins, Elizabeth (Lizzy) Gaines, Maria Guadalupe Jaramillo-Rangel, Mandy Lee Moar.
 - Dashboard text now says "license"/"licensing" (live copy and dashboard/index.html).
+- Onboarding email course item (Dec 2) now reads: "Pre-licensing course: By the career meeting on Friday, <date>, please complete 1 module of your course (for example Ethics). You are expected to complete 50% of your course each week." USA hires get "please complete 25% of your course" in place of the module. Replaces the earlier order (50% first). Sample Canada and USA drafts were sent to Haley's Gmail.
+- Stephen Lee Davey is left out of the Tue/Fri projection email completely (`EXCLUDE` in "Build Projection Update", next to `NO_PROJ` for Mashala Haidarian).
