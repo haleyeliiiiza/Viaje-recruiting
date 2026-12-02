@@ -160,7 +160,7 @@
     <button class="vr-stage" data-tab="finals" type="button"><div class="k">Finals showed this month</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=finals_showed_month" data-fetchpriority="high">—</div><div class="h">Show = Y in <span data-draw="val" data-source="stage_counts" data-field="label" data-where="stage=finals_showed_month">—</span></div></button>
     <button class="vr-stage" data-tab="school" type="button"><div class="k">Hired this month</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=hired_month" data-fetchpriority="high">—</div><div class="h">Hire date in <span data-draw="val" data-source="stage_counts" data-field="label" data-where="stage=hired_month">—</span></div></button>
     <button class="vr-stage" data-tab="school" type="button"><div class="k">In school / testing</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=in_school" data-fetchpriority="high">—</div><div class="h">On the tab now</div></button>
-    <button class="vr-stage" data-tab="licensing" type="button"><div class="k">Passed exam / licensing</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=licensing" data-fetchpriority="high">—</div><div class="h">Waiting on licence or agent #</div></button>
+    <button class="vr-stage" data-tab="licensing" type="button"><div class="k">Passed exam / licensing</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=licensing" data-fetchpriority="high">—</div><div class="h">Waiting on license or agent #</div></button>
     <button class="vr-stage" data-tab="coded" type="button"><div class="k">Coded this month</div><div class="v" data-draw="val" data-source="stage_counts" data-field="n" data-where="stage=coded_month" data-fetchpriority="high">—</div><div class="h">From the Coded tab</div></button>
   </div>
 
@@ -269,7 +269,7 @@
       </div>
       <div class="vr-tablewrap">
         <table data-source="licensing" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Stage</th><th data-field="last_response" class="nw">Last contact</th><th data-field="fingerprints" class="opt nw">Fingerprints</th><th data-field="licence" class="wrap nw">Licence</th><th data-field="agent_no" class="nw">Agent #</th><th data-field="manager" class="nw">Manager</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Name</th><th data-field="source" class="wrap opt">Source</th><th data-field="group" class="wrap opt">Stage</th><th data-field="last_response" class="nw">Last contact</th><th data-field="fingerprints" class="opt nw">Fingerprints</th><th data-field="license" class="wrap nw">License</th><th data-field="agent_no" class="nw">Agent #</th><th data-field="manager" class="nw">Manager</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="licensing"></tbody>
         </table>
       </div>
@@ -307,7 +307,7 @@
     <div class="vr-card">
       <div class="vr-tablewrap">
         <table data-source="manager_stages" data-row-key="name">
-          <thead><tr><th data-field="name" class="name">Manager</th><th data-field="total" class="nw">Total</th><th data-field="completed" class="nw">Course done</th><th data-field="enrolled" class="nw">In course</th><th data-field="cant_track" class="nw">Can’t track</th><th data-field="not_applied" class="nw">Licence not applied</th><th data-field="applied" class="nw">Licence applied</th><th data-field="issued_wait" class="nw">Licence, need agent #</th><th data-field="agent_ready" class="nw">Ready to code</th><th data-field="coded" class="nw">Coded this month</th><th data-field="mia" class="nw">MIA</th></tr></thead>
+          <thead><tr><th data-field="name" class="name">Manager</th><th data-field="total" class="nw">Total</th><th data-field="completed" class="nw">Course done</th><th data-field="enrolled" class="nw">In course</th><th data-field="cant_track" class="nw">Can’t track</th><th data-field="not_applied" class="nw">License not applied</th><th data-field="applied" class="nw">License applied</th><th data-field="issued_wait" class="nw">License, need agent #</th><th data-field="agent_ready" class="nw">Ready to code</th><th data-field="coded" class="nw">Coded this month</th><th data-field="mia" class="nw">MIA</th></tr></thead>
           <tbody data-draw="table-rows" data-ds="manager_stages"></tbody>
         </table>
       </div>
@@ -399,12 +399,12 @@
         <p><b>Subject:</b> <span data-draw="val" data-source="monday_emails" data-field="subject" data-row="0">—</span> (Monday to Friday of that week).</p>
         <p><b>CC on every email:</b> jessicareimeraoglobelife@gmail.com.</p>
         <p><b>Every email</b> opens with “Hi [first name], here is your plan for the week of [date].”, then the numbered list below, then a reply request: “Please reply to this email today with your commitment for the week: what you will complete and when, and anything that is in your way.” plus the status updates that apply to their stage (below), and your signature.</p>
-        <p><b>1. New hires: pre-licensing course.</b> Setup (no welcome line; the email goes straight to the plan): Employment Contract (Set Up Kit) (look for the email “Globe Life: American Income Division Agent Appointment Invitation”; if the set up kit status says ASQ, complete the New Agent Screening Questionnaire first), Planet Altig password, the Telegram Pre Licencing Support Group Chat (link included, not once the licence is issued), the onboarding meeting on that week’s Friday at 11:45 AM MST followed by the career meeting at 12:00 PM MST (both Calendly booking links included; someone already onboarded who still needs the career meeting gets just that link), then the weekly course goal (Canada: 2 modules a week; USA: 50% of the course each week, so under 50% they reach 50% and 50% or more they reach 100%) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
+        <p><b>1. New hires: pre-licensing course.</b> Setup (no welcome line; the email goes straight to the plan): Employment Contract (Set Up Kit) (look for the email “Globe Life: American Income Division Agent Appointment Invitation”; if the set up kit status says ASQ, complete the New Agent Screening Questionnaire first), Planet Altig password, the Telegram Pre Licensing Support Group Chat (link included, not once the license is issued), the onboarding meeting on that week’s Friday at 11:45 AM MST followed by the career meeting at 12:00 PM MST (both Calendly booking links included; someone already onboarded who still needs the career meeting gets just that link), then the weekly course goal (Canada: 2 modules a week; USA: 50% of the course each week, so under 50% they reach 50% and 50% or more they reach 100%) due Friday, and a note if the course access expires soon. <b>Reply with:</b> your commitment for the week and the date you expect to finish the course.</p>
         <p><b>2. Course not trackable.</b> Same setup items, plus a screenshot of course progress by tomorrow and the same weekly course goal (Canada: 2 modules a week; USA: 50% of the course each week, so under 50% they reach 50% and 50% or more they reach 100%). <b>Reply with:</b> your commitment for the week and your expected course finish date.</p>
-        <p><b>3. Course done: exams.</b> Personalized from the exam notes on the school tab: if the note has a question mark, no date, or says to book or rebook, they book their exams and send us the dates by Tuesday; if it has exam dates, they write their exams on those dates and send us the results afterwards. Plus attend the next Day 1-8 new agent training. <b>Reply with:</b> either their exam dates once booked, or their exam results after they write them on the dates in the notes, and whether you will attend Day 1-8 training (the question about applying for a licence is asked once they are on the licence tab) (and the reason if not).</p>
-        <p><b>4. Licence: not applied yet.</b> Submit the licence application by Friday (fingerprints and the background check are part of the application), and Day 1-8 training. <b>Reply with:</b> the date you will submit your licence application, whether you have already applied, and whether you will attend Day 1-8 training (and the reason if not).</p>
-        <p><b>5. Licence: applied, waiting.</b> Check in with the insurance council and send a status update, and Day 1-8 training. <b>Reply with:</b> your licence application status, anything the insurance council has asked you for, and whether you will attend Day 1-8 training (and the reason if not).</p>
-        <p><b>6. Licence issued: agent number and coding.</b> Complete your Employment Contract (Set Up Kit) so the agent number can be issued, and tell us when you are available to schedule the coding meeting. <b>Reply with:</b> your agent number once you have it, when you are available to schedule your coding meeting, and whether you will attend Day 1-8 training (and the reason if not).</p>
+        <p><b>3. Course done: exams.</b> Personalized from the exam notes on the school tab: if the note has a question mark, no date, or says to book or rebook, they book their exams and send us the dates by Tuesday; if it has exam dates, they write their exams on those dates and send us the results afterwards. Plus attend the next Day 1-8 new agent training. <b>Reply with:</b> either their exam dates once booked, or their exam results after they write them on the dates in the notes, and whether you will attend Day 1-8 training (the question about applying for a license is asked once they are on the license tab) (and the reason if not).</p>
+        <p><b>4. License: not applied yet.</b> Submit the license application by Friday (fingerprints and the background check are part of the application), and Day 1-8 training. <b>Reply with:</b> the date you will submit your license application, whether you have already applied, and whether you will attend Day 1-8 training (and the reason if not).</p>
+        <p><b>5. License: applied, waiting.</b> Check in with the insurance council and send a status update, and Day 1-8 training. <b>Reply with:</b> your license application status, anything the insurance council has asked you for, and whether you will attend Day 1-8 training (and the reason if not).</p>
+        <p><b>6. License issued: agent number and coding.</b> Complete your Employment Contract (Set Up Kit) so the agent number can be issued, and tell us when you are available to schedule the coding meeting. <b>Reply with:</b> your agent number once you have it, when you are available to schedule your coding meeting, and whether you will attend Day 1-8 training (and the reason if not).</p>
         <p><b>Weekly New Agent Support Meeting</b> (in every email): every Tuesday at 2:00 PM MST on Zoom ID 604-555-8585, “New Agent Support” after the name. All new agents join every week until they are released into the field and give a short update on where they are and what is in their way. The reply request also asks whether they will be at Tuesday’s meeting.</p>
         <p class="vr-foot">Items only appear for what is still outstanding in the sheet, so a person who has already joined Telegram or finished onboarding is not asked again.</p>
       </div>
@@ -476,7 +476,7 @@ const sheetLoader = (cols, opts) => ({ answer }) => {
     const h = values.findIndex((row) => (row || []).some((c) => /^name$/i.test(clean(c))));
     if (h >= 0) {
       start = h + 1;
-      const HMAP = { 'hire date': 'hire_date', 'last response / meeting': 'last_response', 'name': 'name', 'email': null, 'phone number': null, 'source': 'source', 'prov / state': 'state', 'province / state': 'state', 'school enrolled in': 'school', 'school progress': 'progress', 'exam progress': 'exam_dates', 'exam dates': 'exam_dates', 'set up kit status': 'setup_kit', 'planet status': 'planet', 'on school chat': 'school_chat', 'onboarded': 'onboarded', 'attended career meeting': 'career_mtg', 'attended bruce meeting': 'bruce_mtg', 'attended day 1-8': 'day1_8', 'attended code meeting': 'code_meeting', 'direct manager': 'manager', 'fingerprints/background check': 'fingerprints', 'license': 'licence', 'licence': 'licence', 'agent #': 'agent_no' };
+      const HMAP = { 'hire date': 'hire_date', 'last response / meeting': 'last_response', 'name': 'name', 'email': null, 'phone number': null, 'source': 'source', 'prov / state': 'state', 'province / state': 'state', 'school enrolled in': 'school', 'school progress': 'progress', 'exam progress': 'exam_dates', 'exam dates': 'exam_dates', 'set up kit status': 'setup_kit', 'planet status': 'planet', 'on school chat': 'school_chat', 'onboarded': 'onboarded', 'attended career meeting': 'career_mtg', 'attended bruce meeting': 'bruce_mtg', 'attended day 1-8': 'day1_8', 'attended code meeting': 'code_meeting', 'direct manager': 'manager', 'fingerprints/background check': 'fingerprints', 'license': 'license', 'license': 'license', 'agent #': 'agent_no' };
       let notesSeen = 0;
       useCols = (values[h] || []).map((c) => {
         const k = clean(c).replace(/\s+/g, ' ').toLowerCase();
@@ -509,11 +509,11 @@ dash.loader('finals', { description: 'The SCHD FINALS cells as rows: first row n
 dash.loader('school', { description: 'The In School / Testing cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
   fn: sheetLoader(PEOPLE, { since: '2026-01-01', findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 dash.loader('licensing', { description: 'The Passed Exam / Admin / Agent # cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Everyone on the tab is included, whatever the hire date. Columns are matched by their heading names, so inserted columns do not shift the data.',
-  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2'], { findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+  fn: sheetLoader([...PEOPLE,'fingerprints','license','agent_no','notes2'], { findHeader: true, headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 dash.loader('coded', { description: 'The Coded cells as rows: each month heading becomes the group of the rows under it. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
-  fn: sheetLoader([...PEOPLE,'fingerprints','licence','agent_no','notes2','coded_date','notes3'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, drop: 1, dates: ['hire_date','last_response'] }) });
+  fn: sheetLoader([...PEOPLE,'fingerprints','license','agent_no','notes2','coded_date','notes3'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, drop: 1, dates: ['hire_date','last_response'] }) });
 dash.loader('mia', { description: 'The Master MIA cells as rows: each section heading becomes the group of the rows under it; dates also as YYYY-MM-DD. Email and phone are left out. Anyone dated before Jan 1, 2026 is left out.',
-  fn: sheetLoader(['hire_date','last_response','name',null,null,'source','state','school','progress','setup_kit','exam_dates','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes','fingerprints','licence','agent_no','notes2'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
+  fn: sheetLoader(['hire_date','last_response','name',null,null,'source','state','school','progress','setup_kit','exam_dates','planet','school_chat','onboarded','career_mtg','bruce_mtg','day1_8','manager','notes','fingerprints','license','agent_no','notes2'], { since: '2026-01-01', headerRows: 1, nameCol: 2, sections: true, dates: ['hire_date','last_response'] }) });
 
 /* ---------- Calculations ---------- */
 dash.calc('stage_counts', { inputs: ['finals','school','licensing','coded'], title: 'People at each stage', description: 'All finals dated this week (Monday to Sunday); finals this month with Show = Y; people whose Hire Date falls in this month on the In School, Licensing or Coded tab (each name counted once); everyone on the In School and Licensing tabs, and agents under this month’s heading on the Coded tab.',
@@ -576,7 +576,7 @@ dash.calc('managers', { inputs: ['school','licensing'], title: 'Open pipeline by
   } });
 
 const sinceDay = (iso) => { if (!iso) return null; const n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((n - new Date(iso + 'T00:00:00')) / 864e5); };
-dash.calc('followups', { inputs: ['school','licensing','finals'], title: 'Reach out this week', description: 'Who needs outreach and why. Candidates: final-interview no-shows from the last 14 days (Show = N). Hires: people in school or licensing with no reply in 7+ days (urgent at 14+), course finished with no exam date, course not trackable, licence not applied for, or 30+ days since hire still enrolled. Alerts first, longest first.',
+dash.calc('followups', { inputs: ['school','licensing','finals'], title: 'Reach out this week', description: 'Who needs outreach and why. Candidates: final-interview no-shows from the last 14 days (Show = N). Hires: people in school or licensing with no reply in 7+ days (urgent at 14+), course finished with no exam date, course not trackable, license not applied for, or 30+ days since hire still enrolled. Alerts first, longest first.',
   fn: (school, licensing, finals) => {
     const out = [];
     for (const r of finals) {
@@ -594,7 +594,7 @@ dash.calc('followups', { inputs: ['school','licensing','finals'], title: 'Reach 
       else if (days >= 7) { why.push('No reply ' + days + ' days'); level = 'Watch'; }
       if (g.includes('completed pre') && !r.exam_dates) { why.push('Course done, no exam booked'); level = level || 'Watch'; }
       if (g.includes("can't track")) { why.push('Course can’t be tracked'); level = level || 'Watch'; }
-      if (g.includes('have not applied')) { why.push('Licence not applied for'); level = level || 'Watch'; }
+      if (g.includes('have not applied')) { why.push('License not applied for'); level = level || 'Watch'; }
       if (g.includes('enrolled in pre') && hireDays !== null && hireDays >= 30) { why.push(hireDays + ' days since hire, still in course'); level = level || 'Watch'; }
       if (why.length) out.push({ name: r.name, who: 'Hire', alert: level, reason: why.join(' · '), stage, group: r.group, last_response: r.last_response, days, manager: r.manager });
     } };
@@ -642,8 +642,8 @@ dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], titl
       if (g.includes('enrolled in pre')) return 'enrolled';
       if (g.includes("can't track")) return 'cant_track';
       if (g.includes('have not applied')) return 'not_applied';
-      if (g.includes('applied for licence')) return 'applied';
-      if (g.includes('licence issued')) return 'issued_wait';
+      if (g.includes('applied for license')) return 'applied';
+      if (g.includes('license issued')) return 'issued_wait';
       if (g.includes('agent #')) return 'agent_ready';
       return null;
     };
@@ -662,9 +662,9 @@ dash.calc('manager_stages', { inputs: ['school','licensing','coded','mia'], titl
     for (const r of rows) for (const c of ['total', ...cols]) tot[c] += r[c];
     return [...rows, tot];
   } });
-dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire emails', description: 'One personalized weekly email plan per hire (each asks them to reply with their commitment for the week and the status updates for their stage: exam dates, licence applied, and so on) in school or licensing, using one of six stage templates (new hire in course, course not trackable, course done, licence not applied, licence applied, licence issued / agent number). What each person needs this week comes from the sheet: set up kit, Planet, school chat, onboarding, career meeting, course progress (Canada: 2 modules a week; USA: 50% of the course a week), exam dates, licence and agent number. Fingerprints and the background check are part of the licence application, so they are not listed. Day 1-8 training (Tuesday to Friday, Dec 1-11, 12-2 PM MST for everyone) is only asked of people who finished the course. Bruce meetings are optional and never listed.',
+dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire emails', description: 'One personalized weekly email plan per hire (each asks them to reply with their commitment for the week and the status updates for their stage: exam dates, license applied, and so on) in school or licensing, using one of six stage templates (new hire in course, course not trackable, course done, license not applied, license applied, license issued / agent number). What each person needs this week comes from the sheet: set up kit, Planet, school chat, onboarding, career meeting, course progress (Canada: 2 modules a week; USA: 50% of the course a week), exam dates, license and agent number. Fingerprints and the background check are part of the license application, so they are not listed. Day 1-8 training (Tuesday to Friday, Dec 1-11, 12-2 PM MST for everyone) is only asked of people who finished the course. Bruce meetings are optional and never listed.',
   fn: (school, licensing) => {
-    const T = ['New hires: pre-licensing course', 'Course not trackable', 'Course done: exams', 'Licence: not applied yet', 'Licence: applied, waiting', 'Licence issued: agent number and coding'];
+    const T = ['New hires: pre-licensing course', 'Course not trackable', 'Course done: exams', 'License: not applied yet', 'License: applied, waiting', 'License issued: agent number and coding'];
     const d = new Date(); d.setHours(0, 0, 0, 0);
     const dow = d.getDay();
     const mon = new Date(d); mon.setDate(d.getDate() + (dow === 0 ? 1 : dow === 6 ? 2 : 1 - dow));
@@ -679,7 +679,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
     const subject = 'AO Globe Life New Agent Expectations: ' + range;
     const friLabel = fri.toLocaleString('en', { weekday: 'long', month: 'long', day: 'numeric' });
     const pctOf = (t) => { const x = String(t || '').trim(); const m = x.match(/(\d{1,3})\s*%/); if (m) return { kind: 'pct', v: Math.min(100, +m[1]) }; const f = x.match(/(\d)\s*\/\s*(\d)\b/); if (f && +f[2] > 0 && +f[2] <= 6) return { kind: 'frac', n: +f[1], of: +f[2] }; return null; };
-    const tpl = (g) => { g = (g || '').toLowerCase(); if (g.includes('enrolled in pre')) return 0; if (g.includes("can't track")) return 1; if (g.includes('completed pre')) return 2; if (g.includes('have not applied')) return 3; if (g.includes('applied for licence')) return 4; if (g.includes('licence issued') || g.includes('agent #')) return 5; return -1; };
+    const tpl = (g) => { g = (g || '').toLowerCase(); if (g.includes('enrolled in pre')) return 0; if (g.includes("can't track")) return 1; if (g.includes('completed pre')) return 2; if (g.includes('have not applied')) return 3; if (g.includes('applied for license')) return 4; if (g.includes('license issued') || g.includes('agent #')) return 5; return -1; };
     const yes = (v) => /^y/i.test(String(v || '').trim());
     const out = [];
     for (const r of [...school, ...licensing]) {
@@ -687,7 +687,7 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
       const need = []; let examBook = false; let examDates = '';
       if (!/exported to aaa|final approval|completed/i.test(r.setup_kit || '')) need.push(/asq/i.test(r.setup_kit || '') ? 'Complete your Employment Contract (Set Up Kit): complete the New Agent Screening Questionnaire that was emailed to you so we can send your employment contract (set up kit)' : 'Complete your Employment Contract (Set Up Kit): look in your email for the message with the subject "Globe Life: American Income Division Agent Appointment Invitation"');
       if (!/^established/i.test(r.planet || '')) need.push('Create your password for Planet Altig to establish your account');
-      if (t < 5 && !/^established|^y/i.test(r.school_chat || '')) need.push('Join the Telegram Pre Licencing Support Group Chat: https://t.me/+JVyZp-3RWsczOGNh');
+      if (t < 5 && !/^established|^y/i.test(r.school_chat || '')) need.push('Join the Telegram Pre Licensing Support Group Chat: https://t.me/+JVyZp-3RWsczOGNh');
       if (!yes(r.onboarded)) need.push('Attend the onboarding meeting on ' + friLabel + ' at 11:45 AM MST, followed by the career meeting at 12:00 PM MST. Both are on Zoom ID 604-555-8585. Put "Onboarding & Career Meeting" after your name (for example: ' + r.name + ' Onboarding & Career Meeting). Please book both: https://calendly.com/haleywalker-ao/ao-globe-life-onboarding and https://calendly.com/haleywalker-ao/ao-globe-life-career-meeting');
       else if (!yes(r.career_mtg)) need.push('Attend a career meeting: https://calendly.com/haleywalker-ao/ao-globe-life-career-meeting. Join Zoom ID 604-555-8585 and put "Career Meeting" after your name (for example: ' + r.name + ' Career Meeting)');
       const prog = pctOf(r.progress);
@@ -712,10 +712,10 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         else need.push(`Write your exams as scheduled on ${examDates}`);
         if (!yes(r.day1_8)) need.push(day18(r.name));
       } else if (t === 3) {
-        need.push(`Submit your licence application by ${friLabel}`);
+        need.push(`Submit your license application by ${friLabel}`);
         if (!yes(r.day1_8)) need.push(day18(r.name));
       } else if (t === 4) {
-        need.push('Check in with the insurance council on your licence status and send me an update');
+        need.push('Check in with the insurance council on your license status and send me an update');
         if (!yes(r.day1_8)) need.push(day18(r.name));
       } else {
         if (!r.agent_no || /request/i.test(r.agent_no) && !/[A-Z]{2,3}\d{2}/i.test(r.agent_no)) need.push('Complete your Employment Contract (Set Up Kit) so your agent number can be issued');
@@ -726,8 +726,8 @@ dash.calc('monday_emails', { inputs: ['school','licensing'], title: 'Monday hire
         ['your commitment for the week', 'the date you expect to finish the course'],
         ['your commitment for the week', 'your expected course finish date'],
         ['your commitment for the week', 'EXAM'],
-        ['your commitment for the week', 'the date you will submit your licence application', 'whether you have applied'],
-        ['your commitment for the week', 'your licence application status', 'anything the insurance council has asked of you'],
+        ['your commitment for the week', 'the date you will submit your license application', 'whether you have applied'],
+        ['your commitment for the week', 'your license application status', 'anything the insurance council has asked of you'],
         ['your commitment for the week', 'your agent number once you have it', 'when you are available to schedule your coding meeting']
       ][t];
       const seen = new Set(); const items = need.filter((x) => (seen.has(x) ? false : seen.add(x)));
