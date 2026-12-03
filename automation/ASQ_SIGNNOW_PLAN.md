@@ -7,7 +7,7 @@ Rules from Haley
 - Send: In School tab hire with no Set Up Kit Status / ASQ note yet. Write "M/D ASQ form sent" in Set Up Kit Status, add "M/D HW - ASQ sent" to Notes, log to Email Tracker. Optional resend after ~7 days if unsigned ("ASQ resent").
 - Signed: add "M/D ASQ signed" to Notes and highlight the Set Up Kit Status cell yellow = signal to send the set up kit. Once per person; do not change the status text.
 - Approval: for the first few runs build a list for Haley to approve before anything is sent; after that send automatically.
-- Vanessa's Canadian hires are included; cc on send/signed still to be decided.
+- Vanessa's Canadian hires are included; no Vanessa cc on ASQ send or signed (confirmed Dec 3).
 
 Prerequisites (Haley, on her computer, Dec 4)
 1. Connect SignNow in claude.ai (Settings > Connectors > SignNow), then start a new session so the tools load.
