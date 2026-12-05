@@ -76,3 +76,4 @@ The meeting is called the "New Agent Support Meeting" in the Monday emails and t
   Monday workflow (REMIC Registration node) uses aobcbv for every REMIC hire (Harinder, Pamela, and anyone added later).
 - USA (ExamFX): https://checkout.examfx.com/checkout/product ; enter the manager's email for the discount (Bruce: bruceviaje@aoglobelife.com). ExamFX is for USA hires only; never REMIC.
 - Set Up Kit line: ASQ sent = complete the ASQ, then the set up kit; ASQ signed = only complete the set up kit.
+- Canadian course line (Certificate Exams Wording node): add 'and complete all coursework and pre-quizzes before attempting the certificate exams' (added 12/5 after several agents took cert exams too early).
