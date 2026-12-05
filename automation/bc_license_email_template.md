@@ -3,7 +3,7 @@
 Built into the 7:45 "License Application Emails" workflow (Remove Verify Line + BC Criminal Check Trim nodes).
 Subject: AO Globe Life - AIL Division: Apply For Your Life And Health Insurance License
 
-- Top block: Regulator: Insurance Council of BC; Fee: $415 to apply, then $375/year (UNVERIFIED, confirm on the fees page) + link https://www.insurancecouncilofbc.com/getting-a-licence/licensing-fees/
+- Top block: Regulator: Insurance Council of BC; Fee: $415 to apply, then $375/year (confirmed by Haley 12/5) + link https://www.insurancecouncilofbc.com/getting-a-licence/licensing-fees/
 - Our team submits the application; agent sends 7 documents (photo ID, application, supervisor undertaking form, criminal record check, Council Rules Course certificate, E&O certificate, criminal/bankruptcy details if any).
 - Steps: application form (bold: sign electronically with Adobe Acrobat, do not lock), supervisor undertaking form, Triton criminal record check (no police/RCMP phrase), Council Rules Course ($160, with fees link), E&O via BFL, send 7 items.
 - Attach BC_License_Instructions.pdf AND EO_Instructions.pdf manually.
