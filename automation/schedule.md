@@ -36,5 +36,5 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 - Phone Number Format Check (JBmYwGHffe0fXQif): Mon-Fri 8:00 AM, reformats phone numbers on all tabs to NNN-NNN-NNNN
 - Final interview Calendly workflows match any event name containing "final interview", so both the old link and the -1 link are tracked.
 
-- New Hires To In School Tab (8ClFCL4r0qVc9B91): Mon-Fri 6:30 AM and 8:00 PM Regina, plus hourly Tue/Thu after finals. Hires from SCHD FINALS (Hired = Yes) get the day they are added as Hire Date; HMG hires use the HMG sheet date.
+- New Hires To In School Tab (8ClFCL4r0qVc9B91): every day 6:30 AM and 8:00 PM Regina, plus hourly Tue/Thu after finals. Hires from SCHD FINALS (Hired = Yes) get the day they are added as Hire Date; HMG hires use the HMG sheet date.
 - Weekly report hires are counted strictly by the Hire Date column.
