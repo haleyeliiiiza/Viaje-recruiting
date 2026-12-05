@@ -72,7 +72,7 @@ The meeting is called the "New Agent Support Meeting" in the Monday emails and t
 - Exam stage (Exam Progress note): a question mark, no date, or words like need to book / rebook / rewrite mean "book your licensing exams and send me your exam dates by Tuesday" and the reply list asks for the exam dates once booked; if the note has dates (for example "Dec 3 all exams") the item is "write your exams as scheduled on <dates>" and the reply list asks for "your exam results after you write them on <dates>".
 
 ## Pre-licensing course enrollment details (Dec 5, 2026)
-- Canadians (REMIC): partner link https://partners.remic.ca/ao/ ; discount code = aobc + the MGA's initials (example aobcbv for Bruce V); amount payable to REMIC $189 + tax. Also register for CIPR.
-  Current codes in the Monday workflow (REMIC Registration node): Harinder (Vanessa) aobcvp, Pamela (Haley) aobchw. Confirm initials if wrong.
+- Canadians (REMIC): partner link https://partners.remic.ca/ao/ ; discount code = aobcbv for everyone; amount payable to REMIC $189 + tax. Also register for CIPR.
+  Monday workflow (REMIC Registration node) uses aobcbv for every REMIC hire (Harinder, Pamela, and anyone added later).
 - USA (ExamFX): https://checkout.examfx.com/checkout/product ; enter the manager's email for the discount (Bruce: bruceviaje@aoglobelife.com). ExamFX is for USA hires only; never REMIC.
 - Set Up Kit line: ASQ sent = complete the ASQ, then the set up kit; ASQ signed = only complete the set up kit.
