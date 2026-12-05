@@ -26,7 +26,7 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 - Questionnaire Missed Interview Progress: Mon and Fri 8:00 AM
 
 ## Tracking
-- Track Replies To Agent Expectation Emails: every 3 hours
+- Track Replies To Agent Expectation Emails: hourly 7 AM-7 PM (Date replied and Last Response / Meeting)
 - Add Reminder Email Notes: every 30 minutes
 - Update Email Tracker Sent Status: every 30 minutes
 
