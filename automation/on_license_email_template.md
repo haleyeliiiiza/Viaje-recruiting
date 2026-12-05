@@ -16,3 +16,10 @@ Flow (Haley applies for sponsorship, not the agent):
 - Watch out: deadline is 1 year from first exam pass; needs Ontario mailing address (no PO box) and personal email.
 - Closing: reply with your E&O certificate and the requested information so we can request your sponsorship.
 - No sponsorship-by-agent step, no "sponsoring insurer" paragraph.
+- FSRA application link comes from contactcentre@fsrao.ca (named in step 3 only, not in the intro).
+
+## When this email goes out (rules)
+- Drafted by the 7:45 Mon-Fri workflow only when the agent is in the "passed exams / not applied" section of the licensing tab, once per agent (tracked in Email Tracker as License Application).
+- Draft only: Haley reviews and sends. cc Jessica (plus Vanessa for her agents).
+- Attach EO_Instructions.pdf manually (workflow cannot attach files). After sending, log it in the Email Tracker and add a note on the agent's row.
+- Karamvir/Khadija/Mortaza/Mani drafts were deleted Dec 5, 2026 until their exam results are confirmed (Dec 7 Monday email asks for results). Do not send before they pass.
