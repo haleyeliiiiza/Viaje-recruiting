@@ -38,3 +38,10 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 
 - New Hires To In School Tab (8ClFCL4r0qVc9B91): every day 6:30 AM and 8:00 PM Regina, plus hourly Tue/Thu after finals. Hires from SCHD FINALS (Hired = Yes) get the day they are added as Hire Date; HMG hires use the HMG sheet date.
 - Weekly report hires are counted strictly by the Hire Date column.
+
+## Added Dec 5, 2026 (10 codes per month goal)
+- Pipeline Nudges Exam Focus (PUCOze7OEbIH037V): Mon-Fri 7:30 AM. Writes the Exam Focus tab and drafts up to 20 nudge emails a day (exam reminder, ask for exam result 2 days after the exam, course extension reminder the day before expiry, rebook, book exam, not enrolled, passed not applied, pace). Logged on the Email Tracker as "Pipeline Nudge".
+- Daily Activity Plan: new "Exams and pre-licensing focus" section from the Exam Focus tab.
+- Friday report: code forecast and no-contact-7-days list.
+- Friday Shout-Outs Draft (QrlNRkJDxWXtuI0j): Fridays 1:00 PM, Telegram-ready draft to Haley.
+- PDF overview for Jessica: automation/Viaje_Recruiting_Automations_2026-12-05.pdf
