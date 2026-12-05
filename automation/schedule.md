@@ -1,0 +1,34 @@
+# Automation schedule (Dec 5, 2026)
+
+All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:00 PM and 6:00 PM Regina).
+
+## Draft emails
+- Monday New Agent Expectations Drafts (6VmALdtr1rxs8ln2): Sunday 8:00 AM, review and schedule-send for Monday 7 AM
+- MIA Follow Up Email Drafts (xDwLGMrjY5zgrK9u): Mondays 8:00 AM
+- Onboarding Email Drafts For New Hires (hN8IsCHZVCjBynDD): daily 8:00 AM, plus Tue 3:00 PM and Thu 8:00 PM (2 hours after finals start)
+- Missed Final Interview Email Drafts (kv8xYUEAoqiOOFbS): Tue 3:00 PM and Thu 8:00 PM (2 hours after finals start); 14-day follow-ups on the same runs. Show must be marked No by then.
+- Missed Meeting Reschedule Drafts (VDaSEiIo3m8vb7FD): Fridays 2:00 PM, all missed onboarding, career and code meetings of the week
+- Meeting And Interview Reminders (EroXOio6lJQRy3Us): daily 2:00 PM, for tomorrow
+- ASQ SignNow Approval List Draft (jENBcPkQTVfLfTiR): Mon-Fri 8:00 AM
+- Projection Update Drafts (kJy5pOV2jEm3TnWw): Tue and Fri 8:00 AM
+
+## Reports
+- Daily Activity Plan Email (mzTaJscUyHrn4z2c, sent): Mon-Fri 8:00 AM
+- Friday Management Weekly Report Draft (EzpJzLE7BlptxXS9): Fri 8:00 AM
+- Monthly Recruiting Review Draft (nQPSlNCwMejtliAu): 1st of the month 8:00 AM, for the month that just ended
+
+## Sheet updates
+- New Hires To In School Tab: Mon-Fri 6:30 AM
+- Track Pipeline Moves Daily: daily 6:30 AM (and Fri 1:25 PM)
+- Move Completed Exam And Issued License Rows: Mon-Fri 6:45 AM
+- Sync Sheets To HubSpot Contacts: daily 6:50 AM
+- Move Completed Hires To Completed Section: hourly 7 AM-6 PM Mon-Fri
+- Questionnaire Missed Interview Progress: Mon and Fri 8:00 AM
+
+## Tracking
+- Track Replies To Agent Expectation Emails: every 3 hours
+- Add Reminder Email Notes: every 30 minutes
+- Update Email Tracker Sent Status: every 30 minutes
+
+## On an event
+- Calendly Finals To Bookings Table, Calendly Final Interview Cancellations, Calendly Meetings To Attendance Tab (each Calendly booking or cancellation), Kixie Call Log To Touchpoints (webhook)
