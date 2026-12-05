@@ -52,3 +52,9 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 - Daily Activity Plan: new "Go backs" section. Pipeline Nudges skip anyone with an open go back.
 - Go Back Reactivation Outreach (z1kXuVk3wJ5GEfro): Mon-Fri 7:40 AM. One-time catch-up of people who showed to a BV, HW, Shalom or Connected Staffing interview since SCHD FINALS tracking began and were not hired (TD, DB, PR and other sources excluded; anyone hired, in school, on an open go back, or with a future date in notes excluded). Writes the Go Back Reactivation tab and drafts up to 15 check-in emails a day, logged on the Email Tracker as "Go Back Reactivation". When someone replies yes, put a date in SCHD FINALS column K so Go Back Follow Ups takes over.
 - License Application Emails (FcPYNKbFD4deXugk): Mon-Fri 7:45 AM. US hires newly in "Passed Exams - Have NOT Applied for License" on the Licensing tab get one drafted email with NIPR steps (Life and Accident & Health). Logged "License Application" on the Email Tracker; Jakkilyn Litt and Raquel Valles were pre-seeded as skipped. Monday New Agent Expectations adds the same steps for US hires in the ready-to-apply template (node License Application Steps). Pipeline Nudges no longer sends the generic passed-not-applied nudge to US hires.
+
+
+### Update Dec 5, 2026 (license steps PDF + Canadians)
+- License Application Emails (Mon-Fri 7:45 AM) now use the post-exam licence steps PDF: per-state steps, fee and watch-outs for 18 US states and BC, AB, ON, MB, SK. Other states or provinces get a generic version. Canadian hires in Passed Exams - Have NOT Applied for License are now included.
+- Monday new agent expectations email: the License Application Steps block uses the same content for US and Canadian hires.
+- Pipeline Nudges no longer sends the generic passed-not-applied nudge to Canadians.
