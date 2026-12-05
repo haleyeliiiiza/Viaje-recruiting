@@ -71,3 +71,6 @@ Workflow "Calendly Final Interview Cancellations" (`lLLOBraZ41txtmVs`, Calendly 
 
 ## Kixie calls (Nov 30)
 Workflow "Kixie Call Log To Touchpoints" also matches the called number to the candidate (by phone) on the AO Questionnaires sheet, the AO Careers tab and the HW Applicants tab and adds the note "<M/D> HW - Called: <outcome>" (outcome = the Kixie disposition if set, otherwise Reached, Voicemail, No answer or Attempted; a generic outcome from earlier that day is replaced when the disposition arrives). Disposition Not Interested sets Progress to Not Interested; Booked sets Progress to Interview Scheduled (Final Interview Scheduled on AO Careers and HW) and writes the booked date from the Calendly booking.
+
+## New interview times (Dec 5, Haley)
+From the week of Dec 7, final interviews are Tuesdays 11:00 AM and Thursdays 4:00 PM Vancouver time. The missed interview, follow up and cancelled emails say this, and the evening-before reminders show final interview times in Vancouver time (hand-added people on SCHD FINALS: Tuesday 11:00 AM, Thursday 4:00 PM). The older notes above that say 11:00 AM MST / 6:00 PM MST are out of date.
