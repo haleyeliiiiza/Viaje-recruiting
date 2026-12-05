@@ -58,3 +58,8 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 - License Application Emails (Mon-Fri 7:45 AM) now use the post-exam licence steps PDF: per-state steps, fee and watch-outs for 18 US states and BC, AB, ON, MB, SK. Other states or provinces get a generic version. Canadian hires in Passed Exams - Have NOT Applied for License are now included.
 - Monday new agent expectations email: the License Application Steps block uses the same content for US and Canadian hires.
 - Pipeline Nudges no longer sends the generic passed-not-applied nudge to Canadians.
+
+### Update Dec 5, 2026 (exam booking emails)
+- New: Exam Booking Emails (Mon-Fri 7:50 AM). Hires who finished the course with no exam booked get one drafted email with state/province booking steps from the Exam Registration Steps guide. Tracker type: Exam Booking.
+- Monday new agent expectations email adds the same exam steps under the book your exams item.
+- Pipeline Nudges no longer sends the generic exam-not-booked nudge.
