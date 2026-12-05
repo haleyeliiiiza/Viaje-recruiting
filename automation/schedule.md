@@ -10,6 +10,7 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 - Missed Meeting Reschedule Drafts (VDaSEiIo3m8vb7FD): Fridays 2:00 PM, all missed onboarding, career and code meetings of the week
 - Meeting And Interview Reminders (EroXOio6lJQRy3Us): daily 2:00 PM, for tomorrow
 - ASQ SignNow Approval List Draft (jENBcPkQTVfLfTiR): Mon-Fri 8:00 AM
+- ASQ Signed Check (Claude scheduled task): every 3 hours, 7:45 AM-7:45 PM daily; notes "M/D ASQ signed" and highlights Set Up Kit Status yellow, skips anyone whose status already moved on
 - Projection Update Drafts (kJy5pOV2jEm3TnWw): Tue and Fri 8:00 AM
 
 ## Reports
