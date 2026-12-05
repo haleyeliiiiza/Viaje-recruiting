@@ -3,9 +3,9 @@
 All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:00 PM and 6:00 PM Regina).
 
 ## Draft emails
-- Monday New Agent Expectations Drafts (6VmALdtr1rxs8ln2): Sunday 8:00 AM, review and schedule-send for Monday 7 AM
-- MIA Follow Up Email Drafts (xDwLGMrjY5zgrK9u): Mondays 8:00 AM
-- Onboarding Email Drafts For New Hires (hN8IsCHZVCjBynDD): daily 8:00 AM, plus Tue 3:00 PM and Thu 8:00 PM (2 hours after finals start)
+- Monday New Agent Expectations Drafts (6VmALdtr1rxs8ln2): Mondays 8:00 AM (this week only: Sunday Dec 6, 8:00 AM, and Monday Dec 7 is skipped)
+- MIA Follow Up Email Drafts (xDwLGMrjY5zgrK9u): Mondays 8:00 AM (plus a one-time Sunday Dec 6, 8:00 AM run; the 30-day check stops a Monday duplicate)
+- Onboarding Email Drafts For New Hires (hN8IsCHZVCjBynDD): Mon-Fri 8:00 AM, plus Tue 3:00 PM and Thu 8:00 PM (2 hours after finals start)
 - Missed Final Interview Email Drafts (kv8xYUEAoqiOOFbS): Tue 3:00 PM and Thu 8:00 PM (2 hours after finals start); 14-day follow-ups on the same runs. Show must be marked No by then.
 - Missed Meeting Reschedule Drafts (VDaSEiIo3m8vb7FD): Fridays 2:00 PM, all missed onboarding, career and code meetings of the week
 - Meeting And Interview Reminders (EroXOio6lJQRy3Us): daily 2:00 PM, for tomorrow
@@ -32,3 +32,6 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 
 ## On an event
 - Calendly Finals To Bookings Table, Calendly Final Interview Cancellations, Calendly Meetings To Attendance Tab (each Calendly booking or cancellation), Kixie Call Log To Touchpoints (webhook)
+
+- Phone Number Format Check (JBmYwGHffe0fXQif): Mon-Fri 8:00 AM, reformats phone numbers on all tabs to NNN-NNN-NNNN
+- Final interview Calendly workflows match any event name containing "final interview", so both the old link and the -1 link are tracked.
