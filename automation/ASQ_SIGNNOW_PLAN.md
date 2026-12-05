@@ -14,3 +14,9 @@ Prerequisites (Haley, on her computer, Dec 4)
 2. Later: SignNow API credential in n8n (entered through a secure form, never in chat).
 
 First steps next session: read the template (name, signer role, fields), test send to Haley, then build the approval-list workflow, then the signed-check workflow.
+
+## Update Dec 5, 2026
+- ASQ sends done by hand through the SignNow connector (template "AIL ASQ BV", role "Role 1"). Logged in Email Tracker (type ASQ, workflow SignNow).
+- Signed rule (Haley): when signed, set Set Up Kit Status (col K) to "M/D ASQ form signed" with yellow fill / red text, AND add "M/D ASQ signed" to Notes (col T). Once per person.
+- Automatic signed check is NOT live: n8n has no SignNow credential, and a scheduled Claude task cannot use connectors (trigger "ASQ Signed Check" trig_018qZwgVSrsB3ZdcGumUELDn created but disabled). Until a SignNow API credential is added to n8n, ask Claude in a session to "check signed ASQs".
+- Dec 5 catch-up: Samuel Lolacha signed 12/4, row updated.
