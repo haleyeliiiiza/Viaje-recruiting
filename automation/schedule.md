@@ -46,3 +46,7 @@ All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:0
 - Friday report: code forecast and no-contact-7-days list.
 - Friday Shout-Outs Draft (QrlNRkJDxWXtuI0j): Fridays 1:00 PM, Telegram-ready draft to Haley.
 - PDF overview for Jessica: automation/Viaje_Recruiting_Automations_2026-12-05.pdf
+
+## Added Dec 5, 2026 (go backs)
+- Go Back Follow Ups (ABWELW6llN3RUvXL): Mon-Fri 7:35 AM. Reads SCHD FINALS columns K Go Back Date, L Go Back Appt, M Reason, N Closed. Calls due days 2/10/21, emails drafted days 5 and 30; a future appointment in L holds all contact until it passes (then call day 1, email day 4). Closes when the person enrols (N = Enrolled) or after 30 days. Writes the Go Backs tab, logs "Go Back Follow Up" on the Email Tracker.
+- Daily Activity Plan: new "Go backs" section. Pipeline Nudges skip anyone with an open go back.
