@@ -6,7 +6,7 @@ CC on every one: jessicareimeraoglobelife@gmail.com
 |---|---|
 | Reminder, evening before (subject `AO Globe Life Final Interview Reminder`) | n8n "Finals Reminders Evening Before And Hour Before" (id DgjirswAtRfz06eA), a Gmail draft from the Calendly bookings table, 6pm candidate time |
 | Reminder, one hour before (same subject) | same workflow, 45-75 minutes before the start |
-| Missed interview | n8n "Missed Final Interview Email Drafts" (id kv8xYUEAoqiOOFbS), Wednesdays and Fridays 9am Regina (the day after Tuesday and Thursday interviews). Gmail draft for each row dated in the previous 3 days (today excluded) where Show = No (alone counts as a no-show) and an email is on file. One draft per person per interview (tracked in the "No Show Emails Drafted" data table). Subject: `AO Globe Life Missed Final Interview`. Rebook link https://calendly.com/haleywalker-ao/ao-globe-life-final-interview |
+| Missed interview | n8n "Missed Final Interview Email Drafts" (id kv8xYUEAoqiOOFbS), Wednesdays and Fridays 9am Regina (the day after Tuesday and Thursday interviews). Gmail draft for each row dated in the previous 3 days (today excluded) where Show = No (alone counts as a no-show) and an email is on file. One draft per person per interview (tracked in the "No Show Emails Drafted" data table). Subject: `AO Globe Life Missed Final Interview`. Rebook link https://calendly.com/haleywalker-ao/ao-globe-life-final-interview-1 (changed Dec 5, used in all final interview emails) |
 
 Signature is typed as text (name, titles, AO Globe Life - AIL Division, cell).
 
