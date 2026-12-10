@@ -1,45 +1,51 @@
-# Automation schedule (Dec 5, 2026)
+# Automation schedule (Dec 10, 2026)
 
-All times Regina. Interviews: Tue 11:00 AM and Thu 4:00 PM Vancouver time (= 1:00 PM and 6:00 PM Regina).
+All times Regina. Finals: Tue 12:00 PM and Thu 5:00 PM Regina (11:00 AM and 4:00 PM Vancouver time / MST).
+Run in three windows: sheets 6:30-6:40, drafts 6:45-7:12, Daily Activity Plan email 7:15, then check-ins at 9:30, 12:30 and 4:30.
 
-## Draft emails
-- Monday New Agent Expectations Drafts (6VmALdtr1rxs8ln2): Mondays 8:00 AM (this week only: Sunday Dec 6, 8:00 AM, and Monday Dec 7 is skipped)
-- MIA Follow Up Email Drafts (xDwLGMrjY5zgrK9u): Mondays 8:00 AM (plus a one-time Sunday Dec 6, 8:00 AM run; the 30-day check stops a Monday duplicate)
-- Onboarding Email Drafts For New Hires (hN8IsCHZVCjBynDD): Mon-Fri 8:00 AM, plus Tue 3:00 PM and Thu 8:00 PM (2 hours after finals start)
-- Missed Final Interview Email Drafts (kv8xYUEAoqiOOFbS): Tue 3:00 PM and Thu 8:00 PM (2 hours after finals start); 14-day follow-ups on the same runs. Show must be marked No by then.
-- Missed Meeting Reschedule Drafts (VDaSEiIo3m8vb7FD): Fridays 2:00 PM, all missed onboarding, career and code meetings of the week
-- Meeting And Interview Reminders (EroXOio6lJQRy3Us): daily 2:00 PM, for tomorrow
-- ASQ SignNow Approval List Draft (jENBcPkQTVfLfTiR): Mon-Fri 8:00 AM
-- ASQ Signed Check (Claude scheduled task): every 3 hours, 7:45 AM-7:45 PM daily; notes "M/D ASQ signed" and highlights Set Up Kit Status yellow, skips anyone whose status already moved on
-- Projection Update Drafts (kJy5pOV2jEm3TnWw): Tue and Fri 8:00 AM
+## Sheets (6:30-6:40)
+- 6:30 daily: New Hires To In School Tab (8ClFCL4r0qVc9B91), Track Pipeline Moves Daily (B5EXgLhwvaYtralP)
+- 6:33 Mon-Fri: Move Completed Exam And Issued License Rows (sv5OQaHzjvY44k7R)
+- 6:36 daily: Sync Sheets To HubSpot Contacts (uzA9MKv2xXHgUQjL)
+- 6:39 Mon-Fri: Phone Number Format Check (JBmYwGHffe0fXQif)
 
-## Reports
-- Daily Activity Plan Email (mzTaJscUyHrn4z2c, sent): Mon-Fri 8:00 AM
-- Friday Management Weekly Report Draft (EzpJzLE7BlptxXS9): Fri 8:00 AM
-- Monthly Recruiting Review Draft (nQPSlNCwMejtliAu): 1st of the month 8:00 AM, for the month that just ended
+## Drafts (6:45-7:12, Mon-Fri unless noted)
+- 6:45 Pipeline Nudges Exam Focus (PUCOze7OEbIH037V)
+- 6:48 Go Back Follow Ups (ABWELW6llN3RUvXL)
+- 6:51 Go Back Reactivation Outreach (z1kXuVk3wJ5GEfro)
+- 6:54 License Application Emails (FcPYNKbFD4deXugk)
+- 6:57 Exam Booking Emails (LN0yp7lvLcj45FzJ)
+- 7:00 Onboarding Email Drafts For New Hires (hN8IsCHZVCjBynDD), morning only
+- 7:03 ASQ SignNow Approval List Draft (jENBcPkQTVfLfTiR)
+- 7:06 Mon: Monday New Agent Expectations Drafts (6VmALdtr1rxs8ln2); 7:06 Tue and Fri: Projection Update Drafts (kJy5pOV2jEm3TnWw)
+- 7:08 Mon: MIA Follow Up Email Drafts (xDwLGMrjY5zgrK9u); 7:08 Fri: Friday Management Weekly Report Draft (EzpJzLE7BlptxXS9)
+- 7:10 Questionnaire Interview Progress (1FVzgsWKY6NKpxgc)
+- 7:12 Fri: Friday Shout-Outs Draft (QrlNRkJDxWXtuI0j)
 
-## Sheet updates
-- New Hires To In School Tab: Mon-Fri 6:30 AM
-- Track Pipeline Moves Daily: daily 6:30 AM (and Fri 1:25 PM)
-- Move Completed Exam And Issued License Rows: Mon-Fri 6:45 AM
-- Sync Sheets To HubSpot Contacts: daily 6:50 AM
-- Move Completed Hires To Completed Section: hourly 7 AM-6 PM Mon-Fri
-- Questionnaire Missed Interview Progress: Mon and Fri 8:00 AM
+## Report
+- 7:15 Mon-Fri: Daily Activity Plan Email (mzTaJscUyHrn4z2c, sent)
+- 1st of month 8:00: Monthly Recruiting Review Draft (nQPSlNCwMejtliAu)
 
-## Tracking
-- Track Replies To Agent Expectation Emails: hourly 7 AM-7 PM (Date replied and Last Response / Meeting)
-- Add Reminder Email Notes: every 30 minutes
-- Update Email Tracker Sent Status: every 30 minutes
+## Check-ins (9:30, 12:30, 4:30)
+- Track Replies To Agent Expectation Emails (ZTjMfTsDuygBn7Jr), daily
+- Move Completed Hires To Completed Section (vR7NozUeGzll4tKo), Mon-Fri
+- Update Email Tracker Sent Status (Iq7skGEFFNyCJNub), Add Reminder Email Notes (C51NjisslrgOSs6N)
+- ASQ Signed Check (Claude scheduled task trig_01Y2ie5Ktf9Ascf4UGcyf7sb): 9:35, 12:35, 4:35 daily
 
-## On an event
-- Calendly Finals To Bookings Table, Calendly Final Interview Cancellations, Calendly Meetings To Attendance Tab (each Calendly booking or cancellation), Kixie Call Log To Touchpoints (webhook)
+## Afternoon
+- 2:00 PM daily: Meeting And Interview Reminders (EroXOio6lJQRy3Us), for tomorrow
+- Fri 2:00 PM: Missed Meeting Reschedule Drafts (VDaSEiIo3m8vb7FD)
+- After finals: Tue 1:45 PM / Thu 6:45 PM New Hires To In School Tab; Tue 2:05 PM / Thu 7:05 PM Missed Final Interview Email Drafts (kv8xYUEAoqiOOFbS); Tue 2:10 PM / Thu 7:10 PM Questionnaire Interview Progress. Mark Show and Hired on SCHD FINALS before these run.
 
-- Phone Number Format Check (JBmYwGHffe0fXQif): Mon-Fri 8:00 AM, reformats phone numbers on all tabs to NNN-NNN-NNNN
-- Final interview Calendly workflows match any event name containing "final interview", so both the old link and the -1 link are tracked.
+## Unchanged
+- Draft Replies To Agent Emails (eZT6DiqRs3y3fQr7): every 15 minutes 7 AM-7 PM
+- Add Meeting Attendance Notes (MHlhbKNNDxbzP6Qt): hourly Mon-Fri 7 AM-7 PM
+- On an event: Calendly Finals To Bookings Table, Final Interview Cancellations, Calendly Meetings To Attendance Tab, Kixie Call Log To Touchpoints
 
-- New Hires To In School Tab (8ClFCL4r0qVc9B91): every day 6:30 AM and 8:00 PM Regina, plus hourly Tue/Thu after finals. Hires from SCHD FINALS (Hired = Yes) get the day they are added as Hire Date; HMG hires use the HMG sheet date.
-- Weekly report hires are counted strictly by the Hire Date column.
+## Removed Dec 10
+- New Hires To In School Tab 8:00 PM daily run and hourly Tue/Thu run; Onboarding drafts Tue/Thu after-final run; Friday 1:25 PM extra Pipeline Moves was not a real trigger.
 
+## Earlier notes (Dec 5, still true)
 ## Added Dec 5, 2026 (10 codes per month goal)
 - Pipeline Nudges Exam Focus (PUCOze7OEbIH037V): Mon-Fri 7:30 AM. Writes the Exam Focus tab and drafts up to 20 nudge emails a day (exam reminder, ask for exam result 2 days after the exam, course extension reminder the day before expiry, rebook, book exam, not enrolled, passed not applied, pace). Logged on the Email Tracker as "Pipeline Nudge".
 - Daily Activity Plan: new "Exams and pre-licensing focus" section from the Exam Focus tab.
